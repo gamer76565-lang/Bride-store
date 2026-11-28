@@ -473,7 +473,8 @@ window.STORE = {
       },
       "colors": [],
       "soldSizes": [],
-      "id": 42
+      "id": 42,
+      "video": "https://www.tiktok.com/@bride4545/video/7693598451333860628"
     },
     {
       "name": {
@@ -2419,5 +2420,21 @@ window.STORE = {
     "0925788834",
     "0915788834"
   ],
-  "reviews": []
+  "reviews": [],
+  "coupons": [
+    {
+      "code": "1212",
+      "type": "percent",
+      "value": 10,
+      "min": 0,
+      "active": true
+    },
+    {
+      "code": "",
+      "type": "percent",
+      "value": 10,
+      "min": 0,
+      "active": false
+    }
+  ]
 };
