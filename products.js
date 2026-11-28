@@ -37,9 +37,444 @@ window.STORE = {
       "ar": "معدات تجميل",
       "en": "معدات تجميل",
       "icon": "🪮​👩‍🦰​🌸​"
+    },
+    {
+      "id": "c1795882477227",
+      "ar": "بجامات حرير",
+      "en": "بجامات حرير",
+      "icon": "🎀"
+    },
+    {
+      "id": "c1795883281377",
+      "ar": "بجامات خريفيه",
+      "en": "بجامات خريفيه",
+      "icon": "🍂​"
     }
   ],
   "products": [
+    {
+      "name": {
+        "ar": "بجامه قطينه",
+        "en": "بجامه قطينه"
+      },
+      "category": "winter",
+      "price": 65,
+      "oldPrice": 0,
+      "sizes": [
+        "L",
+        "XL"
+      ],
+      "emoji": "🎀",
+      "images": [
+        "images/ab20d7b243e8.jpg",
+        "images/ee83158b2lh8.jpg",
+        "images/4fc7453c2xy8.jpg"
+      ],
+      "image": "images/ab20d7b243e8.jpg",
+      "soldOut": false,
+      "badge": "",
+      "code": "01",
+      "desc": {
+        "ar": "خامه قطن مبطنه",
+        "en": "خامه قطن مبطنه"
+      },
+      "colors": [],
+      "soldSizes": [],
+      "id": 41
+    },
+    {
+      "name": {
+        "ar": "بجامه حرير بلون الاسود",
+        "en": "بجامه حرير بلون الاسود"
+      },
+      "category": "c1795882477227",
+      "price": 65,
+      "oldPrice": 85,
+      "sizes": [
+        "M",
+        "L"
+      ],
+      "emoji": "🎀",
+      "images": [
+        "images/96f19af02gh8.jpg",
+        "images/fc8450342m04.jpg",
+        "images/522dca8625dk.jpg"
+      ],
+      "image": "images/96f19af02gh8.jpg",
+      "soldOut": false,
+      "badge": "new",
+      "code": "",
+      "desc": {
+        "ar": "خامه حرير ناعم",
+        "en": "خامه حرير ناعم"
+      },
+      "colors": [],
+      "soldSizes": [],
+      "id": 40
+    },
+    {
+      "name": {
+        "ar": "بجامه توم و جيري",
+        "en": "بجامه توم و جيري"
+      },
+      "category": "winter",
+      "price": 78,
+      "oldPrice": 85,
+      "sizes": [
+        "m",
+        "L",
+        "3XL",
+        "4XL"
+      ],
+      "emoji": "🎀",
+      "images": [
+        "images/a9d8f5c34guk.jpg",
+        "images/7ee48e683zvw.jpg",
+        "images/605062ba3y5g.jpg"
+      ],
+      "image": "images/a9d8f5c34guk.jpg",
+      "soldOut": false,
+      "badge": "",
+      "code": "",
+      "desc": {
+        "ar": "خامه قطينه ثقيله",
+        "en": "خامه قطينه ثقيله"
+      },
+      "colors": [],
+      "soldSizes": [],
+      "id": 34
+    },
+    {
+      "name": {
+        "ar": "بجامه كرز شمواه",
+        "en": "بجامه كرز شمواه"
+      },
+      "category": "winter",
+      "price": 75,
+      "oldPrice": 85,
+      "sizes": [
+        "M",
+        "L"
+      ],
+      "emoji": "🎀",
+      "images": [
+        "images/3df77fbd3mqk.jpg",
+        "images/fb5c7b83640.jpg",
+        "images/8c8bef5f2umw.jpg"
+      ],
+      "image": "images/3df77fbd3mqk.jpg",
+      "soldOut": false,
+      "badge": "",
+      "code": "",
+      "desc": {
+        "ar": "خامه شمواه",
+        "en": "خامه شمواه"
+      },
+      "colors": [],
+      "soldSizes": [],
+      "id": 38
+    },
+    {
+      "name": {
+        "ar": "بجامه حرير",
+        "en": "بجامه حرير"
+      },
+      "category": "c1795882477227",
+      "price": 55,
+      "oldPrice": 65,
+      "sizes": [
+        "L",
+        "XL"
+      ],
+      "emoji": "🎀",
+      "images": [
+        "images/a37edb3058do.jpg",
+        "images/de600fee45zg.jpg"
+      ],
+      "image": "images/a37edb3058do.jpg",
+      "soldOut": false,
+      "badge": "",
+      "code": "بجامه حرير الارنب",
+      "desc": {
+        "ar": "",
+        "en": ""
+      },
+      "colors": [],
+      "soldSizes": [],
+      "id": 47
+    },
+    {
+      "name": {
+        "ar": "بجامه حرير بلون الاصفر",
+        "en": "بجامه حرير بلون الاصفر"
+      },
+      "category": "c1795883281377",
+      "price": 55,
+      "oldPrice": 65,
+      "sizes": [
+        "M"
+      ],
+      "emoji": "🎀",
+      "images": [
+        "images/268bab894gaw.jpg",
+        "images/f6e2a9504e7w.jpg",
+        "images/9bd736624eco.jpg"
+      ],
+      "image": "images/268bab894gaw.jpg",
+      "soldOut": false,
+      "badge": "",
+      "code": "",
+      "desc": {
+        "ar": "بجامه حرير  ناعم (نص كم)",
+        "en": "بجامه حرير  ناعم (نص كم)"
+      },
+      "colors": [],
+      "soldSizes": [],
+      "id": 46
+    },
+    {
+      "name": {
+        "ar": "بجامه شتويه ثقيله",
+        "en": "بجامه شتويه ثقيله"
+      },
+      "category": "winter",
+      "price": 65,
+      "oldPrice": 75,
+      "sizes": [
+        "XL",
+        "XXL",
+        "XXXL"
+      ],
+      "emoji": "🎀",
+      "images": [
+        "images/8e9c2fa65v0g.jpg",
+        "images/cf1eb5c23ros.jpg",
+        "images/12226963ig8.jpg"
+      ],
+      "image": "images/8e9c2fa65v0g.jpg",
+      "soldOut": false,
+      "badge": "",
+      "code": "بجامه شانيل",
+      "desc": {
+        "ar": "خامه قطن ثقيله",
+        "en": "خامه قطن ثقيله"
+      },
+      "colors": [],
+      "soldSizes": [],
+      "id": 39
+    },
+    {
+      "name": {
+        "ar": "بجامه شتويه ناعمه",
+        "en": "بجامه شتويه ناعمه"
+      },
+      "category": "summer",
+      "price": 49,
+      "oldPrice": 55,
+      "sizes": [
+        "استندر (M L)"
+      ],
+      "emoji": "🎀",
+      "images": [
+        "images/5e728fb5uq8.jpg",
+        "images/8b5c75224cr4.jpg",
+        "images/71f23600492w.jpg"
+      ],
+      "image": "images/5e728fb5uq8.jpg",
+      "soldOut": false,
+      "badge": "",
+      "code": "30",
+      "desc": {
+        "ar": "",
+        "en": ""
+      },
+      "colors": [],
+      "soldSizes": [],
+      "id": 48
+    },
+    {
+      "name": {
+        "ar": "بجامه شمواه بلون الاخضر",
+        "en": "بجامه شمواه بلون الاخضر"
+      },
+      "category": "winter",
+      "price": 75,
+      "oldPrice": 85,
+      "sizes": [
+        "L",
+        "XL"
+      ],
+      "emoji": "🎀",
+      "images": [
+        "images/d0dbe6f14mm8.jpg",
+        "images/55fc333742ls.jpg",
+        "images/d7355c485mos.jpg"
+      ],
+      "image": "images/d0dbe6f14mm8.jpg",
+      "soldOut": false,
+      "badge": "",
+      "code": "",
+      "desc": {
+        "ar": "",
+        "en": ""
+      },
+      "colors": [],
+      "soldSizes": [],
+      "id": 45
+    },
+    {
+      "name": {
+        "ar": "بجامه هرير هورمز البرتقاليه",
+        "en": "بجامه هرير هورمز البرتقاليه"
+      },
+      "category": "c1795882477227",
+      "price": 55,
+      "oldPrice": 65,
+      "sizes": [
+        "L",
+        "XL"
+      ],
+      "emoji": "🎀",
+      "images": [
+        "images/4bf760b47dl0.jpg",
+        "images/7bcbcd2f7wns.jpg",
+        "images/9b3f523684n4.jpg"
+      ],
+      "image": "images/4bf760b47dl0.jpg",
+      "soldOut": false,
+      "badge": "",
+      "code": "",
+      "desc": {
+        "ar": "بجامه حرير ناعم",
+        "en": "بجامه حرير ناعم"
+      },
+      "colors": [],
+      "soldSizes": [],
+      "id": 44
+    },
+    {
+      "name": {
+        "ar": "بجامه شتويه قطنيه",
+        "en": "بجامه شتويه قطنيه"
+      },
+      "category": "winter",
+      "price": 65,
+      "oldPrice": 75,
+      "sizes": [
+        "M",
+        "L",
+        "XL"
+      ],
+      "emoji": "🎀",
+      "images": [
+        "images/b917ebb737tc.jpg",
+        "images/aa41472c4hmw.jpg",
+        "images/da56f6c62iys.jpg"
+      ],
+      "image": "images/b917ebb737tc.jpg",
+      "soldOut": false,
+      "badge": "",
+      "code": "71",
+      "desc": {
+        "ar": "بجامه شتويه قطنيه مبطنه",
+        "en": "بجامه شتويه قطنيه مبطنه"
+      },
+      "colors": [],
+      "soldSizes": [],
+      "id": 37
+    },
+    {
+      "name": {
+        "ar": "بجامه شتويه قطنيه",
+        "en": "بجامه شتويه قطنيه"
+      },
+      "category": "winter",
+      "price": 65,
+      "oldPrice": 75,
+      "sizes": [
+        "M",
+        "L",
+        "XL"
+      ],
+      "emoji": "🎀",
+      "images": [
+        "images/2f9ad90b3y9o.jpg",
+        "images/8e77679b3p9k.jpg",
+        "images/70eab2ee51ks.jpg"
+      ],
+      "image": "images/2f9ad90b3y9o.jpg",
+      "soldOut": false,
+      "badge": "",
+      "code": "70",
+      "desc": {
+        "ar": "",
+        "en": ""
+      },
+      "colors": [],
+      "soldSizes": [],
+      "id": 36
+    },
+    {
+      "name": {
+        "ar": "بجامه كاتفه",
+        "en": "بجامه كاتفه"
+      },
+      "category": "winter",
+      "price": 78,
+      "oldPrice": 85,
+      "sizes": [
+        "XL",
+        "XXL"
+      ],
+      "emoji": "🎀",
+      "images": [
+        "images/c68000e53ueg.jpg",
+        "images/a05081e53z0c.jpg",
+        "images/792bc0354hpg.jpg"
+      ],
+      "image": "images/c68000e53ueg.jpg",
+      "soldOut": false,
+      "badge": "",
+      "code": "61",
+      "desc": {
+        "ar": "",
+        "en": ""
+      },
+      "colors": [],
+      "soldSizes": [],
+      "id": 35
+    },
+    {
+      "name": {
+        "ar": "بجامه بلون الاخضر",
+        "en": "بجامه بلون الاخضر"
+      },
+      "category": "c1795883281377",
+      "price": 49,
+      "oldPrice": 55,
+      "sizes": [
+        "M",
+        "2XL",
+        "3XL"
+      ],
+      "emoji": "🎀",
+      "images": [
+        "images/3aa6df484dn4.jpg",
+        "images/1354640f4f48.jpg",
+        "images/3f9f70d14ny8.jpg"
+      ],
+      "image": "images/3aa6df484dn4.jpg",
+      "soldOut": false,
+      "badge": "",
+      "code": "",
+      "desc": {
+        "ar": "",
+        "en": ""
+      },
+      "colors": [],
+      "soldSizes": [],
+      "id": 42
+    },
     {
       "name": {
         "ar": "بجامه الكاروهات",
@@ -735,6 +1170,37 @@ window.STORE = {
       "colors": [],
       "id": 24,
       "code": "33"
+    },
+    {
+      "name": {
+        "ar": "بجامه صيفيه",
+        "en": "بجامه صيفيه"
+      },
+      "category": "summer",
+      "price": 49,
+      "oldPrice": 65,
+      "sizes": [
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "emoji": "🎀",
+      "images": [
+        "images/6617a6445vn8.jpg",
+        "images/645d00055qao.jpg",
+        "images/6c17e1b06cco.jpg"
+      ],
+      "image": "images/6617a6445vn8.jpg",
+      "soldOut": false,
+      "badge": "",
+      "code": "02",
+      "desc": {
+        "ar": "",
+        "en": ""
+      },
+      "colors": [],
+      "soldSizes": [],
+      "id": 43
     }
   ],
   "delivery": {
@@ -1950,5 +2416,6 @@ window.STORE = {
   "phones": [
     "0925788834",
     "0915788834"
-  ]
+  ],
+  "reviews": []
 };
