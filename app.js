@@ -7,6 +7,7 @@
   S.social = S.social || { facebook: "", tiktok: "" };
   S.pages = S.pages || {};
   S.reviews = Array.isArray(S.reviews) ? S.reviews : [];
+  S.coupons = Array.isArray(S.coupons) ? S.coupons : [];
   if (!Array.isArray(S.phones)) S.phones = ["0925788834", "0915788834"];
   const DEF_PAGES = {
     about: { ar: "برايد متجر بجامات ناعمة وأنيقة بلمسة وردية. نختار لك أجمل التصاميم والخامات المريحة لتنامي براحة وأناقة. اطلبي من الموقع ونتواصل معك لتأكيد طلبك وتوصيله.", en: "Bride is a store for soft, stylish pajamas with a pink touch. We pick the prettiest designs and the coziest fabrics. Order from the website and we will contact you to confirm and deliver your order." },
@@ -16,6 +17,7 @@
   const ordersOn = () => !!(S.orders && S.orders.endpoint);
   const UI = {
     ar: {
+      favL: "المفضلة", favAdd: "تمت الإضافة للمفضلة ❤️", favDel: "تمت الإزالة من المفضلة", vidBtn: "🎬 شاهدي الفيديو", vidBack: "🖼️ العودة للصور", cpPh: "عندك كوبون خصم؟ اكتبيه هنا", cpApply: "تطبيق", cpOk: "تم تطبيق الكوبون ✅", cpBad: "الكوبون غير صحيح أو منتهي", cpMin: "هذا الكوبون يحتاج طلبًا بقيمة {n} على الأقل", cpRemove: "إزالة", cpOff: "خصم الكوبون", iDisc: "خصم الكوبون", cpLine: "كوبون", phoneShort: "رقم الهاتف ناقص: كتبتِ {n} أرقام والمطلوب 10 أرقام (مثال: 0925788834)", rvAlt: "رأي زبونة",
       freeHint: "أضيفي منتجات بقيمة {n} للحصول على توصيل مجاني 🚚", freeDone: "🎉 مبروك! توصيلك مجاني",
       bLow: "بقي قطع قليلة", bBest: "الأكثر طلبًا", bNew: "جديد", shareL: "شاركي:", shareWa: "واتساب", shareFb: "فيسبوك", copyLink: "نسخ الرابط", linkCopied: "تم نسخ الرابط ✅", shareTxt: "شوفي هذا المنتج من برايد 💕",
       aboutT: "من نحن", policyT: "سياسة الإرجاع والتبديل", followUs: "تابعينا:", fbL: "فيسبوك", ttL: "تيك توك", waL: "واتساب", callUs: "اتصلي بنا:",
@@ -52,6 +54,7 @@
       foot: "بجامات ناعمة بلمسة وردية 💕", heroTitle: "بجامات ناعمة بأحلى التصاميم", heroSub: "اختاري مقاسك واطلبي عبر واتساب"
     },
     en: {
+      favL: "Favorites", favAdd: "Added to favorites ❤️", favDel: "Removed from favorites", vidBtn: "🎬 Watch video", vidBack: "🖼️ Back to photos", cpPh: "Have a discount coupon? Enter it here", cpApply: "Apply", cpOk: "Coupon applied ✅", cpBad: "Invalid or expired coupon", cpMin: "This coupon needs an order of at least {n}", cpRemove: "Remove", cpOff: "Coupon discount", iDisc: "Coupon discount", cpLine: "Coupon", phoneShort: "Phone number is incomplete: you typed {n} digits, 10 are required (e.g. 0925788834)", rvAlt: "Customer review",
       freeHint: "Add {n} more to get free delivery 🚚", freeDone: "🎉 Your delivery is free!",
       bLow: "Only a few left", bBest: "Best seller", bNew: "New", shareL: "Share:", shareWa: "WhatsApp", shareFb: "Facebook", copyLink: "Copy link", linkCopied: "Link copied ✅", shareTxt: "Check out this product from Bride 💕",
       aboutT: "About us", policyT: "Return & exchange policy", followUs: "Follow us:", fbL: "Facebook", ttL: "TikTok", waL: "WhatsApp", callUs: "Call us:",
@@ -102,6 +105,8 @@
   let cat = "all", q = "", cart = [], sortBy = "def", sizeF = "";
   try { cart = JSON.parse(localStorage.getItem("cart") || "[]"); } catch (e) {}
   const picked = {}, pickedColor = {};
+  let favs = []; try { favs = JSON.parse(localStorage.getItem("brideFav") || "[]"); } catch (e) {}
+  if (!Array.isArray(favs)) favs = [];
 
   const $ = (s) => document.querySelector(s);
   const t = (k) => UI[lang][k];
@@ -171,6 +176,17 @@
     return { kind: "ask" };
   }
   const subtotal = () => cart.reduce((a, i) => a + prod(i.id).price * i.qty, 0);
+  let couponCode = "";
+  const findCoupon = (c) => { const n = String(c || "").trim().toUpperCase(); return n ? (S.coupons || []).find((x) => x && x.active !== false && String(x.code || "").trim().toUpperCase() === n) || null : null; };
+  const couponsOn = () => (S.coupons || []).some((x) => x && x.active !== false && String(x.code || "").trim());
+  function couponState() {
+    const c = findCoupon(couponCode);
+    if (!c) return { c: null, discount: 0 };
+    const sub = subtotal(), min = +c.min || 0;
+    if (min && sub < min) return { c, discount: 0, min };
+    let d = c.type === "fixed" ? +c.value || 0 : Math.round(sub * (+c.value || 0) / 100);
+    return { c, discount: Math.max(0, Math.min(d, sub)) };
+  }
   const delText = (d) => (d.price ? money(d.price) : t("free"));
 
   function renderTotals() {
@@ -182,17 +198,36 @@
     if (!fh.hidden) { fh.textContent = sub >= fm ? t("freeDone") : t("freeHint").replace("{n}", money(fm - sub)); fh.classList.toggle("ok", sub >= fm); }
     $("#delRow").hidden = d.kind === "none" || d.kind === "needArea";
     $("#delPrice").textContent = priced ? delText(d) : t("delLater");
-    $("#total").textContent = money(sub + (priced ? d.price : 0));
+    const cs = couponState();
+    $("#cpBox").hidden = !(couponsOn() && cart.length);
+    $("#cpRow").hidden = !cs.discount; $("#cpVal").textContent = "−" + money(cs.discount);
+    const cm = $("#cpMsg"), applied = !!couponCode && !!cs.c;
+    $("#cpIn").parentElement.hidden = applied;
+    cm.hidden = !applied;
+    cm.className = "cpmsg" + (cs.discount ? " ok" : "");
+    cm.innerHTML = applied ? (cs.discount ? "🎟️ " + esc(cs.c.code) + " ✅" : esc(t("cpMin").replace("{n}", money(cs.min)))) + ` <button type="button" id="cpRm">${t("cpRemove")}</button>` : "";
+    if (applied) $("#cpRm").onclick = () => { couponCode = ""; renderTotals(); };
+    $("#total").textContent = money(sub - cs.discount + (priced ? d.price : 0));
     $("#totalLbl").textContent = d.kind === "ask" ? t("totalNoDel") : t("total");
     const box = $("#delInfo");
     box.hidden = d.kind === "none";
     box.textContent = d.kind === "city" ? `🚚 ${t("delTo")} ${d.name}: ${delText(d)}` : d.kind === "other" ? `🚚 ${t("delOther")}: ${delText(d)}` : d.kind === "ask" ? `🚚 ${t("delAsk")}` : d.kind === "needArea" ? t("needAreaHint").replace("{c}", localName()) : "";
   }
 
+  function applyCoupon() {
+    const c = findCoupon($("#cpIn").value);
+    if (!c) return toast(t("cpBad"));
+    couponCode = c.code; $("#cpIn").value = ""; renderTotals();
+    const cs = couponState();
+    toast(cs.discount ? t("cpOk") : t("cpMin").replace("{n}", money(cs.min)));
+  }
+  $("#cpBtn").onclick = applyCoupon;
+  $("#cpIn").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); applyCoupon(); } });
+
   function applyLang() {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-    document.title = S.name.ar + " | " + S.name.en;
+    document.title = S.name.ar + " | " + S.name.en + (lang === "ar" ? " — بجامات نسائية ناعمة في بنغازي، ليبيا" : " — Soft women's pajamas, Benghazi, Libya");
     $("#langBtn").textContent = lang === "ar" ? "EN" : "عربي";
     document.querySelectorAll("[data-t]").forEach((e) => { if (t(e.dataset.t) != null) e.textContent = t(e.dataset.t); });
     document.querySelectorAll("[data-tp]").forEach((e) => (e.placeholder = t(e.dataset.tp)));
@@ -237,8 +272,22 @@
   }
   const tagHtml = (p) => (p.badge === "low" || p.badge === "best" || p.badge === "new") ? `<span class="tagb ${p.badge}">${t({ low: "bLow", best: "bBest", new: "bNew" }[p.badge])}</span>` : "";
 
+  const favOn = (id) => favs.includes(id);
+  const favBtn = (id, cls) => `<button type="button" class="fav ${cls || ""} ${favOn(id) ? "on" : ""}" data-fav="${id}" aria-label="${t("favL")}">${favOn(id) ? "❤️" : "🤍"}</button>`;
+  function toggleFav(id) {
+    const i = favs.indexOf(id);
+    if (i >= 0) favs.splice(i, 1); else favs.push(id);
+    try { localStorage.setItem("brideFav", JSON.stringify(favs)); } catch (e) {}
+    toast(t(i >= 0 ? "favDel" : "favAdd"));
+    document.querySelectorAll('[data-fav="' + id + '"]').forEach((b) => { b.classList.toggle("on", favOn(id)); b.textContent = favOn(id) ? "❤️" : "🤍"; });
+    renderCats();
+    if (cat === "fav") renderGrid();
+  }
+  function bindFav() { document.querySelectorAll("[data-fav]").forEach((b) => (b.onclick = (e) => { e.stopPropagation(); toggleFav(+b.dataset.fav); })); }
   function renderCats() {
-    const list = [{ id: "all", ar: "الكل", en: "All", icon: "💖" }, { id: "offers", ar: "العروض", en: "Offers", icon: "🔥" }].concat(S.categories);
+    favs = favs.filter((id) => prod(id));
+    if (cat === "fav" && !favs.length) cat = "all";
+    const list = [{ id: "all", ar: "الكل", en: "All", icon: "💖" }, { id: "offers", ar: "العروض", en: "Offers", icon: "🔥" }].concat(favs.length ? [{ id: "fav", ar: "المفضلة", en: "Favorites", icon: "❤️" }] : [], S.categories);
     $("#cats").innerHTML = list.map((c) => `<button type="button" class="chip ${cat === c.id ? "on" : ""}" data-c="${esc(c.id)}">${c.icon ? esc(c.icon) + " " : ""}${esc(c[lang])}</button>`).join("");
     $("#cats").querySelectorAll("button").forEach((b) => (b.onclick = () => { cat = b.dataset.c; renderCats(); renderGrid(); }));
   }
@@ -252,7 +301,7 @@
   function renderReviews() {
     const list = (S.reviews || []).filter((r) => r && r.img);
     $("#reviewsSec").hidden = !list.length;
-    $("#reviews").innerHTML = list.map((r, i) => `<figure class="rv"><img src="${esc(r.img)}" alt="" loading="lazy" decoding="async" data-rv="${i}">${r.name || r.text ? `<figcaption>${r.text ? "“" + esc(r.text) + "”" : ""}${r.name ? `<b>— ${esc(r.name)}</b>` : ""}</figcaption>` : ""}</figure>`).join("");
+    $("#reviews").innerHTML = list.map((r, i) => `<figure class="rv"><img src="${esc(r.img)}" alt="${t("rvAlt")}" loading="lazy" decoding="async" data-rv="${i}">${r.name || r.text ? `<figcaption>${r.text ? "“" + esc(r.text) + "”" : ""}${r.name ? `<b>— ${esc(r.name)}</b>` : ""}</figcaption>` : ""}</figure>`).join("");
     $("#reviews").querySelectorAll("[data-rv]").forEach((im) => (im.onclick = () => openLb(list.map((r) => r.img), +im.dataset.rv)));
   }
 
@@ -285,7 +334,8 @@
   function renderGrid() {
     const items = S.products.filter((p) => {
       if (cat === "offers" && !(p.oldPrice > p.price)) return false;
-      if (cat !== "all" && cat !== "offers" && p.category !== cat) return false;
+      if (cat === "fav" && !favOn(p.id)) return false;
+      if (cat !== "all" && cat !== "offers" && cat !== "fav" && p.category !== cat) return false;
       if (sizeF && !(p.sizes.includes(sizeF) && !sizeOut(p, sizeF))) return false;
       return !q || (p.name.ar + " " + p.name.en).toLowerCase().includes(q.toLowerCase());
     });
@@ -301,7 +351,7 @@
       const cols = p.colors || [];
       return `<article class="card" data-card="${p.id}">
         ${off ? `<span class="badge"><svg class="ic"><use href="#bow"/></svg>${off}% ${t("off")}</span>` : ""}${tagHtml(p)}
-        <div class="pic" data-open="${p.id}">${pic}${im.length > 1 ? `<span class="multi">📷 ${im.length}</span>` : ""}${isOut(p) ? `<div class="soldtag">${t("sold")}</div>` : ""}</div>
+        <div class="pic" data-open="${p.id}">${pic}${im.length > 1 ? `<span class="multi">📷 ${im.length}</span>` : ""}${favBtn(p.id)}${isOut(p) ? `<div class="soldtag">${t("sold")}</div>` : ""}</div>
         <div class="info">
           <h4 data-open="${p.id}">${esc(p.name[lang])}</h4>
           <div class="price"><b>${money(p.price)}</b>${off ? `<s>${money(p.oldPrice)}</s>` : ""}</div>
@@ -320,6 +370,7 @@
     }));
     document.querySelectorAll("[data-add]").forEach((b) => (b.onclick = () => addToCart(+b.dataset.add, b)));
     document.querySelectorAll("[data-open]").forEach((b) => (b.onclick = () => openProduct(+b.dataset.open)));
+    bindFav();
   }
 
   function addToCart(id, btn) {
@@ -355,9 +406,19 @@
   }
 
   /* نافذة تفاصيل المنتج */
-  let pmId = null, pmIdx = 0;
-  function openProduct(id) { pmId = id; pmIdx = 0; renderModal(); $("#pm").hidden = false; document.body.style.overflow = "hidden"; }
-  function closeProduct() { $("#pm").hidden = true; pmId = null; document.body.style.overflow = ""; renderGrid(); }
+  let pmId = null, pmIdx = 0, pmVid = false;
+  function videoInfo(u) {
+    u = String(u || "").trim(); if (!u) return null;
+    let m = u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/);
+    if (m) return { k: "iframe", src: "https://www.youtube.com/embed/" + m[1] + "?rel=0&autoplay=1" };
+    m = u.match(/tiktok\.com\/.*\/video\/(\d+)/);
+    if (m) return { k: "iframe", src: "https://www.tiktok.com/embed/v2/" + m[1] };
+    if (/facebook\.com\/.*(?:videos|watch|reel)|fb\.watch/i.test(u)) return { k: "iframe", src: "https://www.facebook.com/plugins/video.php?show_text=false&href=" + encodeURIComponent(u) };
+    if (!/^https?:/i.test(u) || /\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(u)) return { k: "video", src: u };
+    return { k: "link", src: u };
+  }
+  function openProduct(id) { pmId = id; pmIdx = 0; pmVid = false; renderModal(); $("#pm").hidden = false; document.body.style.overflow = "hidden"; }
+  function closeProduct() { $("#pm").hidden = true; pmId = null; pmVid = false; $("#pmBody").innerHTML = ""; document.body.style.overflow = ""; renderGrid(); }
   function stepImg(d) { const n = imgsOf(prod(pmId)).length; if (n > 1) { pmIdx = (pmIdx + d + n) % n; renderModal(); } }
   function renderModal() {
     const p = prod(pmId);
@@ -365,14 +426,17 @@
     const im = imgsOf(p), rtl = lang === "ar", cols = p.colors || [];
     const off = p.oldPrice > p.price ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
     const desc = (p.desc && (p.desc[lang] || p.desc.ar || p.desc.en)) || "";
-    const main = im.length ? `<img src="${esc(im[pmIdx])}" alt="">` : `<div class="pm-emoji">${esc(p.emoji || "🎀")}</div>`;
+    const vi = videoInfo(p.video);
+    const main = pmVid && vi && vi.k !== "link" ? (vi.k === "video" ? `<video src="${esc(vi.src)}" controls autoplay playsinline preload="metadata"></video>` : `<iframe src="${esc(vi.src)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>`)
+      : im.length ? `<img src="${esc(im[pmIdx])}" alt="${esc(p.name[lang])}">` : `<div class="pm-emoji">${esc(p.emoji || "🎀")}</div>`;
     $("#pmBody").innerHTML = `
       <div class="pm-gal">
-        <div class="pm-main">${main}${im.length > 1 ? `<button type="button" class="pm-nav prev" data-nav="-1">${rtl ? "›" : "‹"}</button><button type="button" class="pm-nav next" data-nav="1">${rtl ? "‹" : "›"}</button>` : ""}</div>
-        ${im.length > 1 ? `<div class="pm-thumbs">${im.map((s, i) => `<button type="button" class="pm-th ${i === pmIdx ? "on" : ""}" data-th="${i}"><img src="${esc(s)}" alt=""></button>`).join("")}</div>` : ""}
+        <div class="pm-main ${pmVid ? "isvid" : ""}">${main}${im.length > 1 && !pmVid ? `<button type="button" class="pm-nav prev" data-nav="-1">${rtl ? "›" : "‹"}</button><button type="button" class="pm-nav next" data-nav="1">${rtl ? "‹" : "›"}</button>` : ""}</div>
+        ${im.length > 1 ? `<div class="pm-thumbs">${im.map((s, i) => `<button type="button" class="pm-th ${i === pmIdx ? "on" : ""}" data-th="${i}"><img src="${esc(s)}" alt="${esc(p.name[lang])} ${i + 1}"></button>`).join("")}</div>` : ""}
+        ${vi ? (vi.k === "link" ? `<a class="pill ghost pm-vid" href="${esc(vi.src)}" target="_blank" rel="noopener">${t("vidBtn")}</a>` : `<button type="button" class="pill ghost pm-vid" id="pmVid">${pmVid ? t("vidBack") : t("vidBtn")}</button>`) : ""}
       </div>
       <div class="pm-info">
-        ${tagHtml(p)}<h3>${esc(p.name[lang])}</h3>
+        ${tagHtml(p)}<div class="pm-titlerow"><h3>${esc(p.name[lang])}</h3>${favBtn(p.id, "inl")}</div>
         <div class="price"><b>${money(p.price)}</b>${off ? `<s>${money(p.oldPrice)}</s><span class="badge" style="position:static">${off}% ${t("off")}</span>` : ""}</div>
         ${desc ? `<p class="pm-desc">${esc(desc).replace(/\n/g, "<br>")}</p>` : ""}
         <div class="pm-lbl">${t("size")}</div>
@@ -403,6 +467,8 @@
       document.querySelectorAll("[data-mc]").forEach((x) => x.classList.toggle("on", x === b));
     }));
     $("#pmAdd").onclick = (e) => addToCart(p.id, e.currentTarget);
+    bindFav();
+    const pv = $("#pmVid"); if (pv) pv.onclick = () => { pmVid = !pmVid; renderModal(); };
     const mi = document.querySelector(".pm-main img"); if (mi) mi.onclick = () => openLb(im, pmIdx);
     const mn = document.querySelector(".pm-main");
     let x0 = null;
@@ -441,7 +507,7 @@
   const phoneList = () => (S.phones || []).map((x) => String(x).trim()).filter(Boolean);
   function invTotals() {
     const o = lastOrder, d = o.priced ? o.delPrice : 0;
-    return { del: o.priced ? (o.delPrice ? money(o.delPrice) : t("iFree")) : t("iLater"), total: money(o.sub + d) + (o.askDel ? " (" + t("iNoDel") + ")" : "") };
+    return { del: o.priced ? (o.delPrice ? money(o.delPrice) : t("iFree")) : t("iLater"), total: money(o.sub - (o.disc || 0) + d) + (o.askDel ? " (" + t("iNoDel") + ")" : "") };
   }
   function invoiceHtml() {
     const o = lastOrder, tt = invTotals();
@@ -452,6 +518,7 @@
       <div class="inv-sec"><h5>${t("iCust")}</h5>${info}</div>
       <div class="inv-sec"><h5>${t("iItems")}</h5><table>${rows}</table>
         <div class="inv-r" style="margin-top:6px"><span>${t("iSub")}</span><b>${money(o.sub)}</b></div>
+        ${o.disc ? `<div class="inv-r"><span>${t("iDisc")} (${esc(o.coupon)})</span><b>−${money(o.disc)}</b></div>` : ""}
         <div class="inv-r"><span>${t("iDel")}</span><b>${tt.del}</b></div>
         <div class="inv-r inv-tot"><span>${t("iTot")}</span><b>${tt.total}</b></div></div>
       ${o.note ? `<div class="inv-sec"><h5>${t("iNote")}</h5><div>${esc(o.note)}</div></div>` : ""}
@@ -499,7 +566,7 @@
       text(t("iSize") + ": " + i.size + (i.color ? " · " + t("iColor") + ": " + i.color : "") + "  ×" + i.qty, xs, y, FONT("600", 21), "#9a7a87", startA); y += 20; line(y + 6); y += 38;
     });
     const trow = (k, v, big) => { text(k, xs, y, FONT(big ? "800" : "600", big ? 32 : 25), big ? "#d9506e" : "#6b3a4f", startA); text(v, xe, y, FONT("800", big ? 32 : 25), big ? "#d9506e" : "#3d2230", endA); y += big ? 50 : 42; };
-    trow(t("iSub"), money(o.sub)); trow(t("iDel"), tt.del); line(y - 12, "#f7b6c8"); y += 42; trow(t("iTot"), tt.total, true);
+    trow(t("iSub"), money(o.sub)); if (o.disc) trow(t("iDisc") + " (" + o.coupon + ")", "−" + money(o.disc)); trow(t("iDel"), tt.del); line(y - 12, "#f7b6c8"); y += 42; trow(t("iTot"), tt.total, true);
     if (o.note) { y += 10; text(t("iNote"), xs, y, FONT("600", 21), "#9a7a87", startA); y += 34; wrap(o.note, FONT("600", 24), W - 2 * P).forEach((l) => { text(l, xs, y, FONT("600", 24), "#3d2230", startA); y += 34; }); }
     y += 24; rect(0, y, W, 130, "#fff8fa");
     text(t("iThanks"), W / 2, y + 48, FONT("800", 28), "#d9506e", "center");
@@ -536,23 +603,24 @@
     btn.disabled = true; btn.textContent = t("sending");
     const id = "BR-" + new Date().toISOString().slice(2, 10).replace(/-/g, "") + "-" + Math.floor(1000 + Math.random() * 9000);
     const items = cart.map((i) => { const p = prod(i.id); return { name: p.name.ar + (p.code ? " — كود " + p.code : ""), size: i.size, color: i.color || "", qty: i.qty, price: p.price, total: p.price * i.qty }; });
+    const cs = couponState(), disc = cs.discount;
     const order = {
       id, phone: v.phone, name: v.name, city: v.area ? (loc() && loc().name.ar) || "" : v.city, area: v.area, address: v.addr,
       pay: (PAYS.find((p) => p.id === v.payId) || {}).ar || v.payId, items, subtotal: v.sub,
       delivery: v.priced ? v.d.price : null, deliveryText: v.priced ? (v.d.price ? String(v.d.price) : "مجاني") : "يُحدد لاحقًا",
-      total: v.sub + (v.priced ? v.d.price : 0), totalNote: v.d.kind === "ask" ? "بدون التوصيل" : "",
+      total: v.sub - disc + (v.priced ? v.d.price : 0), coupon: disc ? cs.c.code : "", discount: disc, totalNote: v.d.kind === "ask" ? "بدون التوصيل" : "",
       note: v.note, currency: S.currency.ar, site: S.name.ar, hp: v.hp
     };
     const snap = {
       id, date: (() => { const d = new Date(), z = (n) => String(n).padStart(2, "0"); return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()) + " " + z(d.getHours()) + ":" + z(d.getMinutes()); })(),
       name: v.name, phone: v.phone, place: v.area ? [(loc() && loc().name[lang]) || "", v.area].filter(Boolean).join(" - ") : v.city, addr: v.addr, payId: v.payId, note: v.note,
       items: cart.map((i) => { const p = prod(i.id); return { n: p.name, size: i.size, color: i.color || "", qty: i.qty, total: p.price * i.qty }; }),
-      sub: v.sub, priced: !!v.priced, delPrice: v.priced ? v.d.price : null, askDel: v.d.kind === "ask"
+      sub: v.sub, disc, coupon: disc ? cs.c.code : "", priced: !!v.priced, delPrice: v.priced ? v.d.price : null, askDel: v.d.kind === "ask"
     };
     const ok = await sendOrder(order);
     btn.disabled = false; btn.textContent = t("sendOrder");
     if (!ok) return toast(t("sendFail"));
-    cart = []; saveCart(); form.reset(); payVal = ""; renderPay(); saveCust(v); prefill(); renderCart();
+    cart = []; couponCode = ""; saveCart(); form.reset(); payVal = ""; renderPay(); saveCust(v); prefill(); renderCart();
     $("#doneId").textContent = t("doneNo") + ": " + id;
     const dw = $("#doneWa");
     dw.hidden = !S.whatsapp;
@@ -606,16 +674,29 @@
     document.querySelectorAll("input[name=pay]").forEach((r) => (r.onchange = () => { payVal = r.value; updatePayNote(); }));
     updatePayNote();
   }
+  function phoneCheck(raw) {
+    let d = String(raw || "").replace(/\D/g, "");
+    const m = d.match(/^(?:00)?218(\d+)$/);
+    if (m) d = "0" + m[1].replace(/^0/, "");
+    if (/^9\d{8}$/.test(d)) d = "0" + d;
+    if ((/^09/.test(d) && d.length < 10) || d.length < 7) return { bad: true, n: d.length, d };
+    return { bad: false, n: d.length, d: /^09\d{8}$/.test(d) ? d : String(raw || "").trim() };
+  }
+  const phIn = document.querySelector('#orderForm [name=phone]');
+  const showPh = (on) => { const h = $("#phoneHint"); if (!h) return; h.hidden = !on; if (on) { const r = phoneCheck(phIn.value); h.textContent = t("phoneShort").replace("{n}", r.n); } phIn.classList.toggle("bad", !!on); };
+  phIn.addEventListener("blur", () => showPh(!!phIn.value.trim() && phoneCheck(phIn.value).bad));
+  phIn.addEventListener("input", () => { if (!$("#phoneHint").hidden && !phoneCheck(phIn.value).bad) showPh(false); });
   $("#orderForm").onsubmit = (e) => {
     e.preventDefault();
     if (!cart.length) return toast(t("cartEmpty"));
     const f = new FormData(e.target);
-    const phone = String(f.get("phone") || "").trim();
+    const pc = phoneCheck(f.get("phone"));
+    const phone = pc.d;
     const city = String(f.get("city") || "").trim();
     const area = String(f.get("area") || "").trim();
     const addr = String(f.get("address") || "").trim();
     const payId = String(f.get("pay") || "");
-    if (phone.replace(/\D/g, "").length < 7) return toast(t("phoneBad"));
+    if (pc.bad) { showPh(true); phIn.focus(); return toast(t("phoneShort").replace("{n}", pc.n)); }
     if (!city && !area) return toast(areas().length ? t("needPlace").replace("{c}", localName()) : t("needCity"));
     if (deliveryInfo().kind === "needArea") return toast(t("needAreaHint").replace("{c}", localName()));
     if (!addr) return toast(t("needAddr"));
@@ -625,14 +706,15 @@
       submitOrder(e.target, { phone, name: String(f.get("name") || "").trim(), city, area, addr, payId, note: String(f.get("note") || "").trim(), hp: String(f.get("website") || ""), d, priced, sub });
       return;
     }
+    const cdisc = couponState().discount;
     const lines = cart.map((i) => `• ${prod(i.id).name[lang]} | ${t("size")}: ${i.size}${i.color ? ` | ${t("colorL")}: ${i.color}` : ""} | x${i.qty} | ${money(prod(i.id).price * i.qty)}`).join("\n");
     const msg = `*${S.name[lang]} - ${t("order")}* 🎀\n` +
       (f.get("name") ? `${t("customer")}: ${f.get("name")}\n` : "") +
       `${t("tel")}: ${phone}\n` +
       (area ? `${t("cityL")}: ${localName()}\n${t("areaL")}: ${area}\n` : `${t("cityL")}: ${city}\n`) +
       `${t("addr")}: ${addr}\n${t("payL")}: ${(PAYS.find((p) => p.id === payId) || {})[lang] || payId}\n` +
-      `\n${t("items")}:\n${lines}\n\n${t("subtotal")}: ${money(sub)}\n${t("delivery")}: ${priced ? delText(d) : t("delLater")}\n` +
-      `*${d.kind === "ask" ? t("totalNoDel") : t("total")}: ${money(sub + (priced ? d.price : 0))}*` +
+      `\n${t("items")}:\n${lines}\n\n${t("subtotal")}: ${money(sub)}\n` + (cdisc ? `${t("cpLine")} ${couponState().c.code}: -${money(cdisc)}\n` : "") + `${t("delivery")}: ${priced ? delText(d) : t("delLater")}\n` +
+      `*${d.kind === "ask" ? t("totalNoDel") : t("total")}: ${money(sub - cdisc + (priced ? d.price : 0))}*` +
       (f.get("note") ? `\n${t("noteL")}: ${f.get("note")}` : "");
     window.open("https://wa.me/" + S.whatsapp + "?text=" + encodeURIComponent(msg), "_blank");
   };

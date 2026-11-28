@@ -3,7 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>برايد | Bride</title>
+<title>برايد | Bride — بجامات نسائية ناعمة في بنغازي، ليبيا</title>
+<meta name="description" content="برايد (Bride): متجر بجامات نسائية ناعمة وأنيقة في بنغازي، ليبيا. اختاري التصميم والمقاس واللون واطلبي بسهولة مع التوصيل لجميع المدن.">
+<meta name="keywords" content="بجامات, بجامات نسائية, بجامة, بجامات بنغازي, بجامات ليبيا, ملابس نوم, برايد, Bride, pajamas Libya, Benghazi">
+<link rel="canonical" href="https://bride.com.ly/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="برايد | Bride">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:url" content="https://bride.com.ly/">
+<meta property="og:title" content="برايد | Bride — بجامات نسائية ناعمة بلمسة وردية 💕">
+<meta property="og:description" content="أجمل تصاميم البجامات النسائية بخامات مريحة. اطلبي من الموقع بسهولة مع التوصيل لجميع مدن ليبيا.">
+<meta property="og:image" content="https://bride.com.ly/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="برايد | Bride — بجامات نسائية ناعمة 💕">
+<meta name="twitter:description" content="أجمل تصاميم البجامات النسائية. اطلبي من الموقع بسهولة.">
+<meta name="twitter:image" content="https://bride.com.ly/og-image.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ClothingStore","name":"برايد | Bride","alternateName":"Bride","url":"https://bride.com.ly/","logo":"https://bride.com.ly/logo.png","image":"https://bride.com.ly/og-image.jpg","description":"متجر بجامات نسائية ناعمة وأنيقة في بنغازي، ليبيا.","telephone":["+218925788834","+218915788834"],"priceRange":"$","address":{"@type":"PostalAddress","addressLocality":"بنغازي","addressCountry":"LY"},"areaServed":"LY","sameAs":["https://www.facebook.com/profile.php?id=100087224930004"]}</script>
 <link rel="icon" href="favicon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#ee6c87">
@@ -13,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
 
@@ -66,6 +84,7 @@
   </div>
 </header>
 
+<h1 class="sr-only">برايد Bride — بجامات نسائية ناعمة وأنيقة في بنغازي، ليبيا</h1>
 <section class="hero">
   <svg class="fl f1"><use href="#bow"/></svg>
   <svg class="fl f2"><use href="#heart"/></svg>
@@ -145,14 +164,20 @@
     <div class="panel-head"><h3 data-t="yourCart">سلتك</h3><button id="closeCart" class="pill ghost" type="button">✕</button></div>
     <div id="cartBody">
     <div id="cartItems"></div>
+    <div class="coupon" id="cpBox" hidden>
+      <div class="cp-in"><input id="cpIn" autocomplete="off" data-tp="cpPh" placeholder="عندك كوبون خصم؟ اكتبيه هنا"><button type="button" id="cpBtn" class="pill" data-t="cpApply">تطبيق</button></div>
+      <div id="cpMsg" class="cpmsg" hidden></div>
+    </div>
     <div class="sum">
       <div class="sum-row"><span data-t="subtotal">مجموع المنتجات</span><b id="sub"></b></div>
+      <div class="sum-row cp-row" id="cpRow" hidden><span data-t="cpOff">خصم الكوبون</span><b id="cpVal"></b></div>
       <div class="sum-row" id="delRow" hidden><span data-t="delivery">التوصيل</span><b id="delPrice"></b></div>
       <div id="freeHint" class="freehint" hidden></div>
       <div class="total"><span id="totalLbl" data-t="total">الإجمالي</span><b id="total"></b></div>
     </div>
     <form id="orderForm">
       <input name="phone" required inputmode="tel" data-tp="phone" placeholder="رقم الهاتف">
+      <div id="phoneHint" class="phint" hidden></div>
       <input name="name" data-tp="name" placeholder="الاسم (اختياري)">
       <div class="place">
         <div class="place-lbl" data-t="placeLbl">📍 مكان التوصيل (اختاري إحدى الخانتين)</div>
@@ -201,7 +226,7 @@
   </div>
 </aside>
 
-<script src="products.js?v=15"></script>
-<script src="app.js?v=15"></script>
+<script src="products.js?v=16"></script>
+<script src="app.js?v=16"></script>
 </body>
 </html>
