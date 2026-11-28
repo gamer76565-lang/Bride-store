@@ -208,7 +208,7 @@ window.STORE = {
         "ar": "بجامه حرير بلون الاصفر",
         "en": "بجامه حرير بلون الاصفر"
       },
-      "category": "c1795883281377",
+      "category": "c1795882477227",
       "price": 55,
       "oldPrice": 65,
       "sizes": [
@@ -268,7 +268,7 @@ window.STORE = {
         "ar": "بجامه شتويه ناعمه",
         "en": "بجامه شتويه ناعمه"
       },
-      "category": "summer",
+      "category": "winter",
       "price": 49,
       "oldPrice": 55,
       "sizes": [
