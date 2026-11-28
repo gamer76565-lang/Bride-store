@@ -592,6 +592,36 @@ window.STORE = {
     },
     {
       "name": {
+        "ar": "بجامه قطنيه ثقيله بلون الوردي",
+        "en": "بجامه قطنيه ثقيله بلون الوردي"
+      },
+      "category": "winter",
+      "price": 78,
+      "oldPrice": 95,
+      "sizes": [
+        "L",
+        "XL"
+      ],
+      "emoji": "🎀",
+      "images": [
+        "images/b19f27c11uro.jpg",
+        "images/24d752251muw.jpg",
+        "images/39fbe0c41mq8.jpg"
+      ],
+      "image": "images/b19f27c11uro.jpg",
+      "soldOut": true,
+      "desc": {
+        "ar": "خامه شتويه ثقيله من القطن",
+        "en": "خامه شتويه ثقيله من القطن"
+      },
+      "colors": [],
+      "id": 16,
+      "badge": "low",
+      "code": "",
+      "soldSizes": []
+    },
+    {
+      "name": {
         "ar": "بجامه كاتفه",
         "en": "بجامه كاتفه (كود 22)"
       },
@@ -814,34 +844,6 @@ window.STORE = {
       "colors": [],
       "id": 20,
       "badge": ""
-    },
-    {
-      "name": {
-        "ar": "بجامه قطنيه ثقيله بلون الوردي",
-        "en": "بجامه قطنيه ثقيله بلون الوردي"
-      },
-      "category": "winter",
-      "price": 78,
-      "oldPrice": 95,
-      "sizes": [
-        "L",
-        "XL"
-      ],
-      "emoji": "🎀",
-      "images": [
-        "images/b19f27c11uro.jpg",
-        "images/24d752251muw.jpg",
-        "images/39fbe0c41mq8.jpg"
-      ],
-      "image": "images/b19f27c11uro.jpg",
-      "soldOut": false,
-      "desc": {
-        "ar": "خامه شتويه ثقيله من القطن",
-        "en": "خامه شتويه ثقيله من القطن"
-      },
-      "colors": [],
-      "id": 16,
-      "badge": "low"
     },
     {
       "name": {
