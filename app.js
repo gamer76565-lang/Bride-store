@@ -389,7 +389,7 @@
     if (cols.length && !color) { shake(".colors"); return toast(t("pickColor")); }
     const ex = cart.find((i) => i.id === id && i.size === size && (i.color || "") === color);
     ex ? ex.qty++ : cart.push({ id, size, color, qty: 1 });
-    saveCart(); renderCart(); toast(t("added"));
+    saveCart(); renderCart(); toast(t("added")); track("add_to_cart", { items: [{ item_id: String(id), item_name: p.name.ar, price: p.price, quantity: 1 }] });
   }
 
   function renderCart() {
@@ -417,7 +417,7 @@
     if (!/^https?:/i.test(u) || /\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(u)) return { k: "video", src: u };
     return { k: "link", src: u };
   }
-  function openProduct(id) { pmId = id; pmIdx = 0; pmVid = false; renderModal(); $("#pm").hidden = false; document.body.style.overflow = "hidden"; }
+  function openProduct(id) { pmId = id; pmIdx = 0; pmVid = false; track("view_item", { items: [{ item_id: String(id) }] }); renderModal(); $("#pm").hidden = false; document.body.style.overflow = "hidden"; }
   function closeProduct() { $("#pm").hidden = true; pmId = null; pmVid = false; $("#pmBody").innerHTML = ""; document.body.style.overflow = ""; renderGrid(); }
   function stepImg(d) { const n = imgsOf(prod(pmId)).length; if (n > 1) { pmIdx = (pmIdx + d + n) % n; renderModal(); } }
   function renderModal() {
@@ -628,6 +628,7 @@
     const dm = $("#doneMs"), mid = String(S.messenger || "").trim().replace(/^https?:\/\/(www\.)?(m\.me|facebook\.com|fb\.com)\//i, "").replace(/\/+$/, "");
     dm.hidden = !mid; dm.href = "https://m.me/" + encodeURIComponent(mid);
     const df = $("#doneFb"); df.hidden = !mid; df.href = "https://www.facebook.com/" + encodeURIComponent(mid);
+    track("purchase", { transaction_id: id, value: v.sub - disc + (v.priced ? v.d.price : 0), currency: "LYD" });
     lastId = id; lastOrder = snap; renderInvoice(); applyDoneTexts();
     $("#cartBody").hidden = true; $("#done").hidden = false;
   }
@@ -763,6 +764,15 @@
   };
   if ("serviceWorker" in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(() => {});
 
+  /* إحصائيات الزوار (Google Analytics) - تعمل فقط إذا وضعتِ الرمز في لوحة التحكم */
+  const GA = String(S.gaId || "").trim();
+  const track = (n, p) => { try { if (window.gtag) window.gtag("event", n, p || {}); } catch (e) {} };
+  if (/^G-[A-Z0-9]{6,}$/i.test(GA) && !/\/admin\.html/.test(location.pathname)) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date()); window.gtag("config", GA);
+    const g = document.createElement("script"); g.async = true; g.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA); document.head.appendChild(g);
+  }
   prefill();
   applyLang();
   try { const pid = +new URLSearchParams(location.search).get("p"); if (pid && prod(pid)) openProduct(pid); } catch (e) {}

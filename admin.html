@@ -93,6 +93,10 @@ td .thumb{width:54px;height:54px;font-size:24px;border-style:solid}
         <p class="help">تظهر أسفل الموقع، وتضغط عليها الزبونة للاتصال مباشرة.</p></div>
     </div>
     <div class="row">
+      <div><label>رمز تتبع الزوار Google Analytics (اختياري)</label><input class="f" id="gaId" dir="ltr" placeholder="G-XXXXXXXXXX">
+        <p class="help">يعطيك عدد الزوار والموجودين الآن والزيارات والدول والأجهزة. الطريقة في ملف تحديث-المميزات-الجديدة.</p></div>
+    </div>
+    <div class="row">
       <div><label>رابط صفحة فيسبوك (اختياري)</label><input class="f" id="soFb" dir="ltr" placeholder="https://www.facebook.com/profile.php?id=..."><p class="help">إن تركتِه فارغًا يُؤخذ من خانة صفحة ماسنجر أعلاه.</p></div>
       <div><label>حساب تيك توك (اختياري)</label><input class="f" id="soTt" dir="ltr" placeholder="https://www.tiktok.com/@bride  أو  @bride"></div>
     </div>
@@ -112,6 +116,21 @@ td .thumb{width:54px;height:54px;font-size:24px;border-style:solid}
     <p class="help">ارفعي لقطات حقيقية لرسائل شكر من زبوناتك (بعد أخذ إذنهن وإخفاء أرقامهن). تظهر في الموقع في شريط «آراء زبوناتنا»، وتكبَّر عند الضغط عليها. حتى 12 صورة.</p>
     <div id="revList"></div>
     <div class="tools"><label class="mini" style="cursor:pointer;margin:0">+ إضافة صور آراء<input type="file" id="revFile" accept="image/*" multiple hidden></label></div>
+  </div>
+
+  <div class="box">
+    <h3>🎟️ كوبونات الخصم</h3>
+    <p class="help">اكتبي كودًا (مثل BRIDE10) ونوع الخصم: نسبة % أو مبلغ ثابت. تكتبه الزبونة في السلة فيُخصم من مجموع المنتجات. «الحد الأدنى» = أقل قيمة طلب ليعمل الكوبون (0 = بدون حد). الكوبونات تُرسَل مع الطلب فتظهر في الجدول والفاتورة. لا تنسي رفع products.js بعد التعديل.</p>
+    <div id="cpList"></div>
+    <div class="tools"><button type="button" class="mini" id="cpAdd">+ إضافة كوبون</button></div>
+  </div>
+
+  <div class="box">
+    <h3>📊 إحصائيات المبيعات</h3>
+    <p class="help">تُقرأ من جدول الطلبات (بدون الطلبات التجريبية والملغاة. لإلغاء طلب اكتبي «ملغي» في خانة الحالة). تحتاجين: رابط الطلبات (في الصندوق التالي) + كلمة سر الإحصائيات التي وضعتِها في السكربت (ADMIN_KEY).</p>
+    <div class="row"><div><label>كلمة سر الإحصائيات</label><input class="f" id="stKey" type="password" autocomplete="off" placeholder="ADMIN_KEY"></div></div>
+    <div class="tools"><button type="button" class="mini" id="stGo">🔄 عرض الإحصائيات</button></div>
+    <div id="stOut" class="help"></div>
   </div>
 
   <div class="box">
@@ -191,6 +210,8 @@ td .thumb{width:54px;height:54px;font-size:24px;border-style:solid}
           <p class="help">للقطعة بدون مقاسات اكتبي: مقاس واحد</p></div>
         <div><label>مقاسات نفذت (اختياري)</label><input class="f" id="soldSizes" placeholder="L, XL">
           <p class="help">اكتبي المقاسات التي نفذت فقط، فتظهر مشطوبة ولا تستطيع الزبونة طلبها. وإذا نفذت كل المقاسات تظهر القطعة «نفذت» تلقائيًا.</p></div>
+        <div><label>فيديو المنتج (اختياري)</label><input class="f" id="pvideo" dir="ltr" placeholder="رابط يوتيوب أو تيك توك أو فيسبوك، أو videos/اسم.mp4">
+          <p class="help">الصقي رابط الفيديو. للفيديو من جهازك: ضعي الملف داخل مجلد اسمه videos في GitHub ثم اكتبي videos/اسم-الملف.mp4 (يُفضَّل أن يكون صغيرًا أقل من 20MB).</p></div>
         <div><label>الألوان المتوفرة (اختياري، افصلي بفاصلة)</label><input class="f" id="colors" placeholder="وردي, أبيض, سماوي">
           <p class="help">اتركيه فارغًا إن كانت البجامة بلون واحد. تُلوَّن النقطة تلقائيًا للألوان المعروفة (وردي، أبيض، أسود...).</p></div>
       </div>
@@ -262,12 +283,13 @@ S.pages.policy = S.pages.policy && (S.pages.policy.ar || S.pages.policy.en) ? S.
 $("#anAr").value = S.announce.ar || ""; $("#anEn").value = S.announce.en || "";
 $("#fdMin").value = S.freeDelivery.min || ""; $("#soFb").value = S.social.facebook || ""; $("#soTt").value = S.social.tiktok || "";
 if (!Array.isArray(S.phones)) S.phones = ["0925788834", "0915788834"];
-$("#phNums").value = S.phones.join(", ");
+$("#phNums").value = S.phones.join(", "); $("#gaId").value = S.gaId || "";
 $("#abAr").value = S.pages.about.ar || ""; $("#abEn").value = S.pages.about.en || "";
 $("#poAr").value = S.pages.policy.ar || ""; $("#poEn").value = S.pages.policy.en || "";
-["phNums","anAr","anEn","fdMin","soFb","soTt","abAr","abEn","poAr","poEn"].forEach((id) => $("#" + id).addEventListener("input", () => {
+["gaId","phNums","anAr","anEn","fdMin","soFb","soTt","abAr","abEn","poAr","poEn"].forEach((id) => $("#" + id).addEventListener("input", () => {
   S.announce = { ar: $("#anAr").value.trim(), en: $("#anEn").value.trim() };
   S.freeDelivery = { min: +$("#fdMin").value || 0 };
+  S.gaId = $("#gaId").value.trim(); if (!S.gaId) delete S.gaId;
   S.phones = $("#phNums").value.split(/[,،]/).map((x) => x.trim()).filter(Boolean);
   S.social = { facebook: $("#soFb").value.trim(), tiktok: $("#soTt").value.trim() };
   S.pages = { about: { ar: $("#abAr").value.trim(), en: $("#abEn").value.trim() }, policy: { ar: $("#poAr").value.trim(), en: $("#poEn").value.trim() } };
@@ -295,6 +317,57 @@ $("#revFile").onchange = async (e) => {
   persist(); renderRev(); e.target.value = "";
 };
 renderRev();
+
+/* الكوبونات */
+S.coupons = Array.isArray(S.coupons) ? S.coupons : [];
+function renderCp() {
+  $("#cpList").innerHTML = S.coupons.map((c, i) => `<div class="rvA" style="align-items:center;gap:8px;flex-wrap:wrap">
+    <input class="f" style="max-width:150px;text-transform:uppercase" data-cc="${i}" dir="ltr" placeholder="الكود" value="${esc(c.code || "")}">
+    <select class="f" style="max-width:130px" data-ct="${i}"><option value="percent" ${c.type !== "fixed" ? "selected" : ""}>نسبة %</option><option value="fixed" ${c.type === "fixed" ? "selected" : ""}>مبلغ ثابت</option></select>
+    <input class="f" style="max-width:100px" type="number" min="0" step="any" data-cv="${i}" placeholder="القيمة" value="${c.value || ""}">
+    <input class="f" style="max-width:130px" type="number" min="0" step="any" data-cm="${i}" placeholder="الحد الأدنى" value="${c.min || ""}">
+    <label style="display:flex;gap:4px;align-items:center"><input type="checkbox" data-ca="${i}" ${c.active !== false ? "checked" : ""}> فعّال</label>
+    <button type="button" class="mini del" data-cx="${i}">حذف</button></div>`).join("") || '<p class="help">لا توجد كوبونات.</p>';
+  const up = () => { persist(); };
+  document.querySelectorAll("[data-cc]").forEach((x) => (x.oninput = () => { S.coupons[+x.dataset.cc].code = x.value.trim().toUpperCase(); up(); }));
+  document.querySelectorAll("[data-ct]").forEach((x) => (x.onchange = () => { S.coupons[+x.dataset.ct].type = x.value; up(); }));
+  document.querySelectorAll("[data-cv]").forEach((x) => (x.oninput = () => { S.coupons[+x.dataset.cv].value = +x.value || 0; up(); }));
+  document.querySelectorAll("[data-cm]").forEach((x) => (x.oninput = () => { S.coupons[+x.dataset.cm].min = +x.value || 0; up(); }));
+  document.querySelectorAll("[data-ca]").forEach((x) => (x.onchange = () => { S.coupons[+x.dataset.ca].active = x.checked; up(); }));
+  document.querySelectorAll("[data-cx]").forEach((x) => (x.onclick = () => { if (confirm("حذف هذا الكوبون؟")) { S.coupons.splice(+x.dataset.cx, 1); up(); renderCp(); } }));
+}
+$("#cpAdd").onclick = () => { S.coupons.push({ code: "", type: "percent", value: 10, min: 0, active: true }); persist(); renderCp(); };
+renderCp();
+
+/* الإحصائيات */
+try { $("#stKey").value = localStorage.getItem("brideStKey") || ""; } catch (e) {}
+$("#stGo").onclick = async () => {
+  const out = $("#stOut"), url = (S.orders && S.orders.endpoint || "").trim(), key = $("#stKey").value.trim();
+  if (!/^https:\/\//.test(url)) { out.textContent = "الصقي رابط استقبال الطلبات أولًا في الصندوق التالي."; return; }
+  if (!key) { out.textContent = "اكتبي كلمة سر الإحصائيات."; return; }
+  try { localStorage.setItem("brideStKey", key); } catch (e) {}
+  out.textContent = "جاري التحميل...";
+  try {
+    const r = await fetch(url + (url.includes("?") ? "&" : "?") + "stats=1&key=" + encodeURIComponent(key));
+    const j = await r.json();
+    if (!j || !j.ok) { out.textContent = "❌ " + (j && j.error === "bad key" ? "كلمة السر غير صحيحة، أو لم تضعيها في السكربت وتنشري نسخة جديدة." : (j && j.error) || "خطأ غير معروف"); return; }
+    renderStats(j.stats);
+  } catch (e) { out.textContent = "❌ تعذّر الجلب. تأكدي أنك حدّثتِ السكربت بالنسخة الجديدة ونشرتِ «إصدار جديد» (Deploy → Manage deployments → ✏️ → New version)."; }
+};
+function renderStats(st) {
+  const cur = (S.currency && S.currency.ar) || "";
+  const f = (n) => Math.round(n).toLocaleString("en") + " " + cur;
+  const card = (t, n, r) => `<div style="flex:1;min-width:120px;background:#fff3f6;border-radius:12px;padding:10px;text-align:center"><div style="color:#9a7a87;font-size:13px">${t}</div><b style="font-size:20px;color:#d9506e">${n}</b><div style="font-size:13px">${r}</div></div>`;
+  const mx = Math.max(1, ...st.days.map((d) => d.n)), tq = Math.max(1, ...(st.top.length ? st.top.map((x) => x.qty) : [1]));
+  $("#stOut").innerHTML = `<div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0">${card("اليوم", st.today.n + " طلب", f(st.today.rev))}${card("آخر 7 أيام", st.d7.n + " طلب", f(st.d7.rev))}${card("آخر 30 يوم", st.d30.n + " طلب", f(st.d30.rev))}${card("الإجمالي", st.orders + " طلب", f(st.revenue))}</div>
+    <p style="margin:10px 0 4px"><b>الطلبات آخر 14 يومًا</b></p>
+    <div style="display:flex;align-items:flex-end;gap:4px;height:110px;border-bottom:2px solid #f7b6c8">${st.days.map((d) => `<div title="${d.d}: ${d.n} طلب" style="flex:1;text-align:center;font-size:11px;color:#9a7a87"><div style="background:#ee6c87;border-radius:4px 4px 0 0;height:${Math.round(d.n / mx * 80)}px;min-height:${d.n ? 3 : 0}px"></div>${d.n || ""}</div>`).join("")}</div>
+    <p style="margin:12px 0 4px"><b>🏆 الأكثر مبيعًا (بالقطع)</b></p>
+    ${st.top.map((x) => `<div style="display:flex;align-items:center;gap:8px;margin:3px 0"><span style="flex:1;font-size:13px">${esc(x.name)}</span><div style="width:40%;background:#ffe3ec;border-radius:6px"><div style="width:${Math.round(x.qty / tq * 100)}%;background:#ee6c87;color:#fff;border-radius:6px;padding:0 6px;font-size:12px">${x.qty}</div></div></div>`).join("") || "<small>لا توجد بيانات بعد</small>"}
+    <p style="margin:12px 0 4px"><b>📍 أكثر المدن طلبًا</b></p>
+    ${st.cities.map((x) => `<span class="mini" style="display:inline-block;margin:2px">${esc(x.name)}: ${x.n}</span>`).join("") || "<small>لا توجد بيانات بعد</small>"}
+    <p style="margin:12px 0 0">🎟️ مرات استخدام الكوبونات: <b>${st.coupons}</b></p>`;
+}
 
 /* استقبال الطلبات */
 S.orders = S.orders || { endpoint: "", showWhatsApp: false };
@@ -483,7 +556,7 @@ function edit(id) {
   $("#price").value = p.price; $("#old").value = p.oldPrice || 0; $("#sizes").value = p.sizes.join(",");
   $("#emoji").value = p.emoji || ""; $("#sold").checked = !!p.soldOut; $("#badge").value = p.badge || ""; $("#pcode").value = p.code || ""; $("#soldSizes").value = (p.soldSizes || []).join(","); curImages = imgsOf(p).slice(); showThumb();
   $("#dAr").value = (p.desc && p.desc.ar) || ""; $("#dEn").value = (p.desc && p.desc.en) || "";
-  $("#colors").value = (p.colors || []).join(",");
+  $("#colors").value = (p.colors || []).join(","); $("#pvideo").value = p.video || "";
   $("#formTitle").textContent = "✏️ تعديل منتج"; $("#saveBtn").textContent = "حفظ التعديل"; $("#cancel").hidden = false;
   $("#formTitle").scrollIntoView({ behavior: "smooth", block: "center" });
 }
@@ -498,8 +571,10 @@ $("#pf").onsubmit = (e) => {
     sizes: $("#sizes").value.split(/[,،]/).map((s) => s.trim()).filter(Boolean),
     emoji: $("#emoji").value.trim() || "🎀", images: curImages.slice(), image: curImages[0] || "", soldOut: $("#sold").checked, badge: $("#badge").value, code: $("#pcode").value.trim(),
     desc: { ar: $("#dAr").value.trim(), en: $("#dEn").value.trim() || $("#dAr").value.trim() },
-    colors: $("#colors").value.split(/[,،]/).map((s) => s.trim()).filter(Boolean)
+    colors: $("#colors").value.split(/[,،]/).map((s) => s.trim()).filter(Boolean),
+    video: $("#pvideo").value.trim()
   };
+  if (!data.video) delete data.video;
   if (!data.sizes.length) data.sizes = ["مقاس واحد"];
   data.soldSizes = $("#soldSizes").value.split(/[,،]/).map((x) => x.trim()).filter((x) => data.sizes.includes(x));
   if (data.oldPrice && data.oldPrice <= data.price) data.oldPrice = 0;

@@ -2436,5 +2436,6 @@ window.STORE = {
       "min": 0,
       "active": false
     }
-  ]
+  ],
+  "gaId": "G-JZFDKK181Q"
 };
