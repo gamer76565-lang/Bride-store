@@ -118,6 +118,7 @@
   const disc = (p) => (p.oldPrice > p.price ? 1 - p.price / p.oldPrice : 0);
   const imgsOf = (p) => (p.images && p.images.length ? p.images : p.image ? [p.image] : []);
   const saveCart = () => { try { localStorage.setItem("cart", JSON.stringify(cart)); } catch (e) {} };
+  const optTxt = (i, sl, cl) => [i.size ? sl + ": " + i.size : "", i.color ? cl + ": " + i.color : ""].filter(Boolean).join(" · ");
   const hexOf = (c) => HEX[String(c).trim().toLowerCase()] || "";
   const clrChip = (attr, pid, c, on) => {
     const h = hexOf(c);
@@ -251,7 +252,7 @@
     $("#copy").textContent = "© " + new Date().getFullYear() + " " + S.name[lang];
     $("#area").placeholder = t("areaPh").replace("{c}", localName());
     updatePlaceUI(); renderPay();
-    renderCats(); renderFilters(); renderGrid(); renderCart(); renderReviews();
+    renderCats(); renderFilters(); renderStrip(); renderGrid(); renderCart(); renderReviews();
     if (pmId !== null) renderModal();
   }
 
@@ -331,6 +332,58 @@
     if (e.key === "ArrowRight") stepLb(1);
   });
 
+  /* شريط المنتجات المتحرك */
+  const REDUCE = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  let stripPos = 0, stripUser = 0, stripOwn = 0, stripLast = 0, stripAuto = false;
+  function renderStrip() {
+    const avail = S.products.filter((p) => !isOut(p)), chosen = avail.filter((p) => p.strip), list = chosen.length ? chosen : avail, w = $("#stripWrap");
+    w.hidden = !list.length;
+    if (!list.length) return;
+    let seq = list.slice(); while (seq.length < 10) seq = seq.concat(list);
+    const card = (p) => {
+      const im = imgsOf(p), off = p.oldPrice > p.price ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
+      return `<button type="button" class="st-i" dir="${lang === "ar" ? "rtl" : "ltr"}" data-sopen="${p.id}"><span class="st-p">${im.length ? `<img src="${esc(im[0])}" alt="${esc(p.name[lang])}" loading="lazy" decoding="async" draggable="false">` : esc(p.emoji || "🎀")}${off ? `<em>-${off}%</em>` : ""}</span><span class="st-n">${esc(p.name[lang])}</span><b class="st-pr">${money(p.price)}</b></button>`;
+    };
+    $("#strip").innerHTML = seq.concat(seq).map(card).join("");
+    stripPos = 0; $("#strip").scrollLeft = 0; stripAuto = false;
+  }
+  (function setupStrip() {
+    const el = $("#strip"); let drag = null, moved = false;
+    const hold = (ms) => { stripUser = ms === Infinity ? Infinity : performance.now() + ms; };
+    el.addEventListener("scroll", () => {
+      const half = el.scrollWidth / 2;
+      if (Math.abs(el.scrollLeft - stripOwn) > 3) hold(2500);
+      if (half > 0 && !stripAuto) { if (el.scrollLeft >= half) el.scrollLeft -= half; else if (el.scrollLeft <= 0) el.scrollLeft += half; }
+    }, { passive: true });
+    el.addEventListener("touchstart", () => hold(Infinity), { passive: true });
+    el.addEventListener("touchend", () => hold(2500), { passive: true });
+    el.addEventListener("touchcancel", () => hold(2500), { passive: true });
+    el.addEventListener("wheel", () => hold(2500), { passive: true });
+    el.addEventListener("mouseenter", () => hold(Infinity));
+    el.addEventListener("mouseleave", () => { if (!drag) hold(1500); });
+    el.addEventListener("mousedown", (e) => { drag = { x: e.clientX, s: el.scrollLeft }; moved = false; hold(Infinity); el.classList.add("grab"); });
+    window.addEventListener("mousemove", (e) => { if (!drag) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 5) moved = true; el.scrollLeft = drag.s - dx; });
+    window.addEventListener("mouseup", () => { if (!drag) return; drag = null; el.classList.remove("grab"); hold(2000); });
+    el.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-sopen]"); if (!b) return;
+      if (moved) { moved = false; return; }
+      openProduct(+b.dataset.sopen);
+    });
+    el.addEventListener("dragstart", (e) => e.preventDefault());
+    function tick(ts) {
+      const dt = Math.min(64, ts - (stripLast || ts)); stripLast = ts;
+      if (!$("#stripWrap").hidden && !REDUCE && !document.hidden && ts > stripUser) {
+        if (!stripAuto) { stripPos = el.scrollLeft; stripAuto = true; }
+        stripPos += 0.04 * dt;
+        const half = el.scrollWidth / 2;
+        if (half > 0 && stripPos >= half) stripPos -= half;
+        el.scrollLeft = stripPos; stripOwn = el.scrollLeft;
+      } else stripAuto = false;
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
+
   function renderGrid() {
     const items = S.products.filter((p) => {
       if (cat === "offers" && !(p.oldPrice > p.price)) return false;
@@ -355,7 +408,7 @@
         <div class="info">
           <h4 data-open="${p.id}">${esc(p.name[lang])}</h4>
           <div class="price"><b>${money(p.price)}</b>${off ? `<s>${money(p.oldPrice)}</s>` : ""}</div>
-          <div class="sizes">${p.sizes.map((s) => `<button type="button" class="size ${picked[p.id] === s ? "on" : ""}${sizeOut(p, s) ? " out" : ""}" data-p="${p.id}" data-s="${esc(s)}" ${sizeOut(p, s) ? `disabled title="${t("sizeOut")}"` : ""}>${esc(s)}</button>`).join("")}</div>
+          ${p.sizes.length ? "" : ""}<div class="sizes" ${p.sizes.length ? "" : "hidden"}>${p.sizes.map((s) => `<button type="button" class="size ${picked[p.id] === s ? "on" : ""}${sizeOut(p, s) ? " out" : ""}" data-p="${p.id}" data-s="${esc(s)}" ${sizeOut(p, s) ? `disabled title="${t("sizeOut")}"` : ""}>${esc(s)}</button>`).join("")}</div>
           ${cols.length ? `<div class="colors">${cols.map((c) => clrChip("data-pc", p.id, c, pickedColor[p.id] === c)).join("")}</div>` : ""}
           <button type="button" class="add" data-add="${p.id}" ${isOut(p) ? "disabled" : ""}>${isOut(p) ? t("sold") : t("add")}</button>
         </div></article>`;
@@ -384,7 +437,7 @@
       const box = wrap && wrap.querySelector(sel);
       if (box) { box.classList.remove("shake"); void box.offsetWidth; box.classList.add("shake"); }
     };
-    if (!size) { shake(".sizes"); return toast(t("pickSize")); }
+    if (p.sizes.length && !size) { shake(".sizes"); return toast(t("pickSize")); }
     if (sizeOut(p, size)) return toast(t("sizeOut"));
     if (cols.length && !color) { shake(".colors"); return toast(t("pickColor")); }
     const ex = cart.find((i) => i.id === id && i.size === size && (i.color || "") === color);
@@ -397,7 +450,7 @@
     $("#cartCount").textContent = cart.reduce((a, i) => a + i.qty, 0);
     $("#cartItems").innerHTML = cart.length ? cart.map((i, idx) => {
       const p = prod(i.id);
-      return `<div class="line"><div>${esc(p.name[lang])}<small>${t("size")}: ${esc(i.size)}${i.color ? " · " + t("colorL") + ": " + esc(i.color) : ""} · ${money(p.price)}</small></div>
+      return `<div class="line"><div>${esc(p.name[lang])}<small>${esc(optTxt(i, t("size"), t("colorL")))}${optTxt(i, "", "") ? " · " : ""}${money(p.price)}</small></div>
         <div class="qty"><button type="button" data-m="${idx}">−</button><span>${i.qty}</span><button type="button" data-pl="${idx}">+</button></div></div>`;
     }).join("") : `<p class="empty">${t("cartEmpty")}</p>`;
     renderTotals();
@@ -439,8 +492,8 @@
         ${tagHtml(p)}<div class="pm-titlerow"><h3>${esc(p.name[lang])}</h3>${favBtn(p.id, "inl")}</div>
         <div class="price"><b>${money(p.price)}</b>${off ? `<s>${money(p.oldPrice)}</s><span class="badge" style="position:static">${off}% ${t("off")}</span>` : ""}</div>
         ${desc ? `<p class="pm-desc">${esc(desc).replace(/\n/g, "<br>")}</p>` : ""}
-        <div class="pm-lbl">${t("size")}</div>
-        <div class="sizes">${p.sizes.map((s) => `<button type="button" class="size ${picked[p.id] === s ? "on" : ""}${sizeOut(p, s) ? " out" : ""}" data-ms="${esc(s)}" ${sizeOut(p, s) ? `disabled title="${t("sizeOut")}"` : ""}>${esc(s)}</button>`).join("")}</div>
+        ${p.sizes.length ? `<div class="pm-lbl">${t("size")}</div>` : ""}
+        <div class="sizes" ${p.sizes.length ? "" : "hidden"}>${p.sizes.map((s) => `<button type="button" class="size ${picked[p.id] === s ? "on" : ""}${sizeOut(p, s) ? " out" : ""}" data-ms="${esc(s)}" ${sizeOut(p, s) ? `disabled title="${t("sizeOut")}"` : ""}>${esc(s)}</button>`).join("")}</div>
         ${cols.length ? `<div class="pm-lbl">${t("colorL")}</div><div class="colors">${cols.map((c) => clrChip("data-mc", p.id, c, pickedColor[p.id] === c)).join("")}</div>` : ""}
         <button type="button" class="add" id="pmAdd" ${isOut(p) ? "disabled" : ""}>${isOut(p) ? t("sold") : t("add")}</button>
         <div class="share"><small>${t("shareL")}</small>
@@ -513,7 +566,7 @@
     const o = lastOrder, tt = invTotals();
     const info = [[t("iName"), o.name], [t("iPhone"), o.phone], [t("iPlace"), o.place], [t("iAddr"), o.addr], [t("iPay"), payName(o.payId)]]
       .filter((x) => x[1]).map(([k, v]) => `<div class="inv-r"><span>${k}</span><b>${esc(v)}</b></div>`).join("");
-    const rows = o.items.map((i) => `<tr><td><b>${esc(i.n[lang] || i.n.ar)}</b><small>${t("iSize")}: ${esc(i.size)}${i.color ? " · " + t("iColor") + ": " + esc(i.color) : ""}</small></td><td>×${i.qty}</td><td>${money(i.total)}</td></tr>`).join("");
+    const rows = o.items.map((i) => `<tr><td><b>${esc(i.n[lang] || i.n.ar)}</b><small>${esc(optTxt(i, t("iSize"), t("iColor")))}</small></td><td>×${i.qty}</td><td>${money(i.total)}</td></tr>`).join("");
     return `<div class="inv-head"><div><h4>${t("iTitle")}</h4><small>${t("iNo")}: ${esc(o.id)}</small><small>${t("iDate")}: ${esc(o.date)}</small><span class="inv-st">${t("iStatus")}</span></div><img src="logo.png" alt=""></div>
       <div class="inv-sec"><h5>${t("iCust")}</h5>${info}</div>
       <div class="inv-sec"><h5>${t("iItems")}</h5><table>${rows}</table>
@@ -563,7 +616,7 @@
       const nm = wrap(i.n[lang] || i.n.ar, FONT("700", 26), 540);
       text(money(i.total), xe, y, FONT("800", 26), "#3d2230", endA);
       nm.forEach((l) => { text(l, xs, y, FONT("700", 26), "#3d2230", startA); y += 36; });
-      text(t("iSize") + ": " + i.size + (i.color ? " · " + t("iColor") + ": " + i.color : "") + "  ×" + i.qty, xs, y, FONT("600", 21), "#9a7a87", startA); y += 20; line(y + 6); y += 38;
+      text(optTxt(i, t("iSize"), t("iColor")) + (optTxt(i, "", "") ? "  " : "") + "×" + i.qty, xs, y, FONT("600", 21), "#9a7a87", startA); y += 20; line(y + 6); y += 38;
     });
     const trow = (k, v, big) => { text(k, xs, y, FONT(big ? "800" : "600", big ? 32 : 25), big ? "#d9506e" : "#6b3a4f", startA); text(v, xe, y, FONT("800", big ? 32 : 25), big ? "#d9506e" : "#3d2230", endA); y += big ? 50 : 42; };
     trow(t("iSub"), money(o.sub)); if (o.disc) trow(t("iDisc") + " (" + o.coupon + ")", "−" + money(o.disc)); trow(t("iDel"), tt.del); line(y - 12, "#f7b6c8"); y += 42; trow(t("iTot"), tt.total, true);
@@ -708,7 +761,7 @@
       return;
     }
     const cdisc = couponState().discount;
-    const lines = cart.map((i) => `• ${prod(i.id).name[lang]} | ${t("size")}: ${i.size}${i.color ? ` | ${t("colorL")}: ${i.color}` : ""} | x${i.qty} | ${money(prod(i.id).price * i.qty)}`).join("\n");
+    const lines = cart.map((i) => `• ${prod(i.id).name[lang]}${i.size ? ` | ${t("size")}: ${i.size}` : ""}${i.color ? ` | ${t("colorL")}: ${i.color}` : ""} | x${i.qty} | ${money(prod(i.id).price * i.qty)}`).join("\n");
     const msg = `*${S.name[lang]} - ${t("order")}* 🎀\n` +
       (f.get("name") ? `${t("customer")}: ${f.get("name")}\n` : "") +
       `${t("tel")}: ${phone}\n` +

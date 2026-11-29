@@ -206,8 +206,8 @@ td .thumb{width:54px;height:54px;font-size:24px;border-style:solid}
         <div><label>السعر</label><input class="f" id="price" type="number" min="0" step="any" required></div>
         <div><label>السعر قبل الخصم (للعروض)</label><input class="f" id="old" type="number" min="0" step="any" value="0">
           <p class="help">لعمل عرض: اكتبي هنا السعر القديم الأعلى، وفي خانة السعر السعر الجديد. اتركيه 0 إن لا يوجد عرض.</p></div>
-        <div><label>المقاسات (افصلي بفاصلة)</label><input class="f" id="sizes" placeholder="S,M,L,XL" required>
-          <p class="help">للقطعة بدون مقاسات اكتبي: مقاس واحد</p></div>
+        <div><label>المقاسات (افصلي بفاصلة)</label><input class="f" id="sizes" placeholder="S,M,L,XL">
+          <p class="help">للمنتجات التي ليس لها مقاسات (معدات تجميل مثلًا) اتركي الخانة فارغة، ولن يُطلب من الزبونة اختيار مقاس.</p></div>
         <div><label>مقاسات نفذت (اختياري)</label><input class="f" id="soldSizes" placeholder="L, XL">
           <p class="help">اكتبي المقاسات التي نفذت فقط، فتظهر مشطوبة ولا تستطيع الزبونة طلبها. وإذا نفذت كل المقاسات تظهر القطعة «نفذت» تلقائيًا.</p></div>
         <div><label>فيديو المنتج (اختياري)</label><input class="f" id="pvideo" dir="ltr" placeholder="رابط يوتيوب أو تيك توك أو فيسبوك، أو videos/اسم.mp4">
@@ -229,7 +229,8 @@ td .thumb{width:54px;height:54px;font-size:24px;border-style:solid}
         <div><label>شارة على المنتج (اختياري)</label><select class="f" id="badge"><option value="">بدون شارة</option><option value="low">بقي قطع قليلة</option><option value="best">الأكثر طلبًا</option><option value="new">جديد</option></select>
           <p class="help">تظهر على صورة المنتج وتحفّز الزبونة على الشراء.</p>
         <label style="margin-top:14px">إيموجي بديل (يظهر إن لم تضعي صورة)</label><input class="f" id="emoji" value="🎀">
-          <label class="chk" style="margin-top:14px"><input type="checkbox" id="sold"> نفذت الكمية</label></div>
+          <label class="chk" style="margin-top:14px"><input type="checkbox" id="sold"> نفذت الكمية</label>
+          <label class="chk" style="margin-top:8px"><input type="checkbox" id="pstrip"> 🎞️ إظهار في الشريط المتحرك أعلى الموقع</label></div>
       </div>
       <div class="tools">
         <button class="pill" type="submit" id="saveBtn">حفظ المنتج</button>
@@ -240,7 +241,7 @@ td .thumb{width:54px;height:54px;font-size:24px;border-style:solid}
 
   <div class="box">
     <h3>📦 المنتجات (<span id="count">0</span>)</h3>
-    <div style="overflow:auto"><table><thead><tr><th>الترتيب</th><th></th><th>المنتج</th><th>القسم</th><th>السعر</th><th>المقاسات</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div style="overflow:auto"><table><thead><tr><th>الترتيب</th><th></th><th>المنتج</th><th>القسم</th><th>السعر</th><th>المقاسات</th><th>الشريط</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
   </div>
 </main>
 
@@ -532,14 +533,16 @@ function renderRows() {
     <td>${esc(catName(p.category))}</td>
     <td>${p.price}${p.oldPrice > p.price ? ` <s style="color:var(--muted)">${p.oldPrice}</s>` : ""}</td>
     <td>${p.sizes.map((x) => ((p.soldSizes || []).includes(x) ? `<s style="color:#c0283c">${esc(x)}</s>` : esc(x))).join("، ")}${p.colors && p.colors.length ? `<br><small style="color:var(--muted)">🎨 ${esc(p.colors.join("، "))}</small>` : ""}</td>
+    <td><button class="mini ${p.strip ? "ok" : ""}" data-st="${p.id}" title="إظهار/إخفاء من الشريط المتحرك">${p.strip ? "✅ فيه" : "➕ أضيفه"}</button></td>
     <td style="white-space:nowrap"><button class="mini" data-e="${p.id}">تعديل</button>
       <button class="mini ${p.soldOut ? "ok" : ""}" data-s="${p.id}">${p.soldOut ? "متوفرة" : "نفذت"}</button>
-      <button class="mini del" data-d="${p.id}">حذف</button></td></tr>`).join("") || `<tr><td colspan="7" style="text-align:center;color:var(--muted)">لا توجد منتجات بعد</td></tr>`;
+      <button class="mini del" data-d="${p.id}">حذف</button></td></tr>`).join("") || `<tr><td colspan="8" style="text-align:center;color:var(--muted)">لا توجد منتجات بعد</td></tr>`;
   const mv = (from, to) => { const a = S.products; to = Math.max(0, Math.min(a.length - 1, to)); if (from === to) return; a.splice(to, 0, a.splice(from, 1)[0]); persist(); renderRows(); };
   document.querySelectorAll("[data-top]").forEach((b) => (b.onclick = () => mv(+b.dataset.top, 0)));
   document.querySelectorAll("[data-up]").forEach((b) => (b.onclick = () => mv(+b.dataset.up, +b.dataset.up - 1)));
   document.querySelectorAll("[data-dn]").forEach((b) => (b.onclick = () => mv(+b.dataset.dn, +b.dataset.dn + 1)));
   document.querySelectorAll("[data-bot]").forEach((b) => (b.onclick = () => mv(+b.dataset.bot, S.products.length - 1)));
+  document.querySelectorAll("[data-st]").forEach((b) => (b.onclick = () => { const p = S.products.find((x) => x.id === +b.dataset.st); p.strip = !p.strip; persist(); renderRows(); }));
   document.querySelectorAll("[data-e]").forEach((b) => (b.onclick = () => edit(+b.dataset.e)));
   document.querySelectorAll("[data-s]").forEach((b) => (b.onclick = () => { const p = S.products.find((x) => x.id === +b.dataset.s); p.soldOut = !p.soldOut; persist(); renderRows(); }));
   document.querySelectorAll("[data-d]").forEach((b) => (b.onclick = () => {
@@ -554,7 +557,7 @@ function edit(id) {
   const p = S.products.find((x) => x.id === id); editId = id;
   $("#nAr").value = p.name.ar; $("#nEn").value = p.name.en; $("#cat").value = p.category;
   $("#price").value = p.price; $("#old").value = p.oldPrice || 0; $("#sizes").value = p.sizes.join(",");
-  $("#emoji").value = p.emoji || ""; $("#sold").checked = !!p.soldOut; $("#badge").value = p.badge || ""; $("#pcode").value = p.code || ""; $("#soldSizes").value = (p.soldSizes || []).join(","); curImages = imgsOf(p).slice(); showThumb();
+  $("#emoji").value = p.emoji || ""; $("#sold").checked = !!p.soldOut; $("#pstrip").checked = !!p.strip; $("#badge").value = p.badge || ""; $("#pcode").value = p.code || ""; $("#soldSizes").value = (p.soldSizes || []).join(","); curImages = imgsOf(p).slice(); showThumb();
   $("#dAr").value = (p.desc && p.desc.ar) || ""; $("#dEn").value = (p.desc && p.desc.en) || "";
   $("#colors").value = (p.colors || []).join(","); $("#pvideo").value = p.video || "";
   $("#formTitle").textContent = "✏️ تعديل منتج"; $("#saveBtn").textContent = "حفظ التعديل"; $("#cancel").hidden = false;
@@ -572,10 +575,9 @@ $("#pf").onsubmit = (e) => {
     emoji: $("#emoji").value.trim() || "🎀", images: curImages.slice(), image: curImages[0] || "", soldOut: $("#sold").checked, badge: $("#badge").value, code: $("#pcode").value.trim(),
     desc: { ar: $("#dAr").value.trim(), en: $("#dEn").value.trim() || $("#dAr").value.trim() },
     colors: $("#colors").value.split(/[,،]/).map((s) => s.trim()).filter(Boolean),
-    video: $("#pvideo").value.trim()
+    video: $("#pvideo").value.trim(), strip: $("#pstrip").checked
   };
   if (!data.video) delete data.video;
-  if (!data.sizes.length) data.sizes = ["مقاس واحد"];
   data.soldSizes = $("#soldSizes").value.split(/[,،]/).map((x) => x.trim()).filter((x) => data.sizes.includes(x));
   if (data.oldPrice && data.oldPrice <= data.price) data.oldPrice = 0;
   if (editId) Object.assign(S.products.find((p) => p.id === editId), data);
