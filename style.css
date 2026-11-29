@@ -320,3 +320,18 @@ html[dir=ltr] .panel{border-radius:28px 0 0 28px}
 .pm-vid{display:block;width:100%;text-align:center;margin-top:10px}
 .pm-main video,.pm-main iframe{width:100%;height:100%;border:0;background:#000;display:block}
 @media (max-width:600px){.fav{width:30px;height:30px;font-size:15px;bottom:6px;inset-inline-start:6px}.fav.inl{width:36px;height:36px;font-size:18px}}
+
+/* ===== v18: شريط متحرك + إخفاء الترتيب والمقاسات مؤقتًا ===== */
+.sortbar{display:none!important}
+.strip-wrap{margin:4px 0 16px;width:100%;max-width:100%;overflow:hidden;contain:layout paint}
+.strip{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;direction:ltr;scrollbar-width:none;padding:6px 2px 10px;-webkit-overflow-scrolling:touch;cursor:grab;user-select:none;-webkit-user-select:none;width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+.strip::-webkit-scrollbar{display:none}
+.strip.grab{cursor:grabbing}
+.st-i{flex:0 0 132px;width:132px;min-width:132px;max-width:132px;background:#fff;border:2px solid var(--pink-l);border-radius:16px;box-shadow:0 4px 12px rgba(238,108,135,.12);overflow:hidden;padding:0 0 8px;font:inherit;cursor:pointer;display:flex;flex-direction:column;text-align:center;color:inherit;box-sizing:border-box}
+.st-p{display:flex;align-items:center;justify-content:center;width:100%;height:0;padding-bottom:120%;position:relative;overflow:hidden;background:linear-gradient(135deg,#fff5f8,#ffe3ec);font-size:44px;line-height:0}
+.st-p img{position:absolute;top:0;left:0;width:100%;height:100%;max-width:100%;object-fit:contain;pointer-events:none}
+.st-p em{position:absolute;top:6px;inset-inline-start:6px;background:var(--pink-d);color:#fff;font-style:normal;font-size:11px;font-weight:800;line-height:1.4;padding:1px 8px;border-radius:999px;z-index:1}
+.st-n{font-weight:700;font-size:13px;line-height:1.35;padding:6px 8px 2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.9em}
+.st-pr{color:var(--pink-d);font-size:14px}
+@media (min-width:700px){.st-i{flex-basis:170px;width:170px;min-width:170px;max-width:170px}.st-n{font-size:14px}}
+.st-e{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:44px;line-height:1}

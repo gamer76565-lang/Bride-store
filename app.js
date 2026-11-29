@@ -342,7 +342,7 @@
     let seq = list.slice(); while (seq.length < 10) seq = seq.concat(list);
     const card = (p) => {
       const im = imgsOf(p), off = p.oldPrice > p.price ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
-      return `<button type="button" class="st-i" dir="${lang === "ar" ? "rtl" : "ltr"}" data-sopen="${p.id}"><span class="st-p">${im.length ? `<img src="${esc(im[0])}" alt="${esc(p.name[lang])}" loading="lazy" decoding="async" draggable="false">` : esc(p.emoji || "🎀")}${off ? `<em>-${off}%</em>` : ""}</span><span class="st-n">${esc(p.name[lang])}</span><b class="st-pr">${money(p.price)}</b></button>`;
+      return `<button type="button" class="st-i" dir="${lang === "ar" ? "rtl" : "ltr"}" data-sopen="${p.id}"><span class="st-p">${im.length ? `<img src="${esc(im[0])}" alt="${esc(p.name[lang])}" loading="lazy" decoding="async" draggable="false">` : `<i class="st-e">${esc(p.emoji || "🎀")}</i>`}${off ? `<em>-${off}%</em>` : ""}</span><span class="st-n">${esc(p.name[lang])}</span><b class="st-pr">${money(p.price)}</b></button>`;
     };
     $("#strip").innerHTML = seq.concat(seq).map(card).join("");
     stripPos = 0; $("#strip").scrollLeft = 0; stripAuto = false;
