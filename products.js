@@ -128,7 +128,7 @@ window.STORE = {
         "images/4fc7453c2xy8.jpg"
       ],
       "image": "images/ab20d7b243e8.jpg",
-      "soldOut": false,
+      "soldOut": true,
       "badge": "",
       "code": "01",
       "desc": {
@@ -137,7 +137,8 @@ window.STORE = {
       },
       "colors": [],
       "soldSizes": [],
-      "id": 41
+      "id": 41,
+      "strip": false
     },
     {
       "name": {
