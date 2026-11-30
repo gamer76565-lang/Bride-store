@@ -60,9 +60,7 @@ window.STORE = {
       "category": "c1795695263832",
       "price": 165,
       "oldPrice": 175,
-      "sizes": [
-        "G"
-      ],
+      "sizes": [],
       "emoji": "🎀",
       "images": [
         "images/c0458267299c.jpg",
@@ -80,7 +78,8 @@ window.STORE = {
       },
       "colors": [],
       "soldSizes": [],
-      "id": 49
+      "id": 49,
+      "strip": true
     },
     {
       "name": {
