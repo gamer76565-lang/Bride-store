@@ -179,8 +179,6 @@ window.STORE = {
       "price": 78,
       "oldPrice": 85,
       "sizes": [
-        "m",
-        "L",
         "3XL",
         "4XL"
       ],
@@ -200,7 +198,8 @@ window.STORE = {
       },
       "colors": [],
       "soldSizes": [],
-      "id": 34
+      "id": 34,
+      "strip": false
     },
     {
       "name": {
@@ -459,7 +458,7 @@ window.STORE = {
         "images/da56f6c62iys.jpg"
       ],
       "image": "images/b917ebb737tc.jpg",
-      "soldOut": false,
+      "soldOut": true,
       "badge": "",
       "code": "71",
       "desc": {
@@ -640,7 +639,7 @@ window.STORE = {
         "images/a14512752794.jpg"
       ],
       "image": "images/c53cd60a1rsg.jpg",
-      "soldOut": false,
+      "soldOut": true,
       "badge": "",
       "desc": {
         "ar": "",
