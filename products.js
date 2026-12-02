@@ -79,7 +79,7 @@ window.STORE = {
         "en": ""
       },
       "colors": [],
-      "strip": false,
+      "strip": true,
       "soldSizes": [],
       "id": 53
     },
@@ -109,7 +109,7 @@ window.STORE = {
         "en": ""
       },
       "colors": [],
-      "strip": false,
+      "strip": true,
       "soldSizes": [],
       "id": 52
     },
@@ -878,7 +878,8 @@ window.STORE = {
       },
       "colors": [],
       "id": 29,
-      "code": "12"
+      "code": "12",
+      "strip": true
     },
     {
       "name": {
@@ -962,7 +963,8 @@ window.STORE = {
       "desc": {
         "ar": "خامه قطنيه ناعمه مبطنه قطن",
         "en": "خامه قطنيه ناعمه مبطنه قطن"
-      }
+      },
+      "strip": true
     },
     {
       "name": {
@@ -1021,7 +1023,8 @@ window.STORE = {
       },
       "id": 10,
       "badge": "best",
-      "colors": []
+      "colors": [],
+      "strip": true
     },
     {
       "name": {
@@ -1141,7 +1144,8 @@ window.STORE = {
         "en": ""
       },
       "colors": [],
-      "id": 28
+      "id": 28,
+      "strip": true
     },
     {
       "name": {
