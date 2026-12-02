@@ -54,6 +54,98 @@ window.STORE = {
   "products": [
     {
       "name": {
+        "ar": "بحامه قطنيه مبطنه",
+        "en": "بحامه قطنيه مبطنه"
+      },
+      "category": "winter",
+      "price": 65,
+      "oldPrice": 0,
+      "sizes": [
+        "L",
+        "XL"
+      ],
+      "emoji": "🎀",
+      "images": [
+        "images/a9508f943c3k.jpg",
+        "images/b6b5acf42yi4.jpg",
+        "images/e11565ff3174.jpg"
+      ],
+      "image": "images/a9508f943c3k.jpg",
+      "soldOut": false,
+      "badge": "new",
+      "code": "61",
+      "desc": {
+        "ar": "",
+        "en": ""
+      },
+      "colors": [],
+      "strip": false,
+      "soldSizes": [],
+      "id": 53
+    },
+    {
+      "name": {
+        "ar": "بجامه كاتفه",
+        "en": "بجامه كاتفه"
+      },
+      "category": "winter",
+      "price": 78,
+      "oldPrice": 85,
+      "sizes": [
+        "XL",
+        "XXL"
+      ],
+      "emoji": "🎀",
+      "images": [
+        "images/6cf39342449o.jpg",
+        "images/fc2e78183wug.jpg"
+      ],
+      "image": "images/6cf39342449o.jpg",
+      "soldOut": false,
+      "badge": "low",
+      "code": "60",
+      "desc": {
+        "ar": "",
+        "en": ""
+      },
+      "colors": [],
+      "strip": false,
+      "soldSizes": [],
+      "id": 52
+    },
+    {
+      "name": {
+        "ar": "بجامه كاتفه",
+        "en": "بجامه كاتفه"
+      },
+      "category": "winter",
+      "price": 78,
+      "oldPrice": 85,
+      "sizes": [
+        "XL",
+        "XXL"
+      ],
+      "emoji": "🎀",
+      "images": [
+        "images/c68000e53ueg.jpg",
+        "images/a05081e53z0c.jpg",
+        "images/792bc0354hpg.jpg"
+      ],
+      "image": "images/c68000e53ueg.jpg",
+      "soldOut": false,
+      "badge": "low",
+      "code": "61",
+      "desc": {
+        "ar": "",
+        "en": ""
+      },
+      "colors": [],
+      "soldSizes": [],
+      "id": 35,
+      "strip": false
+    },
+    {
+      "name": {
         "ar": "بجامه هالو كاتي الورديه",
         "en": "بجامه هالو كاتي الورديه"
       },
@@ -555,36 +647,6 @@ window.STORE = {
     },
     {
       "name": {
-        "ar": "بجامه كاتفه",
-        "en": "بجامه كاتفه"
-      },
-      "category": "winter",
-      "price": 78,
-      "oldPrice": 85,
-      "sizes": [
-        "XL",
-        "XXL"
-      ],
-      "emoji": "🎀",
-      "images": [
-        "images/c68000e53ueg.jpg",
-        "images/a05081e53z0c.jpg",
-        "images/792bc0354hpg.jpg"
-      ],
-      "image": "images/c68000e53ueg.jpg",
-      "soldOut": false,
-      "badge": "",
-      "code": "61",
-      "desc": {
-        "ar": "",
-        "en": ""
-      },
-      "colors": [],
-      "soldSizes": [],
-      "id": 35
-    },
-    {
-      "name": {
         "ar": "بجامه بلون الاخضر",
         "en": "بجامه بلون الاخضر"
       },
@@ -779,7 +841,7 @@ window.STORE = {
         "images/66be12e72ato.jpg"
       ],
       "image": "images/41afe1bd1muw.jpg",
-      "soldOut": false,
+      "soldOut": true,
       "badge": "",
       "desc": {
         "ar": "",
