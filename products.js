@@ -54,6 +54,100 @@ window.STORE = {
   "products": [
     {
       "name": {
+        "ar": "بجامه كاتفه",
+        "en": "بجامه كاتفه"
+      },
+      "category": "winter",
+      "price": 78,
+      "oldPrice": 85,
+      "sizes": [
+        "XL",
+        "XXL"
+      ],
+      "emoji": "🎀",
+      "images": [
+        "images/74efb05739yg.jpg",
+        "images/2d4cde801hcc.jpg",
+        "images/9c840e473wfo.jpg"
+      ],
+      "image": "images/74efb05739yg.jpg",
+      "soldOut": false,
+      "badge": "low",
+      "code": "",
+      "desc": {
+        "ar": "",
+        "en": ""
+      },
+      "colors": [],
+      "strip": false,
+      "soldSizes": [],
+      "id": 56
+    },
+    {
+      "name": {
+        "ar": "بجامه كاتفه",
+        "en": "بجامه كاتفه"
+      },
+      "category": "winter",
+      "price": 78,
+      "oldPrice": 85,
+      "sizes": [
+        "XL",
+        "XXL"
+      ],
+      "emoji": "🎀",
+      "images": [
+        "images/28290cfb3dno.jpg",
+        "images/7690963d5d8o.jpg",
+        "images/25adec174k34.jpg"
+      ],
+      "image": "images/28290cfb3dno.jpg",
+      "soldOut": false,
+      "badge": "low",
+      "code": "65",
+      "desc": {
+        "ar": "",
+        "en": ""
+      },
+      "colors": [],
+      "strip": false,
+      "soldSizes": [],
+      "id": 55
+    },
+    {
+      "name": {
+        "ar": "بجامه كاتفه",
+        "en": "بجامه كاتفه"
+      },
+      "category": "winter",
+      "price": 78,
+      "oldPrice": 85,
+      "sizes": [
+        "XL",
+        "XXL"
+      ],
+      "emoji": "🎀",
+      "images": [
+        "images/4c4fafd23c2g.jpg",
+        "images/8cc51d9a4fzk.jpg",
+        "images/8e4036b43j7w.jpg",
+        "images/4860d57a3er8.jpg"
+      ],
+      "image": "images/4c4fafd23c2g.jpg",
+      "soldOut": false,
+      "badge": "low",
+      "code": "62",
+      "desc": {
+        "ar": "",
+        "en": ""
+      },
+      "colors": [],
+      "strip": false,
+      "soldSizes": [],
+      "id": 54
+    },
+    {
+      "name": {
         "ar": "بحامه قطنيه مبطنه",
         "en": "بحامه قطنيه مبطنه"
       },
