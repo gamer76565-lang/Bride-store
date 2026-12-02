@@ -1088,32 +1088,6 @@ window.STORE = {
     },
     {
       "name": {
-        "ar": "بجامه بيضاء مزينه بقلوب",
-        "en": "بجامه بيضاء مزينه بقلوب"
-      },
-      "category": "winter",
-      "price": 55,
-      "oldPrice": 65,
-      "sizes": [
-        "L",
-        "XL"
-      ],
-      "emoji": "🎀",
-      "images": [
-        "images/d91f9de61klg.jpg",
-        "images/75c6191f1dy0.jpg",
-        "images/d9612af21cos.jpg"
-      ],
-      "image": "images/d91f9de61klg.jpg",
-      "soldOut": false,
-      "desc": {
-        "ar": "خامه قطن ناعم و مبطنه",
-        "en": "خامه قطن ناعم و مبطنه"
-      },
-      "id": 14
-    },
-    {
-      "name": {
         "ar": "بجامه الفيونكه الرصاصيه",
         "en": "بجامه الفيونكه الرصاصيه 2"
       },
