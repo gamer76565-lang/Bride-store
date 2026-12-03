@@ -2936,7 +2936,7 @@ window.STORE = {
     "en": ""
   },
   "freeDelivery": {
-    "min": 350
+    "min": 500
   },
   "social": {
     "facebook": "https://www.facebook.com/profile.php?id=100087224930004&locale=ar_AR",
@@ -2959,7 +2959,7 @@ window.STORE = {
   "reviews": [],
   "coupons": [
     {
-      "code": "1212",
+      "code": "BRIDE",
       "type": "percent",
       "value": 10,
       "min": 0,
@@ -2970,7 +2970,7 @@ window.STORE = {
       "type": "percent",
       "value": 10,
       "min": 0,
-      "active": false
+      "active": true
     }
   ],
   "gaId": "G-JZFDKK181Q"
