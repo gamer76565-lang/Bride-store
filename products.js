@@ -364,7 +364,7 @@ window.STORE = {
         "en": "بجامه هالو كاتي الورديه"
       },
       "category": "winter",
-      "price": 55,
+      "price": 59,
       "oldPrice": 65,
       "sizes": [
         "L",
@@ -383,7 +383,11 @@ window.STORE = {
         "en": "خامه قطن مبطنه"
       },
       "colors": [],
-      "id": 17
+      "id": 17,
+      "badge": "",
+      "code": "",
+      "strip": false,
+      "soldSizes": []
     },
     {
       "name": {
@@ -1160,8 +1164,8 @@ window.STORE = {
         "en": "بجامه فيونكه الورديه"
       },
       "category": "winter",
-      "price": 59,
-      "oldPrice": 65,
+      "price": 65,
+      "oldPrice": 0,
       "sizes": [
         "s",
         "m",
@@ -1179,7 +1183,11 @@ window.STORE = {
         "ar": "خامه قطنيه ناعمه مبطنه قطن",
         "en": "خامه قطنيه ناعمه مبطنه قطن"
       },
-      "strip": true
+      "strip": true,
+      "badge": "",
+      "code": "",
+      "colors": [],
+      "soldSizes": []
     },
     {
       "name": {
