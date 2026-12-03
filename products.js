@@ -1001,7 +1001,7 @@ window.STORE = {
         "images/85c0a4741zb8.jpg"
       ],
       "image": "images/8d6560e91624.jpg",
-      "soldOut": false,
+      "soldOut": true,
       "badge": "",
       "desc": {
         "ar": "",
