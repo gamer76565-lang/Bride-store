@@ -319,7 +319,7 @@ window.STORE = {
         "images/792bc0354hpg.jpg"
       ],
       "image": "images/c68000e53ueg.jpg",
-      "soldOut": false,
+      "soldOut": true,
       "badge": "low",
       "code": "61",
       "desc": {
@@ -1089,7 +1089,7 @@ window.STORE = {
         "images/5bf8262d15jk.jpg"
       ],
       "image": "images/a75040d21a74.jpg",
-      "soldOut": false,
+      "soldOut": true,
       "badge": "",
       "desc": {
         "ar": "",
