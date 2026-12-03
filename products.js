@@ -135,7 +135,7 @@ window.STORE = {
         "images/25adec174k34.jpg"
       ],
       "image": "images/28290cfb3dno.jpg",
-      "soldOut": false,
+      "soldOut": true,
       "badge": "low",
       "code": "65",
       "desc": {
@@ -198,7 +198,7 @@ window.STORE = {
         "images/4860d57a3er8.jpg"
       ],
       "image": "images/4c4fafd23c2g.jpg",
-      "soldOut": false,
+      "soldOut": true,
       "badge": "low",
       "code": "62",
       "desc": {
