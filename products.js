@@ -701,7 +701,7 @@ window.STORE = {
         "images/12226963ig8.jpg"
       ],
       "image": "images/8e9c2fa65v0g.jpg",
-      "soldOut": false,
+      "soldOut": true,
       "badge": "",
       "code": "بجامه شانيل",
       "desc": {
