@@ -552,7 +552,7 @@ window.STORE = {
         "images/605062ba3y5g.jpg"
       ],
       "image": "images/a9d8f5c34guk.jpg",
-      "soldOut": false,
+      "soldOut": true,
       "badge": "",
       "code": "",
       "desc": {
