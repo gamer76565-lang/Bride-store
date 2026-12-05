@@ -760,7 +760,7 @@ window.STORE = {
         "images/d7355c485mos.jpg"
       ],
       "image": "images/d0dbe6f14mm8.jpg",
-      "soldOut": false,
+      "soldOut": true,
       "badge": "",
       "code": "",
       "desc": {
@@ -1119,7 +1119,7 @@ window.STORE = {
         "images/5701abe81op0.jpg"
       ],
       "image": "images/2de42bf71ovs.jpg",
-      "soldOut": false,
+      "soldOut": true,
       "desc": {
         "ar": "",
         "en": ""
