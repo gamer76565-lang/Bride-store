@@ -17,6 +17,7 @@
   const ordersOn = () => !!(S.orders && S.orders.endpoint);
   const UI = {
     ar: {
+      catT: "تسوّقي حسب القسم",
       favL: "المفضلة", favAdd: "تمت الإضافة للمفضلة ❤️", favDel: "تمت الإزالة من المفضلة", vidBtn: "🎬 شاهدي الفيديو", vidBack: "🖼️ العودة للصور", cpPh: "عندك كوبون خصم؟ اكتبيه هنا", cpApply: "تطبيق", cpOk: "تم تطبيق الكوبون ✅", cpBad: "الكوبون غير صحيح أو منتهي", cpMin: "هذا الكوبون يحتاج طلبًا بقيمة {n} على الأقل", cpRemove: "إزالة", cpOff: "خصم الكوبون", iDisc: "خصم الكوبون", cpLine: "كوبون", phoneShort: "رقم الهاتف ناقص: كتبتِ {n} أرقام والمطلوب 10 أرقام (مثال: 0925788834)", rvAlt: "رأي زبونة",
       freeHint: "أضيفي منتجات بقيمة {n} للحصول على توصيل مجاني 🚚", freeDone: "🎉 مبروك! توصيلك مجاني",
       bLow: "بقي قطع قليلة", bBest: "الأكثر طلبًا", bNew: "جديد", shareL: "شاركي:", shareWa: "واتساب", shareFb: "فيسبوك", copyLink: "نسخ الرابط", linkCopied: "تم نسخ الرابط ✅", shareTxt: "شوفي هذا المنتج من برايد 💕",
@@ -54,6 +55,7 @@
       foot: "بجامات ناعمة بلمسة وردية 💕", heroTitle: "بجامات ناعمة بأحلى التصاميم", heroSub: "اختاري مقاسك واطلبي عبر واتساب"
     },
     en: {
+      catT: "Shop by category",
       favL: "Favorites", favAdd: "Added to favorites ❤️", favDel: "Removed from favorites", vidBtn: "🎬 Watch video", vidBack: "🖼️ Back to photos", cpPh: "Have a discount coupon? Enter it here", cpApply: "Apply", cpOk: "Coupon applied ✅", cpBad: "Invalid or expired coupon", cpMin: "This coupon needs an order of at least {n}", cpRemove: "Remove", cpOff: "Coupon discount", iDisc: "Coupon discount", cpLine: "Coupon", phoneShort: "Phone number is incomplete: you typed {n} digits, 10 are required (e.g. 0925788834)", rvAlt: "Customer review",
       freeHint: "Add {n} more to get free delivery 🚚", freeDone: "🎉 Your delivery is free!",
       bLow: "Only a few left", bBest: "Best seller", bNew: "New", shareL: "Share:", shareWa: "WhatsApp", shareFb: "Facebook", copyLink: "Copy link", linkCopied: "Link copied ✅", shareTxt: "Check out this product from Bride 💕",
@@ -289,8 +291,11 @@
     favs = favs.filter((id) => prod(id));
     if (cat === "fav" && !favs.length) cat = "all";
     const list = [{ id: "all", ar: "الكل", en: "All", icon: "💖" }, { id: "offers", ar: "العروض", en: "Offers", icon: "🔥" }].concat(favs.length ? [{ id: "fav", ar: "المفضلة", en: "Favorites", icon: "❤️" }] : [], S.categories);
-    $("#cats").innerHTML = list.map((c) => `<button type="button" class="chip ${cat === c.id ? "on" : ""}" data-c="${esc(c.id)}">${c.icon ? esc(c.icon) + " " : ""}${esc(c[lang])}</button>`).join("");
-    $("#cats").querySelectorAll("button").forEach((b) => (b.onclick = () => { cat = b.dataset.c; renderCats(); renderGrid(); }));
+    $("#cats").innerHTML = list.map((c) => `<button type="button" class="chip cat ${cat === c.id ? "on" : ""}" data-c="${esc(c.id)}"><span class="ci">${esc(c.icon || "🎀")}</span><span class="cn">${esc(c[lang] || c.ar)}</span></button>`).join("");
+    $("#cats").querySelectorAll("button").forEach((b) => (b.onclick = () => {
+      cat = b.dataset.c; renderCats(); renderGrid();
+      const g = $("#grid"); if (g && g.scrollIntoView) g.scrollIntoView({ behavior: "smooth", block: "start" });
+    }));
   }
 
   function renderFilters() {
@@ -827,6 +832,15 @@
     const g = document.createElement("script"); g.async = true; g.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA); document.head.appendChild(g);
   }
   prefill();
+  (function pickDefaultCat() {
+    const dc = S.defaultCat;
+    if (dc === "all") return;
+    if (dc && S.categories.some((c) => c.id === dc)) { cat = dc; return; }
+    if (dc === undefined || dc === "") {
+      const m = S.categories.find((c) => /^\s*(ال)?بجامات\s*$/.test(c.ar || "") || /^\s*pajamas?\s*$/i.test(c.en || ""));
+      if (m) cat = m.id;
+    }
+  })();
   applyLang();
   try { const pid = +new URLSearchParams(location.search).get("p"); if (pid && prod(pid)) openProduct(pid); } catch (e) {}
 })();

@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20">
+<link rel="stylesheet" href="style.css?v=21">
 </head>
 <body>
 
@@ -113,7 +113,8 @@
   <div class="sec-title"><svg class="ic"><use href="#spark"/></svg><h3 data-t="products">منتجاتنا</h3><svg class="ic"><use href="#spark"/></svg></div>
   <div class="filters">
     <input id="search" type="search" data-tp="search" placeholder="ابحثي عن منتج...">
-    <div id="cats" class="chips"></div>
+    <div class="cat-title" data-t="catT">تسوّقي حسب القسم</div>
+    <div id="cats" class="chips catgrid"></div>
     <div class="sortbar"><select id="sortSel" aria-label="sort"></select><select id="sizeSel" aria-label="size" hidden></select></div>
   </div>
   <div id="grid" class="grid"></div>
@@ -227,7 +228,7 @@
   </div>
 </aside>
 
-<script src="products.js?v=20"></script>
-<script src="app.js?v=20"></script>
+<script src="products.js?v=21"></script>
+<script src="app.js?v=21"></script>
 </body>
 </html>
