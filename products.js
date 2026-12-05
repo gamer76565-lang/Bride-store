@@ -77,7 +77,7 @@ window.STORE = {
       ],
       "image": "images/186308e43r4w.jpg",
       "soldOut": false,
-      "badge": "",
+      "badge": "new",
       "code": "",
       "desc": {
         "ar": "",
