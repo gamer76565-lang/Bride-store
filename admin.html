@@ -268,6 +268,8 @@ td .thumb{width:54px;height:54px;font-size:24px;border-style:solid}
 
   <div class="box">
     <h3>📦 المنتجات (<span id="count">0</span>)</h3>
+    <input class="f" id="qCode" placeholder="🔎 اكتبي كود المنتج أو اسمه ليظهر لك" style="margin-bottom:10px" inputmode="search">
+    <p class="help" id="qMsg" style="margin-top:-4px"></p>
     <div style="overflow:auto"><table><thead><tr><th>الترتيب</th><th></th><th>المنتج</th><th>القسم</th><th>السعر</th><th>المقاسات</th><th>الشريط</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
   </div>
 </main>
@@ -560,7 +562,8 @@ function catName(id) { const c = S.categories.find((x) => x.id === id); return c
 function renderRows() {
   $("#count").textContent = S.products.length;
   const last = S.products.length - 1;
-  $("#rows").innerHTML = S.products.map((p, i) => `<tr>
+  const qv = ($("#qCode") ? $("#qCode").value : "").trim().toLowerCase();
+  $("#rows").innerHTML = S.products.map((p, i) => qv && !(String(p.code || "").toLowerCase().includes(qv) || String(p.name.ar || "").toLowerCase().includes(qv) || String(p.name.en || "").toLowerCase().includes(qv)) ? "" : `<tr>
     <td style="white-space:nowrap"><div class="ord"><button class="mini" data-top="${i}" title="إلى الأول" ${i === 0 ? "disabled" : ""}>⏫</button><button class="mini" data-up="${i}" title="خطوة للأعلى" ${i === 0 ? "disabled" : ""}>▲</button><span class="ordn">${i + 1}</span><button class="mini" data-dn="${i}" title="خطوة للأسفل" ${i === last ? "disabled" : ""}>▼</button><button class="mini" data-bot="${i}" title="إلى الأخير" ${i === last ? "disabled" : ""}>⏬</button></div></td>
     <td><div class="thumb">${imgsOf(p)[0] ? `<img src="${esc(imgsOf(p)[0])}">` : esc(p.emoji || "🎀")}</div></td>
     <td><b>${esc(p.name.ar)}</b>${p.code ? ` <small style="background:#ffe9a8;border-radius:8px;padding:1px 8px;font-weight:800">🔒 ${esc(p.code)}</small>` : ""}${p.soldOut ? ' <small style="color:#c0283c">(نفذت)</small>' : ""}</td>
@@ -576,6 +579,7 @@ function renderRows() {
   document.querySelectorAll("[data-up]").forEach((b) => (b.onclick = () => mv(+b.dataset.up, +b.dataset.up - 1)));
   document.querySelectorAll("[data-dn]").forEach((b) => (b.onclick = () => mv(+b.dataset.dn, +b.dataset.dn + 1)));
   document.querySelectorAll("[data-bot]").forEach((b) => (b.onclick = () => mv(+b.dataset.bot, S.products.length - 1)));
+  if ($("#qMsg")) $("#qMsg").textContent = qv ? (($("#rows").children.length) ? "النتائج: " + $("#rows").children.length : "لا يوجد منتج بهذا الكود") : "";
   document.querySelectorAll("[data-st]").forEach((b) => (b.onclick = () => { const p = S.products.find((x) => x.id === +b.dataset.st); p.strip = !p.strip; persist(); renderRows(); }));
   document.querySelectorAll("[data-e]").forEach((b) => (b.onclick = () => edit(+b.dataset.e)));
   document.querySelectorAll("[data-s]").forEach((b) => (b.onclick = () => { const p = S.products.find((x) => x.id === +b.dataset.s); p.soldOut = !p.soldOut; persist(); renderRows(); }));
@@ -598,6 +602,7 @@ function edit(id) {
   $("#formTitle").scrollIntoView({ behavior: "smooth", block: "center" });
 }
 $("#cancel").onclick = resetForm;
+$("#qCode").oninput = renderRows;
 $("#pf").onsubmit = (e) => {
   e.preventDefault();
   if (!S.categories.length) return alert("أضيفي قسمًا واحدًا على الأقل أولًا");
