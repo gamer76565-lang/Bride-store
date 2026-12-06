@@ -506,7 +506,7 @@
           <a class="sh" id="shFb" target="_blank" rel="noopener">${t("shareFb")}</a>
           <button type="button" class="sh" id="shCp">${t("copyLink")}</button></div>
       </div>`;
-    const link = location.origin + location.pathname + "?p=" + p.id, txt = t("shareTxt") + " " + p.name[lang];
+    const link = location.origin + "/p/" + p.id + ".html", txt = t("shareTxt") + " " + p.name[lang];
     $("#shWa").href = "https://wa.me/?text=" + encodeURIComponent(txt + "\n" + link);
     $("#shFb").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(link);
     $("#shCp").onclick = async () => {
