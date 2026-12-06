@@ -598,7 +598,7 @@ window.STORE = {
         "images/fc2e78183wug.jpg"
       ],
       "image": "images/6cf39342449o.jpg",
-      "soldOut": false,
+      "soldOut": true,
       "badge": "low",
       "code": "60",
       "desc": {
