@@ -155,7 +155,7 @@ window.STORE = {
     },
     {
       "name": {
-        "ar": "بجامه الدبدوب",
+        "ar": "بجامه الدبدوب متوفره بلونين",
         "en": "بجامه الدبدوب"
       },
       "category": "winter",
@@ -168,11 +168,13 @@ window.STORE = {
       ],
       "emoji": "🎀",
       "images": [
+        "images/6213669a34h0.jpg",
+        "images/8546cd4833fg.jpg",
         "images/d45c63d14qk4.jpg",
         "images/3ea30e765cfo.jpg",
-        "images/c3e3d8145un0.jpg"
+        "images/fbec66a73fhc.jpg"
       ],
-      "image": "images/d45c63d14qk4.jpg",
+      "image": "images/6213669a34h0.jpg",
       "soldOut": false,
       "badge": "new",
       "code": "بجامه الدبدوب السوده",
@@ -180,7 +182,10 @@ window.STORE = {
         "ar": "",
         "en": ""
       },
-      "colors": [],
+      "colors": [
+        "اسود",
+        "ابيض"
+      ],
       "strip": false,
       "soldSizes": [],
       "id": 73
