@@ -1563,7 +1563,7 @@ window.STORE = {
     },
     {
       "name": {
-        "ar": "بجامه الفيونكه متوفره بأربع الوان",
+        "ar": "بجامه الفيونكه متوفره بخمس الوان",
         "en": "بجامه الفيونكه متوفره بأربع الوان"
       },
       "category": "winter",
@@ -1589,11 +1589,16 @@ window.STORE = {
       },
       "id": 15,
       "colors": [
-        "اسود",
+        "كحلي",
         "احمر",
         "اخضر",
-        "تركوازي"
-      ]
+        "تركوازي",
+        "وردي"
+      ],
+      "badge": "",
+      "code": "",
+      "strip": false,
+      "soldSizes": []
     },
     {
       "name": {
@@ -3248,21 +3253,6 @@ window.STORE = {
     "0915788834"
   ],
   "reviews": [],
-  "coupons": [
-    {
-      "code": "BRIDE",
-      "type": "percent",
-      "value": 10,
-      "min": 0,
-      "active": true
-    },
-    {
-      "code": "",
-      "type": "percent",
-      "value": 10,
-      "min": 0,
-      "active": true
-    }
-  ],
+  "coupons": [],
   "gaId": "G-JZFDKK181Q"
 };
