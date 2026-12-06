@@ -60,6 +60,164 @@ window.STORE = {
   "products": [
     {
       "name": {
+        "ar": "يجامه شتويه طويله",
+        "en": "يجامه شتويه طويله"
+      },
+      "category": "winter",
+      "price": 85,
+      "oldPrice": 0,
+      "sizes": [
+        "M",
+        "L",
+        "XL"
+      ],
+      "emoji": "🎀",
+      "images": [
+        "images/638f195f5lds.jpg",
+        "images/b83020cf5wao.jpg",
+        "images/bcb77d1669kc.jpg"
+      ],
+      "image": "images/638f195f5lds.jpg",
+      "soldOut": false,
+      "badge": "new",
+      "code": "طويله ورديه",
+      "desc": {
+        "ar": "",
+        "en": ""
+      },
+      "colors": [],
+      "strip": true,
+      "soldSizes": [],
+      "id": 76
+    },
+    {
+      "name": {
+        "ar": "بجامه قطنيه مبطنه",
+        "en": "بجامه قطنيه مبطنه"
+      },
+      "category": "winter",
+      "price": 75,
+      "oldPrice": 0,
+      "sizes": [
+        "M",
+        "L",
+        "XL"
+      ],
+      "emoji": "🎀",
+      "images": [
+        "images/76f996f42kfw.jpg",
+        "images/ce17aace2oas.jpg",
+        "images/ef7630ee2n5c.jpg"
+      ],
+      "image": "images/76f996f42kfw.jpg",
+      "soldOut": false,
+      "badge": "new",
+      "code": "01",
+      "desc": {
+        "ar": "",
+        "en": ""
+      },
+      "colors": [],
+      "strip": false,
+      "soldSizes": [],
+      "id": 75
+    },
+    {
+      "name": {
+        "ar": "بجامه شتويه",
+        "en": "بجامه شتويه"
+      },
+      "category": "winter",
+      "price": 78,
+      "oldPrice": 0,
+      "sizes": [
+        "S",
+        "M"
+      ],
+      "emoji": "🎀",
+      "images": [
+        "images/f1db42db41ik.jpg",
+        "images/4ed193793i4w.jpg",
+        "images/3f79b3fb3tlw.jpg"
+      ],
+      "image": "images/f1db42db41ik.jpg",
+      "soldOut": false,
+      "badge": "",
+      "code": "",
+      "desc": {
+        "ar": "",
+        "en": ""
+      },
+      "colors": [],
+      "strip": false,
+      "soldSizes": [],
+      "id": 74
+    },
+    {
+      "name": {
+        "ar": "بجامه الدبدوب",
+        "en": "بجامه الدبدوب"
+      },
+      "category": "winter",
+      "price": 85,
+      "oldPrice": 0,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "emoji": "🎀",
+      "images": [
+        "images/d45c63d14qk4.jpg",
+        "images/3ea30e765cfo.jpg",
+        "images/c3e3d8145un0.jpg"
+      ],
+      "image": "images/d45c63d14qk4.jpg",
+      "soldOut": false,
+      "badge": "new",
+      "code": "بجامه الدبدوب السوده",
+      "desc": {
+        "ar": "",
+        "en": ""
+      },
+      "colors": [],
+      "strip": false,
+      "soldSizes": [],
+      "id": 73
+    },
+    {
+      "name": {
+        "ar": "بجامه هالو كاتي",
+        "en": "بجامه هالو كاتي"
+      },
+      "category": "winter",
+      "price": 85,
+      "oldPrice": 0,
+      "sizes": [
+        "s",
+        "m"
+      ],
+      "emoji": "🎀",
+      "images": [
+        "images/e3be23114uvk.jpg",
+        "images/239511334nxg.jpg",
+        "images/23dcda04mvo.jpg"
+      ],
+      "image": "images/e3be23114uvk.jpg",
+      "soldOut": false,
+      "badge": "new",
+      "code": "هالو كاتي سوسته",
+      "desc": {
+        "ar": "",
+        "en": ""
+      },
+      "colors": [],
+      "strip": true,
+      "soldSizes": [],
+      "id": 72
+    },
+    {
+      "name": {
         "ar": "بجامه الدببه بلون اسدو",
         "en": "بجامه الدببه بلون اسدو"
       },
@@ -77,7 +235,7 @@ window.STORE = {
       ],
       "image": "images/186308e43r4w.jpg",
       "soldOut": false,
-      "badge": "new",
+      "badge": "",
       "code": "",
       "desc": {
         "ar": "",
@@ -947,7 +1105,7 @@ window.STORE = {
         "images/da56f6c62iys.jpg"
       ],
       "image": "images/b917ebb737tc.jpg",
-      "soldOut": true,
+      "soldOut": false,
       "badge": "",
       "code": "71",
       "desc": {
@@ -978,7 +1136,7 @@ window.STORE = {
         "images/70eab2ee51ks.jpg"
       ],
       "image": "images/2f9ad90b3y9o.jpg",
-      "soldOut": true,
+      "soldOut": false,
       "badge": "",
       "code": "70",
       "desc": {
