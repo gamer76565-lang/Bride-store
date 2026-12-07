@@ -679,8 +679,8 @@ window.STORE = {
         "en": "بجامه هالو كاتي الورديه"
       },
       "category": "winter",
-      "price": 59,
-      "oldPrice": 65,
+      "price": 65,
+      "oldPrice": 0,
       "sizes": [
         "L",
         "XL"
@@ -710,8 +710,8 @@ window.STORE = {
         "en": "بجامه الفلامنقو"
       },
       "category": "winter",
-      "price": 59,
-      "oldPrice": 65,
+      "price": 65,
+      "oldPrice": 0,
       "sizes": [
         "L",
         "XL"
@@ -728,7 +728,12 @@ window.STORE = {
         "ar": "خامه قطن و مبطنه من الداخل قطن",
         "en": "خامه قطن و مبطنه من الداخل قطن"
       },
-      "id": 11
+      "id": 11,
+      "badge": "",
+      "code": "",
+      "colors": [],
+      "strip": false,
+      "soldSizes": []
     },
     {
       "name": {
@@ -1423,8 +1428,8 @@ window.STORE = {
         "en": "بجامه الفيونكه الرصاصيه 3"
       },
       "category": "winter",
-      "price": 59,
-      "oldPrice": 65,
+      "price": 65,
+      "oldPrice": 0,
       "sizes": [
         "L",
         "XL"
@@ -1444,7 +1449,9 @@ window.STORE = {
       "id": 13,
       "badge": "",
       "code": "3",
-      "colors": []
+      "colors": [],
+      "strip": false,
+      "soldSizes": []
     },
     {
       "name": {
@@ -1666,8 +1673,8 @@ window.STORE = {
         "en": "بجامه الفيونكه الرصاصيه 2"
       },
       "category": "winter",
-      "price": 59,
-      "oldPrice": 65,
+      "price": 65,
+      "oldPrice": 0,
       "sizes": [
         "L",
         "XL"
@@ -1687,7 +1694,9 @@ window.STORE = {
       "id": 12,
       "badge": "",
       "code": "2",
-      "colors": []
+      "colors": [],
+      "strip": false,
+      "soldSizes": []
     },
     {
       "name": {
