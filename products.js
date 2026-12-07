@@ -1159,6 +1159,35 @@ window.STORE = {
     },
     {
       "name": {
+        "ar": "بجامه الكاروهات",
+        "en": "بجامه الكاروهات"
+      },
+      "category": "winter",
+      "price": 49,
+      "oldPrice": 65,
+      "sizes": [
+        "s",
+        "m",
+        "L"
+      ],
+      "emoji": "🎀",
+      "images": [
+        "images/9e89db902qnc.jpg",
+        "images/5b283f2618.jpg",
+        "images/4bd4f0cf2uw0.jpg"
+      ],
+      "image": "images/9e89db902qnc.jpg",
+      "soldOut": false,
+      "desc": {
+        "ar": "قطن نعام و مبطنه",
+        "en": "قطن نعام و مبطنه"
+      },
+      "colors": [],
+      "id": 18,
+      "badge": "best"
+    },
+    {
+      "name": {
         "ar": "بجامه بلون الاخضر",
         "en": "بجامه بلون الاخضر"
       },
@@ -1188,35 +1217,6 @@ window.STORE = {
       "soldSizes": [],
       "id": 42,
       "video": "https://www.tiktok.com/@bride4545/video/7693598451333860628"
-    },
-    {
-      "name": {
-        "ar": "بجامه الكاروهات",
-        "en": "بجامه الكاروهات"
-      },
-      "category": "winter",
-      "price": 49,
-      "oldPrice": 65,
-      "sizes": [
-        "s",
-        "m",
-        "L"
-      ],
-      "emoji": "🎀",
-      "images": [
-        "images/9e89db902qnc.jpg",
-        "images/5b283f2618.jpg",
-        "images/4bd4f0cf2uw0.jpg"
-      ],
-      "image": "images/9e89db902qnc.jpg",
-      "soldOut": false,
-      "desc": {
-        "ar": "قطن نعام و مبطنه",
-        "en": "قطن نعام و مبطنه"
-      },
-      "colors": [],
-      "id": 18,
-      "badge": "best"
     },
     {
       "name": {
@@ -1424,37 +1424,6 @@ window.STORE = {
     },
     {
       "name": {
-        "ar": "بجامه الفيونكه الرصاصيه",
-        "en": "بجامه الفيونكه الرصاصيه 3"
-      },
-      "category": "winter",
-      "price": 65,
-      "oldPrice": 0,
-      "sizes": [
-        "L",
-        "XL"
-      ],
-      "emoji": "🎀",
-      "images": [
-        "images/403349b3236g.jpg",
-        "images/6aa1ec171x9s.jpg",
-        "images/4dd2d8c12f48.jpg"
-      ],
-      "image": "images/403349b3236g.jpg",
-      "soldOut": false,
-      "desc": {
-        "ar": "خامه قطن ناعم و مبطنه",
-        "en": "خامه قطن ناعم و مبطنه"
-      },
-      "id": 13,
-      "badge": "",
-      "code": "3",
-      "colors": [],
-      "strip": false,
-      "soldSizes": []
-    },
-    {
-      "name": {
         "ar": "بجامه فيونكه الورديه",
         "en": "بجامه فيونكه الورديه"
       },
@@ -1482,6 +1451,37 @@ window.STORE = {
       "badge": "",
       "code": "",
       "colors": [],
+      "soldSizes": []
+    },
+    {
+      "name": {
+        "ar": "بجامه الفيونكه الرصاصيه",
+        "en": "بجامه الفيونكه الرصاصيه 3"
+      },
+      "category": "winter",
+      "price": 65,
+      "oldPrice": 0,
+      "sizes": [
+        "L",
+        "XL"
+      ],
+      "emoji": "🎀",
+      "images": [
+        "images/403349b3236g.jpg",
+        "images/6aa1ec171x9s.jpg",
+        "images/4dd2d8c12f48.jpg"
+      ],
+      "image": "images/403349b3236g.jpg",
+      "soldOut": false,
+      "desc": {
+        "ar": "خامه قطن ناعم و مبطنه",
+        "en": "خامه قطن ناعم و مبطنه"
+      },
+      "id": 13,
+      "badge": "",
+      "code": "3",
+      "colors": [],
+      "strip": false,
       "soldSizes": []
     },
     {
