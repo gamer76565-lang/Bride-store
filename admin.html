@@ -686,7 +686,7 @@ function buildExport() {
 <meta property="og:type" content="product"><meta property="og:site_name" content="برايد Bride"><meta property="og:locale" content="ar_AR">
 <meta property="og:title" content="${he(p.name.ar)}"><meta property="og:description" content="${he(dsc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${he(img)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${he(p.name.ar)}"><meta name="twitter:image" content="${he(img)}">
-<meta http-equiv="refresh" content="0;url=${go}"><meta name="robots" content="noindex"><script>location.replace(${JSON.stringify(go)});<\/script></head>
+<meta name="robots" content="noindex"><script>location.replace(${JSON.stringify(go)});<\/script></head>
 <body style="font-family:sans-serif;text-align:center;padding:40px"><p><a href="${go}">افتحي المنتج في برايد 💕</a></p></body></html>`);
   });
   const text = "// بيانات متجر برايد — تم إنشاؤه من لوحة التحكم\nwindow.STORE = " + JSON.stringify(copy, null, 2) + ";\n";
