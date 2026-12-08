@@ -25,7 +25,7 @@
       announce: "اطلبي بسهولة عبر واتساب", tag: "🌙 عالم البجامات", shopNow: "تسوقي الآن", hello: "أهلًا بك! 💕",
       cart: "السلة", products: "منتجاتنا", search: "ابحثي عن منتج...", empty: "لا توجد منتجات مطابقة",
       all: "الكل", offers: "العروض 🔥", add: "أضيفي للسلة", pickSize: "اختاري المقاس أولًا 💕", pickColor: "اختاري اللون أولًا 💕", added: "تمت الإضافة للسلة 🎀",
-      off: "خصم", sold: "نفذت الكمية", yourCart: "سلتك", total: "الإجمالي", subtotal: "مجموع المنتجات", delivery: "التوصيل", cartEmpty: "السلة فارغة",
+      off: "خصم", sold: "نفذت الكمية", yourCart: "سلتك", total: "الإجمالي", subtotal: "مجموع المنتجات", delivery: "التوصيل", cartEmpty: "السلة فارغة", unavMsg: "⚠️ نفذت — احذفيها من السلة أو أكملي الطلب بدونها", rmL: "حذف", unavBlock: "في سلتك منتج نفذ، احذفيه أولًا ثم أكملي الطلب", goneMsg: "منتج في سلتك لم يعد متوفرًا وتم حذفه",
       send: "إرسال الطلب عبر واتساب", name: "الاسم (اختياري)", phone: "رقم الهاتف", city: "مدينة أخرى: اكتبي اسم مدينتك", areaPh: "من {c}؟ اختاري منطقتك", placeLbl: "📍 مكان التوصيل (اختاري إحدى الخانتين)", orWord: "أو",
       needPlace: "اختاري منطقتك في {c} أو اكتبي اسم مدينتك", needAreaHint: "لمدينة {c} اختاري منطقتك من الخانة الثانية 👇",
       payLbl: "💳 طريقة الدفع", needPay: "اختاري طريقة الدفع", pickArea: "اختاري المنطقة 👇",
@@ -63,7 +63,7 @@
       announce: "Order easily on WhatsApp", tag: "🌙 Pajama World", shopNow: "Shop now", hello: "Welcome! 💕",
       cart: "Cart", products: "Our products", search: "Search for a product...", empty: "No matching products",
       all: "All", offers: "Offers 🔥", add: "Add to cart", pickSize: "Please pick a size first 💕", pickColor: "Please pick a color first 💕", added: "Added to cart 🎀",
-      off: "OFF", sold: "Sold out", yourCart: "Your cart", total: "Total", subtotal: "Items subtotal", delivery: "Delivery", cartEmpty: "Your cart is empty",
+      off: "OFF", sold: "Sold out", yourCart: "Your cart", total: "Total", subtotal: "Items subtotal", delivery: "Delivery", cartEmpty: "Your cart is empty", unavMsg: "⚠️ Sold out — remove it or continue without it", rmL: "Remove", unavBlock: "Your cart has a sold-out item. Remove it first, then continue", goneMsg: "An item in your cart is no longer available and was removed",
       send: "Send order via WhatsApp", name: "Name (optional)", phone: "Phone number", city: "Other city: type your city", areaPh: "In {c}? Choose your area", placeLbl: "📍 Delivery location (choose one of the two)", orWord: "or",
       needPlace: "Choose your area in {c} or type your city", needAreaHint: "For {c}, please choose your area in the second field 👇",
       payLbl: "💳 Payment method", needPay: "Please choose a payment method", pickArea: "Choose area 👇",
@@ -178,7 +178,8 @@
     if (hasOther()) return { kind: "other", price: +S.delivery.other || 0 };
     return { kind: "ask" };
   }
-  const subtotal = () => cart.reduce((a, i) => a + prod(i.id).price * i.qty, 0);
+  const unav = (i) => { const p = prod(i.id); return !p || isOut(p) || (!!i.size && sizeOut(p, i.size)); };
+  const subtotal = () => cart.reduce((a, i) => a + (unav(i) ? 0 : prod(i.id).price * i.qty), 0);
   let couponCode = "";
   const findCoupon = (c) => { const n = String(c || "").trim().toUpperCase(); return n ? (S.coupons || []).find((x) => x && x.active !== false && String(x.code || "").trim().toUpperCase() === n) || null : null; };
   const couponsOn = () => (S.coupons || []).some((x) => x && x.active !== false && String(x.code || "").trim());
@@ -451,15 +452,18 @@
   }
 
   function renderCart() {
-    cart = cart.filter((i) => prod(i.id));
+    const before = cart.length; cart = cart.filter((i) => prod(i.id));
+    if (cart.length < before) { saveCart(); toast(t("goneMsg")); }
     $("#cartCount").textContent = cart.reduce((a, i) => a + i.qty, 0);
     $("#cartItems").innerHTML = cart.length ? cart.map((i, idx) => {
       const p = prod(i.id);
-      return `<div class="line"><div>${esc(p.name[lang])}<small>${esc(optTxt(i, t("size"), t("colorL")))}${optTxt(i, "", "") ? " · " : ""}${money(p.price)}</small></div>
-        <div class="qty"><button type="button" data-m="${idx}">−</button><span>${i.qty}</span><button type="button" data-pl="${idx}">+</button></div></div>`;
+      const u = unav(i);
+      return `<div class="line${u ? " unav" : ""}"><div>${esc(p.name[lang])}<small>${esc(optTxt(i, t("size"), t("colorL")))}${optTxt(i, "", "") ? " · " : ""}${money(p.price)}</small>${u ? `<b class="umsg">${t("unavMsg")}</b>` : ""}</div>
+        ${u ? `<button type="button" class="urm" data-rm="${idx}">${t("rmL")}</button>` : `<div class="qty"><button type="button" data-m="${idx}">−</button><span>${i.qty}</span><button type="button" data-pl="${idx}">+</button></div>`}</div>`;
     }).join("") : `<p class="empty">${t("cartEmpty")}</p>`;
     renderTotals();
     document.querySelectorAll("[data-m]").forEach((b) => (b.onclick = () => { const k = +b.dataset.m; if (--cart[k].qty <= 0) cart.splice(k, 1); saveCart(); renderCart(); }));
+    document.querySelectorAll("[data-rm]").forEach((b) => (b.onclick = () => { cart.splice(+b.dataset.rm, 1); saveCart(); renderCart(); }));
     document.querySelectorAll("[data-pl]").forEach((b) => (b.onclick = () => { cart[+b.dataset.pl].qty++; saveCart(); renderCart(); }));
   }
 
@@ -745,10 +749,31 @@
   const showPh = (on) => { const h = $("#phoneHint"); if (!h) return; h.hidden = !on; if (on) { const r = phoneCheck(phIn.value); h.textContent = t("phoneShort").replace("{n}", r.n); } phIn.classList.toggle("bad", !!on); };
   phIn.addEventListener("blur", () => showPh(!!phIn.value.trim() && phoneCheck(phIn.value).bad));
   phIn.addEventListener("input", () => { if (!$("#phoneHint").hidden && !phoneCheck(phIn.value).bad) showPh(false); });
-  $("#orderForm").onsubmit = (e) => {
+  /* تحديث توفر المنتجات من أحدث products.js (للسلات القديمة) */
+  async function fresh() {
+    try {
+      const r = await fetch("products.js?t=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) return;
+      const box = {}; new Function("window", await r.text())(box);
+      const nw = box.STORE && box.STORE.products; if (!Array.isArray(nw)) return;
+      let ch = false;
+      S.products.forEach((p) => {
+        const n = nw.find((x) => x.id === p.id);
+        const o = n ? { soldOut: !!n.soldOut, soldSizes: n.soldSizes || [], price: n.price, sizes: n.sizes || [] } : { soldOut: true, soldSizes: p.soldSizes || [], price: p.price, sizes: p.sizes };
+        if (!!p.soldOut !== o.soldOut || JSON.stringify(p.soldSizes || []) !== JSON.stringify(o.soldSizes) || p.price !== o.price) { Object.assign(p, o); ch = true; }
+      });
+      if (ch) { renderGrid(); renderStrip(); renderCart(); }
+    } catch (e) {}
+  }
+  fresh();
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && cart.length) fresh(); });
+  $("#orderForm").onsubmit = async (e) => {
     e.preventDefault();
     if (!cart.length) return toast(t("cartEmpty"));
-    const f = new FormData(e.target);
+    const form = e.target; await fresh();
+    if (cart.some(unav)) { toast(t("unavBlock")); const ci = $("#cartItems"); if (ci) ci.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    if (!cart.length) return toast(t("cartEmpty"));
+    const f = new FormData(form);
     const pc = phoneCheck(f.get("phone"));
     const phone = pc.d;
     const city = String(f.get("city") || "").trim();
@@ -762,7 +787,7 @@
     if (!payId) return toast(t("needPay"));
     const d = deliveryInfo(), priced = d.kind === "city" || d.kind === "other", sub = subtotal();
     if (ordersOn()) {
-      submitOrder(e.target, { phone, name: String(f.get("name") || "").trim(), city, area, addr, payId, note: String(f.get("note") || "").trim(), hp: String(f.get("website") || ""), d, priced, sub });
+      submitOrder(form, { phone, name: String(f.get("name") || "").trim(), city, area, addr, payId, note: String(f.get("note") || "").trim(), hp: String(f.get("website") || ""), d, priced, sub });
       return;
     }
     const cdisc = couponState().discount;

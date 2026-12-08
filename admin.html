@@ -153,6 +153,35 @@ td .thumb{width:54px;height:54px;font-size:24px;border-style:solid}
   </div>
 
   <div class="box">
+    <h3>🧾 فاتورة طلب (بحث وتعديل)</h3>
+    <p class="help">اكتبي رقم الطلب (مثل BR-261207-1234) فتظهر فاتورة الزبونة وتقدرين تعدّلينها وتحفظينها في جدول الطلبات، ثم تطبعينها. تستخدم نفس كلمة سر الإحصائيات (ADMIN_KEY) ورابط الطلبات.</p>
+    <div class="row"><div><label>رقم الطلب</label><input class="f" id="ivId" dir="ltr" placeholder="BR-261207-1234" autocapitalize="characters"></div></div>
+    <div class="tools"><button type="button" class="mini" id="ivGo">🔎 عرض الفاتورة</button></div>
+    <div id="ivMsg" class="help"></div>
+    <div id="ivForm" hidden>
+      <div class="row">
+        <div><label>الحالة</label><input class="f" id="iv_status" list="ivSt"><datalist id="ivSt"><option value="جديد"><option value="قيد التجهيز"><option value="تم التوصيل"><option value="ملغي"><option value="تجريبي"></datalist></div>
+        <div><label>الاسم</label><input class="f" id="iv_name"></div>
+        <div><label>الهاتف</label><input class="f" id="iv_phone" dir="ltr"></div>
+        <div><label>المدينة</label><input class="f" id="iv_city"></div>
+        <div><label>المنطقة</label><input class="f" id="iv_area"></div>
+        <div><label>العنوان</label><input class="f" id="iv_address"></div>
+        <div><label>طريقة الدفع</label><input class="f" id="iv_pay"></div>
+      </div>
+      <label>المنتجات (سطر لكل منتج: • الاسم | المقاس: M | x1 | 95 د.ل)</label>
+      <textarea class="f" id="iv_items" rows="5"></textarea>
+      <div class="row">
+        <div><label>مجموع المنتجات</label><input class="f" id="iv_subtotal"></div>
+        <div><label>التوصيل</label><input class="f" id="iv_delivery"></div>
+        <div><label>الإجمالي</label><input class="f" id="iv_total"></div>
+      </div>
+      <label>ملاحظات</label><textarea class="f" id="iv_note" rows="2"></textarea>
+      <div class="tools"><button type="button" class="pill" id="ivSave">💾 حفظ التعديل في الجدول</button> <button type="button" class="pill ghost" id="ivPrint">🖨️ طباعة / حفظ PDF</button></div>
+      <div id="ivPrev" style="margin-top:12px"></div>
+    </div>
+  </div>
+
+  <div class="box">
     <h3>📊 إحصائيات المبيعات</h3>
     <p class="help">تُقرأ من جدول الطلبات (بدون الطلبات التجريبية والملغاة. لإلغاء طلب اكتبي «ملغي» في خانة الحالة). تحتاجين: رابط الطلبات (في الصندوق التالي) + كلمة سر الإحصائيات التي وضعتِها في السكربت (ADMIN_KEY).</p>
     <div class="row"><div><label>كلمة سر الإحصائيات</label><input class="f" id="stKey" type="password" autocomplete="off" placeholder="ADMIN_KEY"></div></div>
@@ -385,6 +414,59 @@ $("#stGo").onclick = async () => {
     if (!j || !j.ok) { out.textContent = "❌ " + (j && j.error === "bad key" ? "كلمة السر غير صحيحة، أو لم تضعيها في السكربت وتنشري نسخة جديدة." : (j && j.error) || "خطأ غير معروف"); return; }
     renderStats(j.stats);
   } catch (e) { out.textContent = "❌ تعذّر الجلب. تأكدي أنك حدّثتِ السكربت بالنسخة الجديدة ونشرتِ «إصدار جديد» (Deploy → Manage deployments → ✏️ → New version)."; }
+};
+/* فاتورة طلب: بحث وتعديل */
+const IVF = ["status", "name", "phone", "city", "area", "address", "pay", "items", "subtotal", "delivery", "total", "note"];
+let ivOrder = null;
+const ivEp = () => (S.orders && S.orders.endpoint || "").trim();
+function ivHtml() {
+  const v = (k) => $("#iv_" + k).value.trim();
+  const place = [v("city"), v("area")].filter(Boolean).join(" - ");
+  const info = [["الاسم", v("name")], ["الهاتف", v("phone")], ["المدينة / المنطقة", place], ["العنوان", v("address")], ["طريقة الدفع", v("pay")]].filter((x) => x[1])
+    .map((x) => `<tr><td style="color:#9a7a87;padding:4px 0;width:35%">${x[0]}</td><td style="font-weight:bold">${esc(x[1])}</td></tr>`).join("");
+  const rows = v("items").split("\n").map((l) => l.trim()).filter(Boolean).map((l) => {
+    const pt = l.replace(/^[•\-\s]+/, "").split("|").map((x) => x.trim());
+    return `<tr><td style="padding:8px 0;border-bottom:1px solid #fbe3ea"><b>${esc(pt[0] || "")}</b><br><span style="color:#9a7a87;font-size:13px">${esc(pt.slice(1, -2).join(" · "))}</span></td><td style="text-align:center;border-bottom:1px solid #fbe3ea;color:#9a7a87">${esc(pt.length > 2 ? pt[pt.length - 2] : "")}</td><td style="text-align:left;border-bottom:1px solid #fbe3ea;font-weight:bold;white-space:nowrap">${esc(pt.length > 1 ? pt[pt.length - 1] : "")}</td></tr>`;
+  }).join("");
+  return `<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;max-width:560px;margin:auto;border:2px solid #f7b6c8;border-radius:16px;overflow:hidden;color:#3d2230;background:#fff">
+    <div style="background:#ffe3ea;padding:16px 20px"><div style="font-size:22px;font-weight:bold;color:#d9506e">فاتورة طلب — ${esc((S.name && S.name.ar) || "برايد")}</div>
+    <div style="margin-top:6px;font-weight:bold">رقم الطلب: <span dir="ltr">${esc(ivOrder ? ivOrder.id : "")}</span></div><div style="color:#8a6a77">التاريخ: <span dir="ltr">${esc(ivOrder ? ivOrder.date : "")}</span></div></div>
+    <div style="padding:12px 20px"><table style="width:100%;border-collapse:collapse">${info}</table></div>
+    <div style="padding:4px 20px 12px;border-top:1px dashed #f7b6c8"><div style="color:#d9506e;font-weight:bold;margin:8px 0 2px">المنتجات</div><table style="width:100%;border-collapse:collapse">${rows}</table>
+    <table style="width:100%;margin-top:8px;border-collapse:collapse"><tr><td>مجموع المنتجات</td><td style="text-align:left;font-weight:bold">${esc(v("subtotal"))}</td></tr><tr><td>التوصيل</td><td style="text-align:left;font-weight:bold">${esc(v("delivery"))}</td></tr>
+    <tr><td style="font-size:18px;font-weight:bold;color:#d9506e;border-top:2px solid #f7b6c8;padding-top:8px">الإجمالي</td><td style="text-align:left;font-size:18px;font-weight:bold;color:#d9506e;border-top:2px solid #f7b6c8;padding-top:8px">${esc(v("total"))}</td></tr></table></div>
+    ${v("note") ? `<div style="padding:8px 20px 12px;border-top:1px dashed #f7b6c8"><b style="color:#d9506e">ملاحظات</b><br>${esc(v("note"))}</div>` : ""}</div>`;
+}
+const ivPrev = () => { $("#ivPrev").innerHTML = ivHtml(); };
+IVF.forEach((k) => $("#iv_" + k).addEventListener("input", ivPrev));
+$("#ivGo").onclick = async () => {
+  const msg = $("#ivMsg"), url = ivEp(), key = $("#stKey").value.trim(), id = $("#ivId").value.trim();
+  if (!/^https:\/\//.test(url)) { msg.textContent = "الصقي رابط استقبال الطلبات أولًا (في صندوق الطلبات)."; return; }
+  if (!key) { msg.textContent = "اكتبي كلمة سر الإحصائيات في صندوق الإحصائيات أولًا."; return; }
+  if (!id) { msg.textContent = "اكتبي رقم الطلب."; return; }
+  msg.textContent = "جاري البحث..."; $("#ivForm").hidden = true;
+  try {
+    const r = await fetch(url + (url.includes("?") ? "&" : "?") + "order=" + encodeURIComponent(id) + "&key=" + encodeURIComponent(key));
+    const j = await r.json();
+    if (!j || !j.ok) { msg.textContent = "❌ " + (j && j.error === "not found" ? "لا يوجد طلب بهذا الرقم." : j && j.error === "bad key" ? "كلمة السر غير صحيحة." : (j && j.error) || "خطأ"); return; }
+    ivOrder = j.order; IVF.forEach((k) => ($("#iv_" + k).value = ivOrder[k] || ""));
+    $("#ivForm").hidden = false; msg.textContent = "✅ وجدتُ الطلب " + ivOrder.id; ivPrev();
+  } catch (e) { msg.textContent = "❌ تعذّر الجلب. حدّثي السكربت بالنسخة الجديدة ونشري «إصدار جديد»."; }
+};
+$("#ivSave").onclick = async () => {
+  if (!ivOrder) return;
+  const msg = $("#ivMsg"), fields = {}; IVF.forEach((k) => (fields[k] = $("#iv_" + k).value.trim()));
+  msg.textContent = "جاري الحفظ...";
+  try {
+    const r = await fetch(ivEp(), { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "update", key: $("#stKey").value.trim(), id: ivOrder.id, fields }) });
+    const j = await r.json();
+    msg.textContent = j && j.ok ? "✅ تم حفظ التعديل في الجدول" : "❌ " + ((j && j.error) || "فشل الحفظ");
+  } catch (e) { msg.textContent = "❌ تعذّر الحفظ. تأكدي من تحديث السكربت ونشر إصدار جديد."; }
+};
+$("#ivPrint").onclick = () => {
+  const w = window.open("", "_blank"); if (!w) return alert("اسمحي بفتح النوافذ المنبثقة");
+  w.document.write('<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>' + esc(ivOrder ? ivOrder.id : "") + '</title></head><body style="padding:12px">' + ivHtml() + '<scr' + 'ipt>window.onload=function(){setTimeout(function(){window.print()},400)}<\/scr' + 'ipt></body></html>');
+  w.document.close();
 };
 function renderStats(st) {
   const cur = (S.currency && S.currency.ar) || "";
