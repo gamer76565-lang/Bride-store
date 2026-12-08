@@ -110,7 +110,7 @@ window.STORE = {
         "images/ef7630ee2n5c.jpg"
       ],
       "image": "images/76f996f42kfw.jpg",
-      "soldOut": false,
+      "soldOut": true,
       "badge": "new",
       "code": "01",
       "desc": {
