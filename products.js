@@ -60,6 +60,66 @@ window.STORE = {
   "products": [
     {
       "name": {
+        "ar": "بجامه فيونكه الورديه",
+        "en": "بجامه فيونكه الورديه"
+      },
+      "category": "winter",
+      "price": 65,
+      "oldPrice": 0,
+      "sizes": [
+        "s",
+        "m",
+        "L"
+      ],
+      "emoji": "🎀",
+      "image": "images/2a4a89a42dpw.jpg",
+      "soldOut": false,
+      "id": 9,
+      "images": [
+        "images/2a4a89a42dpw.jpg",
+        "images/ff62e0001h88.jpg"
+      ],
+      "desc": {
+        "ar": "خامه قطنيه ناعمه مبطنه قطن",
+        "en": "خامه قطنيه ناعمه مبطنه قطن"
+      },
+      "strip": true,
+      "badge": "",
+      "code": "",
+      "colors": [],
+      "soldSizes": []
+    },
+    {
+      "name": {
+        "ar": "بجامه الكاروهات",
+        "en": "بجامه الكاروهات"
+      },
+      "category": "winter",
+      "price": 49,
+      "oldPrice": 65,
+      "sizes": [
+        "s",
+        "m",
+        "L"
+      ],
+      "emoji": "🎀",
+      "images": [
+        "images/9e89db902qnc.jpg",
+        "images/5b283f2618.jpg",
+        "images/4bd4f0cf2uw0.jpg"
+      ],
+      "image": "images/9e89db902qnc.jpg",
+      "soldOut": false,
+      "desc": {
+        "ar": "قطن نعام و مبطنه",
+        "en": "قطن نعام و مبطنه"
+      },
+      "colors": [],
+      "id": 18,
+      "badge": "best"
+    },
+    {
+      "name": {
         "ar": "يجامه شتويه طويله",
         "en": "يجامه شتويه طويله"
       },
@@ -89,38 +149,6 @@ window.STORE = {
       "strip": true,
       "soldSizes": [],
       "id": 76
-    },
-    {
-      "name": {
-        "ar": "بجامه قطنيه مبطنه",
-        "en": "بجامه قطنيه مبطنه"
-      },
-      "category": "winter",
-      "price": 75,
-      "oldPrice": 0,
-      "sizes": [
-        "M",
-        "L",
-        "XL"
-      ],
-      "emoji": "🎀",
-      "images": [
-        "images/76f996f42kfw.jpg",
-        "images/ce17aace2oas.jpg",
-        "images/ef7630ee2n5c.jpg"
-      ],
-      "image": "images/76f996f42kfw.jpg",
-      "soldOut": true,
-      "badge": "new",
-      "code": "01",
-      "desc": {
-        "ar": "",
-        "en": ""
-      },
-      "colors": [],
-      "strip": false,
-      "soldSizes": [],
-      "id": 75
     },
     {
       "name": {
@@ -587,94 +615,6 @@ window.STORE = {
     },
     {
       "name": {
-        "ar": "بجامه كاتفه",
-        "en": "بجامه كاتفه"
-      },
-      "category": "winter",
-      "price": 78,
-      "oldPrice": 85,
-      "sizes": [
-        "XL",
-        "XXL"
-      ],
-      "emoji": "🎀",
-      "images": [
-        "images/6cf39342449o.jpg",
-        "images/fc2e78183wug.jpg"
-      ],
-      "image": "images/6cf39342449o.jpg",
-      "soldOut": true,
-      "badge": "low",
-      "code": "60",
-      "desc": {
-        "ar": "",
-        "en": ""
-      },
-      "colors": [],
-      "strip": true,
-      "soldSizes": [],
-      "id": 52
-    },
-    {
-      "name": {
-        "ar": "بجامه كاتفه",
-        "en": "بجامه كاتفه"
-      },
-      "category": "winter",
-      "price": 78,
-      "oldPrice": 85,
-      "sizes": [
-        "XL",
-        "XXL"
-      ],
-      "emoji": "🎀",
-      "images": [
-        "images/c68000e53ueg.jpg",
-        "images/a05081e53z0c.jpg",
-        "images/792bc0354hpg.jpg"
-      ],
-      "image": "images/c68000e53ueg.jpg",
-      "soldOut": true,
-      "badge": "low",
-      "code": "61",
-      "desc": {
-        "ar": "",
-        "en": ""
-      },
-      "colors": [],
-      "soldSizes": [],
-      "id": 35,
-      "strip": false
-    },
-    {
-      "name": {
-        "ar": "مكينه ازاله الشعر اينزو",
-        "en": "مكينه ازاله الشعر اينزو"
-      },
-      "category": "c1795695263832",
-      "price": 255,
-      "oldPrice": 0,
-      "sizes": [],
-      "emoji": "🎀",
-      "images": [
-        "images/718fd1calyg.jpg",
-        "images/2156fb731k2c.jpg"
-      ],
-      "image": "images/718fd1calyg.jpg",
-      "soldOut": false,
-      "badge": "",
-      "code": "3088",
-      "desc": {
-        "ar": "أبرز المواصفات والمميزات\n\n• نظام متكامل 9 في 1. تضم المجموعة جهاز إزالة الشعر الأساسي مع 9 رؤوس وملحقات تشمل رأساً للمناطق الحساسة، ورأساً للحلاقة، ومقشراً للجسم، وفرشاة لتنظيف الوجه بعمق.\n• الاستخدام الجاف والرطب. يتميز الجهاز بمقاومته للماء، مما يتيح لكِ استخدامه على البشرة الجافة أو أثناء الاستحمام تحت الدش.\n• التشغيل والسرعات. يعمل ببطارية قابلة لإعادة الشحن لسهولة التنقل، ويوفر مستويين من السرعة لتناسب مختلف مناطق الجسم وأنواع البشرة.\n• نتائج تدوم طويلاً. يعمل على إزالة الشعر الدقيق والقصير من الجذور ليمنحكِ نعومة تدوم لعدة أسابيع.",
-        "en": "أبرز المواصفات والمميزات\n\n• نظام متكامل 9 في 1. تضم المجموعة جهاز إزالة الشعر الأساسي مع 9 رؤوس وملحقات تشمل رأساً للمناطق الحساسة، ورأساً للحلاقة، ومقشراً للجسم، وفرشاة لتنظيف الوجه بعمق.\n• الاستخدام الجاف والرطب. يتميز الجهاز بمقاومته للماء، مما يتيح لكِ استخدامه على البشرة الجافة أو أثناء الاستحمام تحت الدش.\n• التشغيل والسرعات. يعمل ببطارية قابلة لإعادة الشحن لسهولة التنقل، ويوفر مستويين من السرعة لتناسب مختلف مناطق الجسم وأنواع البشرة.\n• نتائج تدوم طويلاً. يعمل على إزالة الشعر الدقيق والقصير من الجذور ليمنحكِ نعومة تدوم لعدة أسابيع."
-      },
-      "colors": [],
-      "strip": true,
-      "soldSizes": [],
-      "id": 66
-    },
-    {
-      "name": {
         "ar": "بجامه هالو كاتي الورديه",
         "en": "بجامه هالو كاتي الورديه"
       },
@@ -706,6 +646,63 @@ window.STORE = {
     },
     {
       "name": {
+        "ar": "مكينه ازاله الشعر اينزو",
+        "en": "مكينه ازاله الشعر اينزو"
+      },
+      "category": "c1795695263832",
+      "price": 255,
+      "oldPrice": 0,
+      "sizes": [],
+      "emoji": "🎀",
+      "images": [
+        "images/718fd1calyg.jpg",
+        "images/2156fb731k2c.jpg"
+      ],
+      "image": "images/718fd1calyg.jpg",
+      "soldOut": false,
+      "badge": "",
+      "code": "3088",
+      "desc": {
+        "ar": "أبرز المواصفات والمميزات\n\n• نظام متكامل 9 في 1. تضم المجموعة جهاز إزالة الشعر الأساسي مع 9 رؤوس وملحقات تشمل رأساً للمناطق الحساسة، ورأساً للحلاقة، ومقشراً للجسم، وفرشاة لتنظيف الوجه بعمق.\n• الاستخدام الجاف والرطب. يتميز الجهاز بمقاومته للماء، مما يتيح لكِ استخدامه على البشرة الجافة أو أثناء الاستحمام تحت الدش.\n• التشغيل والسرعات. يعمل ببطارية قابلة لإعادة الشحن لسهولة التنقل، ويوفر مستويين من السرعة لتناسب مختلف مناطق الجسم وأنواع البشرة.\n• نتائج تدوم طويلاً. يعمل على إزالة الشعر الدقيق والقصير من الجذور ليمنحكِ نعومة تدوم لعدة أسابيع.",
+        "en": "أبرز المواصفات والمميزات\n\n• نظام متكامل 9 في 1. تضم المجموعة جهاز إزالة الشعر الأساسي مع 9 رؤوس وملحقات تشمل رأساً للمناطق الحساسة، ورأساً للحلاقة، ومقشراً للجسم، وفرشاة لتنظيف الوجه بعمق.\n• الاستخدام الجاف والرطب. يتميز الجهاز بمقاومته للماء، مما يتيح لكِ استخدامه على البشرة الجافة أو أثناء الاستحمام تحت الدش.\n• التشغيل والسرعات. يعمل ببطارية قابلة لإعادة الشحن لسهولة التنقل، ويوفر مستويين من السرعة لتناسب مختلف مناطق الجسم وأنواع البشرة.\n• نتائج تدوم طويلاً. يعمل على إزالة الشعر الدقيق والقصير من الجذور ليمنحكِ نعومة تدوم لعدة أسابيع."
+      },
+      "colors": [],
+      "strip": true,
+      "soldSizes": [],
+      "id": 66
+    },
+    {
+      "name": {
+        "ar": "بجامه حرير بلون الاسود",
+        "en": "بجامه حرير بلون الاسود"
+      },
+      "category": "c1795882477227",
+      "price": 65,
+      "oldPrice": 85,
+      "sizes": [
+        "M",
+        "L"
+      ],
+      "emoji": "🎀",
+      "images": [
+        "images/96f19af02gh8.jpg",
+        "images/fc8450342m04.jpg",
+        "images/522dca8625dk.jpg"
+      ],
+      "image": "images/96f19af02gh8.jpg",
+      "soldOut": false,
+      "badge": "new",
+      "code": "",
+      "desc": {
+        "ar": "خامه حرير ناعم",
+        "en": "خامه حرير ناعم"
+      },
+      "colors": [],
+      "soldSizes": [],
+      "id": 40
+    },
+    {
+      "name": {
         "ar": "بجامه الفلامنقو",
         "en": "بجامه الفلامنقو"
       },
@@ -734,6 +731,36 @@ window.STORE = {
       "colors": [],
       "strip": false,
       "soldSizes": []
+    },
+    {
+      "name": {
+        "ar": "بجامه كاتفه",
+        "en": "بجامه كاتفه"
+      },
+      "category": "winter",
+      "price": 78,
+      "oldPrice": 85,
+      "sizes": [
+        "XL",
+        "XXL"
+      ],
+      "emoji": "🎀",
+      "images": [
+        "images/6cf39342449o.jpg",
+        "images/fc2e78183wug.jpg"
+      ],
+      "image": "images/6cf39342449o.jpg",
+      "soldOut": true,
+      "badge": "low",
+      "code": "60",
+      "desc": {
+        "ar": "",
+        "en": ""
+      },
+      "colors": [],
+      "strip": true,
+      "soldSizes": [],
+      "id": 52
     },
     {
       "name": {
@@ -796,36 +823,6 @@ window.STORE = {
     },
     {
       "name": {
-        "ar": "بجامه حرير بلون الاسود",
-        "en": "بجامه حرير بلون الاسود"
-      },
-      "category": "c1795882477227",
-      "price": 65,
-      "oldPrice": 85,
-      "sizes": [
-        "M",
-        "L"
-      ],
-      "emoji": "🎀",
-      "images": [
-        "images/96f19af02gh8.jpg",
-        "images/fc8450342m04.jpg",
-        "images/522dca8625dk.jpg"
-      ],
-      "image": "images/96f19af02gh8.jpg",
-      "soldOut": false,
-      "badge": "new",
-      "code": "",
-      "desc": {
-        "ar": "خامه حرير ناعم",
-        "en": "خامه حرير ناعم"
-      },
-      "colors": [],
-      "soldSizes": [],
-      "id": 40
-    },
-    {
-      "name": {
         "ar": "بجامه توم و جيري",
         "en": "بجامه توم و جيري"
       },
@@ -859,33 +856,34 @@ window.STORE = {
     },
     {
       "name": {
-        "ar": "بجامه كرز شمواه",
-        "en": "بجامه كرز شمواه"
+        "ar": "بجامه كاتفه",
+        "en": "بجامه كاتفه"
       },
       "category": "winter",
-      "price": 75,
+      "price": 78,
       "oldPrice": 85,
       "sizes": [
-        "M",
-        "L"
+        "XL",
+        "XXL"
       ],
       "emoji": "🎀",
       "images": [
-        "images/3df77fbd3mqk.jpg",
-        "images/fb5c7b83640.jpg",
-        "images/8c8bef5f2umw.jpg"
+        "images/c68000e53ueg.jpg",
+        "images/a05081e53z0c.jpg",
+        "images/792bc0354hpg.jpg"
       ],
-      "image": "images/3df77fbd3mqk.jpg",
+      "image": "images/c68000e53ueg.jpg",
       "soldOut": true,
-      "badge": "",
-      "code": "",
+      "badge": "low",
+      "code": "61",
       "desc": {
-        "ar": "خامه شمواه",
-        "en": "خامه شمواه"
+        "ar": "",
+        "en": ""
       },
       "colors": [],
       "soldSizes": [],
-      "id": 38
+      "id": 35,
+      "strip": false
     },
     {
       "name": {
@@ -976,34 +974,33 @@ window.STORE = {
     },
     {
       "name": {
-        "ar": "بجامه شتويه ثقيله",
-        "en": "بجامه شتويه ثقيله"
+        "ar": "بجامه كرز شمواه",
+        "en": "بجامه كرز شمواه"
       },
       "category": "winter",
-      "price": 65,
-      "oldPrice": 75,
+      "price": 75,
+      "oldPrice": 85,
       "sizes": [
-        "XL",
-        "XXL",
-        "XXXL"
+        "M",
+        "L"
       ],
       "emoji": "🎀",
       "images": [
-        "images/8e9c2fa65v0g.jpg",
-        "images/cf1eb5c23ros.jpg",
-        "images/12226963ig8.jpg"
+        "images/3df77fbd3mqk.jpg",
+        "images/fb5c7b83640.jpg",
+        "images/8c8bef5f2umw.jpg"
       ],
-      "image": "images/8e9c2fa65v0g.jpg",
+      "image": "images/3df77fbd3mqk.jpg",
       "soldOut": true,
       "badge": "",
-      "code": "بجامه شانيل",
+      "code": "",
       "desc": {
-        "ar": "خامه قطن ثقيله",
-        "en": "خامه قطن ثقيله"
+        "ar": "خامه شمواه",
+        "en": "خامه شمواه"
       },
       "colors": [],
       "soldSizes": [],
-      "id": 39
+      "id": 38
     },
     {
       "name": {
@@ -1023,7 +1020,7 @@ window.STORE = {
         "images/71f23600492w.jpg"
       ],
       "image": "images/5e728fb5uq8.jpg",
-      "soldOut": false,
+      "soldOut": true,
       "badge": "",
       "code": "30",
       "desc": {
@@ -1097,6 +1094,37 @@ window.STORE = {
     },
     {
       "name": {
+        "ar": "بجامه شتويه ثقيله",
+        "en": "بجامه شتويه ثقيله"
+      },
+      "category": "winter",
+      "price": 65,
+      "oldPrice": 75,
+      "sizes": [
+        "XL",
+        "XXL",
+        "XXXL"
+      ],
+      "emoji": "🎀",
+      "images": [
+        "images/8e9c2fa65v0g.jpg",
+        "images/cf1eb5c23ros.jpg",
+        "images/12226963ig8.jpg"
+      ],
+      "image": "images/8e9c2fa65v0g.jpg",
+      "soldOut": true,
+      "badge": "",
+      "code": "بجامه شانيل",
+      "desc": {
+        "ar": "خامه قطن ثقيله",
+        "en": "خامه قطن ثقيله"
+      },
+      "colors": [],
+      "soldSizes": [],
+      "id": 39
+    },
+    {
+      "name": {
         "ar": "بجامه شتويه قطنيه",
         "en": "بجامه شتويه قطنيه"
       },
@@ -1159,35 +1187,6 @@ window.STORE = {
     },
     {
       "name": {
-        "ar": "بجامه الكاروهات",
-        "en": "بجامه الكاروهات"
-      },
-      "category": "winter",
-      "price": 49,
-      "oldPrice": 65,
-      "sizes": [
-        "s",
-        "m",
-        "L"
-      ],
-      "emoji": "🎀",
-      "images": [
-        "images/9e89db902qnc.jpg",
-        "images/5b283f2618.jpg",
-        "images/4bd4f0cf2uw0.jpg"
-      ],
-      "image": "images/9e89db902qnc.jpg",
-      "soldOut": false,
-      "desc": {
-        "ar": "قطن نعام و مبطنه",
-        "en": "قطن نعام و مبطنه"
-      },
-      "colors": [],
-      "id": 18,
-      "badge": "best"
-    },
-    {
-      "name": {
         "ar": "بجامه بلون الاخضر",
         "en": "بجامه بلون الاخضر"
       },
@@ -1195,9 +1194,7 @@ window.STORE = {
       "price": 49,
       "oldPrice": 55,
       "sizes": [
-        "M",
-        "2XL",
-        "3XL"
+        "M"
       ],
       "emoji": "🎀",
       "images": [
@@ -1216,36 +1213,8 @@ window.STORE = {
       "colors": [],
       "soldSizes": [],
       "id": 42,
-      "video": "https://www.tiktok.com/@bride4545/video/7693598451333860628"
-    },
-    {
-      "name": {
-        "ar": "بجامه كاتفه",
-        "en": "بجامه كاتفه (كود 33)"
-      },
-      "category": "winter",
-      "price": 78,
-      "oldPrice": 85,
-      "sizes": [
-        "XL",
-        "XXL"
-      ],
-      "emoji": "🎀",
-      "images": [
-        "images/a5265a681n74.jpg",
-        "images/3fc3f76e14fc.jpg",
-        "images/85ecfec22374.jpg"
-      ],
-      "image": "images/a5265a681n74.jpg",
-      "soldOut": true,
-      "badge": "",
-      "desc": {
-        "ar": "",
-        "en": ""
-      },
-      "colors": [],
-      "id": 33,
-      "code": "33"
+      "video": "https://www.tiktok.com/@bride4545/video/7693598451333860628",
+      "strip": false
     },
     {
       "name": {
@@ -1366,6 +1335,35 @@ window.STORE = {
     {
       "name": {
         "ar": "بجامه كاتفه",
+        "en": "بجامه كاتفه (كود 33)"
+      },
+      "category": "winter",
+      "price": 78,
+      "oldPrice": 85,
+      "sizes": [
+        "XL",
+        "XXL"
+      ],
+      "emoji": "🎀",
+      "images": [
+        "images/a5265a681n74.jpg",
+        "images/3fc3f76e14fc.jpg",
+        "images/85ecfec22374.jpg"
+      ],
+      "image": "images/a5265a681n74.jpg",
+      "soldOut": true,
+      "badge": "",
+      "desc": {
+        "ar": "",
+        "en": ""
+      },
+      "colors": [],
+      "id": 33,
+      "code": "33"
+    },
+    {
+      "name": {
+        "ar": "بجامه كاتفه",
         "en": "بجامه كاتفه (كود 12)"
       },
       "category": "winter",
@@ -1421,37 +1419,6 @@ window.STORE = {
       "id": 23,
       "badge": "",
       "code": "11"
-    },
-    {
-      "name": {
-        "ar": "بجامه فيونكه الورديه",
-        "en": "بجامه فيونكه الورديه"
-      },
-      "category": "winter",
-      "price": 65,
-      "oldPrice": 0,
-      "sizes": [
-        "s",
-        "m",
-        "L"
-      ],
-      "emoji": "🎀",
-      "image": "images/2a4a89a42dpw.jpg",
-      "soldOut": false,
-      "id": 9,
-      "images": [
-        "images/2a4a89a42dpw.jpg",
-        "images/ff62e0001h88.jpg"
-      ],
-      "desc": {
-        "ar": "خامه قطنيه ناعمه مبطنه قطن",
-        "en": "خامه قطنيه ناعمه مبطنه قطن"
-      },
-      "strip": true,
-      "badge": "",
-      "code": "",
-      "colors": [],
-      "soldSizes": []
     },
     {
       "name": {
@@ -2050,6 +2017,38 @@ window.STORE = {
       "strip": true,
       "soldSizes": [],
       "id": 57
+    },
+    {
+      "name": {
+        "ar": "بجامه قطنيه مبطنه",
+        "en": "بجامه قطنيه مبطنه"
+      },
+      "category": "winter",
+      "price": 75,
+      "oldPrice": 0,
+      "sizes": [
+        "M",
+        "L",
+        "XL"
+      ],
+      "emoji": "🎀",
+      "images": [
+        "images/76f996f42kfw.jpg",
+        "images/ce17aace2oas.jpg",
+        "images/ef7630ee2n5c.jpg"
+      ],
+      "image": "images/76f996f42kfw.jpg",
+      "soldOut": true,
+      "badge": "new",
+      "code": "01",
+      "desc": {
+        "ar": "",
+        "en": ""
+      },
+      "colors": [],
+      "strip": false,
+      "soldSizes": [],
+      "id": 75
     }
   ],
   "delivery": {
