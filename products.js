@@ -60,6 +60,122 @@ window.STORE = {
   "products": [
     {
       "name": {
+        "ar": "بجامه لوفي",
+        "en": "بجامه لوفي"
+      },
+      "category": "winter",
+      "price": 85,
+      "oldPrice": 0,
+      "sizes": [
+        "L",
+        "XL"
+      ],
+      "emoji": "🎀",
+      "images": [
+        "images/332ee69f4l70.jpg"
+      ],
+      "image": "images/332ee69f4l70.jpg",
+      "soldOut": false,
+      "badge": "new",
+      "code": "",
+      "desc": {
+        "ar": "",
+        "en": ""
+      },
+      "colors": [],
+      "strip": true,
+      "soldSizes": [],
+      "id": 82
+    },
+    {
+      "name": {
+        "ar": "بجامه الدبدوب",
+        "en": "بجامه الدبدوب"
+      },
+      "category": "winter",
+      "price": 85,
+      "oldPrice": 0,
+      "sizes": [
+        "M",
+        "L"
+      ],
+      "emoji": "🎀",
+      "images": [
+        "images/d9e5cff03yk4.jpg"
+      ],
+      "image": "images/d9e5cff03yk4.jpg",
+      "soldOut": false,
+      "badge": "new",
+      "code": "002",
+      "desc": {
+        "ar": "",
+        "en": ""
+      },
+      "colors": [],
+      "strip": true,
+      "soldSizes": [],
+      "id": 81
+    },
+    {
+      "name": {
+        "ar": "بجامه شتويه بلون بنفسجي",
+        "en": "بجامه شتويه بلون بنفسجي"
+      },
+      "category": "winter",
+      "price": 85,
+      "oldPrice": 0,
+      "sizes": [
+        "L",
+        "XL"
+      ],
+      "emoji": "🎀",
+      "images": [
+        "images/dbe52aec6gkg.jpg"
+      ],
+      "image": "images/dbe52aec6gkg.jpg",
+      "soldOut": false,
+      "badge": "new",
+      "code": "001",
+      "desc": {
+        "ar": "",
+        "en": ""
+      },
+      "colors": [],
+      "strip": false,
+      "soldSizes": [],
+      "id": 80
+    },
+    {
+      "name": {
+        "ar": "بجامه ورديه شتويه",
+        "en": "بجامه ورديه شتويه"
+      },
+      "category": "winter",
+      "price": 85,
+      "oldPrice": 0,
+      "sizes": [
+        "m"
+      ],
+      "emoji": "🎀",
+      "images": [
+        "images/d48bd1263x4s.jpg",
+        "images/203bad8d4naw.jpg"
+      ],
+      "image": "images/d48bd1263x4s.jpg",
+      "soldOut": false,
+      "badge": "new",
+      "code": "ارنب قوتشي",
+      "desc": {
+        "ar": "",
+        "en": ""
+      },
+      "colors": [],
+      "strip": false,
+      "soldSizes": [],
+      "id": 79
+    },
+    {
+      "name": {
         "ar": "بجامه شتويه",
         "en": "بجامه شتويه"
       },
