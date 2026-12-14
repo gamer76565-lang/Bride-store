@@ -67,8 +67,7 @@ window.STORE = {
       "price": 85,
       "oldPrice": 0,
       "sizes": [
-        "M",
-        "L"
+        "M"
       ],
       "emoji": "🎀",
       "images": [
@@ -98,8 +97,7 @@ window.STORE = {
       "price": 85,
       "oldPrice": 0,
       "sizes": [
-        "M",
-        "L"
+        "M"
       ],
       "emoji": "🎀",
       "images": [
