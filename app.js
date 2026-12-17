@@ -860,10 +860,14 @@
   /* كولاج صور المنتجات في الهيرو */
   (function heroCollage() {
     const box = $("#heroArt"); if (!box) return;
-    const ps = S.products.filter((p) => !p.soldOut && imgsOf(p).length).slice(0, 3);
+    const shuf = (arr) => { const x = arr.slice(); for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; };
+    const pool = S.products.filter((p) => !isOut(p) && imgsOf(p).length);
+    const isOff = (p) => p.oldPrice > p.price;
+    /* عشوائي في كل زيارة/تحديث: العروض المتوفرة أولًا ثم بقية المنتجات */
+    const ps = shuf(pool.filter(isOff)).concat(shuf(pool.filter((p) => !isOff(p)))).slice(0, 3);
     if (ps.length < 2) return;
     box.classList.add("collage");
-    box.innerHTML = ps.map((p, i) => `<button type="button" class="hc hc${i + 1}" data-hc="${p.id}" aria-label="${esc(p.name.ar)}"><img src="${esc(imgsOf(p)[0])}" alt="${esc(p.name.ar)}" loading="eager" decoding="async"><span>${esc(p.name[lang] || p.name.ar)}</span></button>`).join("");
+    box.innerHTML = ps.map((p, i) => `<button type="button" class="hc hc${i + 1}" data-hc="${p.id}" aria-label="${esc(p.name.ar)}"><img src="${esc(imgsOf(p)[0])}" alt="${esc(p.name.ar)}" loading="eager" decoding="async">${isOff(p) ? `<em class="hoff">-${Math.round((1 - p.price / p.oldPrice) * 100)}%</em>` : ""}<span>${esc(p.name[lang] || p.name.ar)}</span></button>`).join("");
     box.querySelectorAll("[data-hc]").forEach((b) => (b.onclick = () => openProduct(+b.dataset.hc)));
   })();
   (function pickDefaultCat() {

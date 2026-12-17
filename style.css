@@ -433,3 +433,4 @@ footer .phones a,footer .phones span{background:transparent;color:#fff;border:1p
 .card .pic{position:relative}
 .card .pic img{position:absolute;inset:0}
 @media(max-width:700px){.hero-art{order:2}.hero-text{order:1}.hero-art.collage{height:280px}}
+.hc .hoff{position:absolute;top:10px;inset-inline-start:10px;background:var(--pink-d);color:#fff;font-style:normal;font-weight:800;font-size:12px;padding:3px 10px;border-radius:999px;z-index:2}
