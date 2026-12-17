@@ -60,24 +60,26 @@ window.STORE = {
   "products": [
     {
       "name": {
-        "ar": "بجامه لوفي",
-        "en": "بجامه لوفي"
+        "ar": "بجامه شتويه بلون الاحمر",
+        "en": "بجامه شتويه بلون الاحمر"
       },
       "category": "winter",
-      "price": 85,
+      "price": 75,
       "oldPrice": 0,
       "sizes": [
-        "L",
-        "XL"
+        "استندر يلبس xl xxl"
       ],
       "emoji": "🎀",
       "images": [
-        "images/332ee69f4l70.jpg"
+        "images/ddf60f3343o4.jpg",
+        "images/abf177c834xg.jpg",
+        "images/765101d32fg0.jpg",
+        "images/53495d6d36ac.jpg"
       ],
-      "image": "images/332ee69f4l70.jpg",
+      "image": "images/ddf60f3343o4.jpg",
       "soldOut": false,
       "badge": "new",
-      "code": "",
+      "code": "003",
       "desc": {
         "ar": "",
         "en": ""
@@ -85,7 +87,7 @@ window.STORE = {
       "colors": [],
       "strip": true,
       "soldSizes": [],
-      "id": 82
+      "id": 83
     },
     {
       "name": {
@@ -233,6 +235,35 @@ window.STORE = {
       "strip": true,
       "soldSizes": [],
       "id": 77
+    },
+    {
+      "name": {
+        "ar": "بجامه لوفي",
+        "en": "بجامه لوفي"
+      },
+      "category": "winter",
+      "price": 85,
+      "oldPrice": 0,
+      "sizes": [
+        "L",
+        "XL"
+      ],
+      "emoji": "🎀",
+      "images": [
+        "images/332ee69f4l70.jpg"
+      ],
+      "image": "images/332ee69f4l70.jpg",
+      "soldOut": false,
+      "badge": "new",
+      "code": "",
+      "desc": {
+        "ar": "",
+        "en": ""
+      },
+      "colors": [],
+      "strip": true,
+      "soldSizes": [],
+      "id": 82
     },
     {
       "name": {
