@@ -1003,11 +1003,9 @@ window.STORE = {
         "en": "بجامه توم و جيري"
       },
       "category": "winter",
-      "price": 78,
-      "oldPrice": 85,
+      "price": 85,
+      "oldPrice": 0,
       "sizes": [
-        "3XL",
-        "4XL",
         "M",
         "L"
       ],
@@ -3417,7 +3415,7 @@ window.STORE = {
   },
   "messenger": "https://m.me/100087224930004",
   "announce": {
-    "ar": "تخفيضات افتتاح الموقع 🎉​",
+    "ar": "تخفيضات برايد",
     "en": ""
   },
   "freeDelivery": {
