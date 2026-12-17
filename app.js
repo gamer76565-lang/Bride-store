@@ -857,6 +857,15 @@
     const g = document.createElement("script"); g.async = true; g.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA); document.head.appendChild(g);
   }
   prefill();
+  /* كولاج صور المنتجات في الهيرو */
+  (function heroCollage() {
+    const box = $("#heroArt"); if (!box) return;
+    const ps = S.products.filter((p) => !p.soldOut && imgsOf(p).length).slice(0, 3);
+    if (ps.length < 2) return;
+    box.classList.add("collage");
+    box.innerHTML = ps.map((p, i) => `<button type="button" class="hc hc${i + 1}" data-hc="${p.id}" aria-label="${esc(p.name.ar)}"><img src="${esc(imgsOf(p)[0])}" alt="${esc(p.name.ar)}" loading="eager" decoding="async"><span>${esc(p.name[lang] || p.name.ar)}</span></button>`).join("");
+    box.querySelectorAll("[data-hc]").forEach((b) => (b.onclick = () => openProduct(+b.dataset.hc)));
+  })();
   (function pickDefaultCat() {
     const dc = S.defaultCat;
     if (dc === "all") return;
