@@ -286,6 +286,7 @@ td .thumb{width:54px;height:54px;font-size:24px;border-style:solid}
           <p class="help">تظهر على صورة المنتج وتحفّز الزبونة على الشراء.</p>
         <label style="margin-top:14px">إيموجي بديل (يظهر إن لم تضعي صورة)</label><input class="f" id="emoji" value="🎀">
           <label class="chk" style="margin-top:14px"><input type="checkbox" id="sold"> نفذت الكمية</label>
+          <label class="chk"><input type="checkbox" id="psoon"> ✨ قريبًا (للمشاهدة فقط، بدون طلب)</label>
           <label class="chk" style="margin-top:8px"><input type="checkbox" id="pstrip"> 🎞️ إظهار في الشريط المتحرك أعلى الموقع</label></div>
       </div>
       <div class="tools">
@@ -649,7 +650,7 @@ function renderRows() {
   $("#rows").innerHTML = S.products.map((p, i) => qv && !(String(p.code || "").toLowerCase().includes(qv) || String(p.name.ar || "").toLowerCase().includes(qv) || String(p.name.en || "").toLowerCase().includes(qv)) ? "" : `<tr>
     <td style="white-space:nowrap"><div class="ord"><button class="mini" data-top="${i}" title="إلى الأول" ${i === 0 ? "disabled" : ""}>⏫</button><button class="mini" data-up="${i}" title="خطوة للأعلى" ${i === 0 ? "disabled" : ""}>▲</button><span class="ordn">${i + 1}</span><button class="mini" data-dn="${i}" title="خطوة للأسفل" ${i === last ? "disabled" : ""}>▼</button><button class="mini" data-bot="${i}" title="إلى الأخير" ${i === last ? "disabled" : ""}>⏬</button></div></td>
     <td><div class="thumb">${imgsOf(p)[0] ? `<img src="${esc(imgsOf(p)[0])}">` : esc(p.emoji || "🎀")}</div></td>
-    <td><b>${esc(p.name.ar)}</b>${p.code ? ` <small style="background:#ffe9a8;border-radius:8px;padding:1px 8px;font-weight:800">🔒 ${esc(p.code)}</small>` : ""}${p.soldOut ? ' <small style="color:#c0283c">(نفذت)</small>' : ""}</td>
+    <td><b>${esc(p.name.ar)}</b>${p.code ? ` <small style="background:#ffe9a8;border-radius:8px;padding:1px 8px;font-weight:800">🔒 ${esc(p.code)}</small>` : ""}${p.soldOut ? ' <small style="color:#c0283c">(نفذت)</small>' : ""}${p.soon ? ' <small style="color:#7a3fb0;font-weight:800">✨ قريبًا</small>' : ""}</td>
     <td>${esc(catName(p.category))}</td>
     <td>${p.price}${p.oldPrice > p.price ? ` <s style="color:var(--muted)">${p.oldPrice}</s>` : ""}</td>
     <td>${p.sizes.map((x) => ((p.soldSizes || []).includes(x) ? `<s style="color:#c0283c">${esc(x)}</s>` : esc(x))).join("، ")}${p.colors && p.colors.length ? `<br><small style="color:var(--muted)">🎨 ${esc(p.colors.join("، "))}</small>` : ""}</td>
@@ -684,7 +685,7 @@ function edit(id) {
   const p = S.products.find((x) => x.id === id); editId = id;
   $("#nAr").value = p.name.ar; $("#nEn").value = p.name.en; $("#cat").value = p.category;
   $("#price").value = p.price; $("#old").value = p.oldPrice || 0; $("#sizes").value = p.sizes.join(",");
-  $("#emoji").value = p.emoji || ""; $("#sold").checked = !!p.soldOut; $("#pstrip").checked = !!p.strip; $("#badge").value = p.badge || ""; $("#pcode").value = p.code || ""; $("#soldSizes").value = (p.soldSizes || []).join(","); curImages = imgsOf(p).slice(); showThumb();
+  $("#emoji").value = p.emoji || ""; $("#sold").checked = !!p.soldOut; $("#psoon").checked = !!p.soon; $("#pstrip").checked = !!p.strip; $("#badge").value = p.badge || ""; $("#pcode").value = p.code || ""; $("#soldSizes").value = (p.soldSizes || []).join(","); curImages = imgsOf(p).slice(); showThumb();
   $("#dAr").value = (p.desc && p.desc.ar) || ""; $("#dEn").value = (p.desc && p.desc.en) || "";
   $("#colors").value = (p.colors || []).join(","); $("#pvideo").value = p.video || "";
   $("#formTitle").textContent = "✏️ تعديل منتج"; $("#saveBtn").textContent = "حفظ التعديل"; $("#cancel").hidden = false;
@@ -700,7 +701,7 @@ $("#pf").onsubmit = (e) => {
     name: { ar, en: $("#nEn").value.trim() || ar }, category: $("#cat").value,
     price: +$("#price").value, oldPrice: +$("#old").value || 0,
     sizes: $("#sizes").value.split(/[,،]/).map((s) => s.trim()).filter(Boolean),
-    emoji: $("#emoji").value.trim() || "🎀", images: curImages.slice(), image: curImages[0] || "", soldOut: $("#sold").checked, badge: $("#badge").value, code: $("#pcode").value.trim(),
+    emoji: $("#emoji").value.trim() || "🎀", images: curImages.slice(), image: curImages[0] || "", soldOut: $("#sold").checked, soon: $("#psoon").checked, badge: $("#badge").value, code: $("#pcode").value.trim(),
     desc: { ar: $("#dAr").value.trim(), en: $("#dEn").value.trim() || $("#dAr").value.trim() },
     colors: $("#colors").value.split(/[,،]/).map((s) => s.trim()).filter(Boolean),
     video: $("#pvideo").value.trim(), strip: $("#pstrip").checked

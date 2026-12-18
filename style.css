@@ -434,3 +434,8 @@ footer .phones a,footer .phones span{background:transparent;color:#fff;border:1p
 .card .pic img{position:absolute;inset:0}
 @media(max-width:700px){.hero-art{order:2}.hero-text{order:1}.hero-art.collage{height:280px}}
 .hc .hoff{position:absolute;top:10px;inset-inline-start:10px;background:var(--pink-d);color:#fff;font-style:normal;font-weight:800;font-size:12px;padding:3px 10px;border-radius:999px;z-index:2}
+/* v26: قريبًا */
+.soldtag.soon{background:linear-gradient(135deg,rgba(255,240,245,.86),rgba(240,228,255,.86));color:#7a3fb0;font-size:22px;letter-spacing:.3px}
+.card.soon .sizes,.card.soon .colors{display:none}
+.card.soon .add:disabled{background:#efe3fa;color:#7a3fb0}
+#pmAdd:disabled{background:#efe3fa;color:#7a3fb0}

@@ -25,7 +25,7 @@
       announce: "اطلبي بسهولة عبر واتساب", tag: "🌙 عالم البجامات", shopNow: "تسوقي الآن", hello: "أهلًا بك! 💕",
       cart: "السلة", products: "منتجاتنا", search: "ابحثي عن منتج...", empty: "لا توجد منتجات مطابقة",
       all: "الكل", offers: "العروض 🔥", add: "أضيفي للسلة", pickSize: "اختاري المقاس أولًا 💕", pickColor: "اختاري اللون أولًا 💕", added: "تمت الإضافة للسلة 🎀",
-      off: "خصم", sold: "نفذت الكمية", yourCart: "سلتك", total: "الإجمالي", subtotal: "مجموع المنتجات", delivery: "التوصيل", cartEmpty: "السلة فارغة", unavMsg: "⚠️ نفذت — احذفيها من السلة أو أكملي الطلب بدونها", rmL: "حذف", unavBlock: "في سلتك منتج نفذ، احذفيه أولًا ثم أكملي الطلب", goneMsg: "منتج في سلتك لم يعد متوفرًا وتم حذفه",
+      off: "خصم", sold: "نفذت الكمية", yourCart: "سلتك", total: "الإجمالي", subtotal: "مجموع المنتجات", delivery: "التوصيل", cartEmpty: "السلة فارغة", soonL: "قريبًا ✨", unavMsg: "⚠️ نفذت — احذفيها من السلة أو أكملي الطلب بدونها", rmL: "حذف", unavBlock: "في سلتك منتج نفذ، احذفيه أولًا ثم أكملي الطلب", goneMsg: "منتج في سلتك لم يعد متوفرًا وتم حذفه",
       send: "إرسال الطلب عبر واتساب", name: "الاسم (اختياري)", phone: "رقم الهاتف", city: "مدينة أخرى: اكتبي اسم مدينتك", areaPh: "من {c}؟ اختاري منطقتك", placeLbl: "📍 مكان التوصيل (اختاري إحدى الخانتين)", orWord: "أو",
       needPlace: "اختاري منطقتك في {c} أو اكتبي اسم مدينتك", needAreaHint: "لمدينة {c} اختاري منطقتك من الخانة الثانية 👇",
       payLbl: "💳 طريقة الدفع", needPay: "اختاري طريقة الدفع", pickArea: "اختاري المنطقة 👇",
@@ -63,7 +63,7 @@
       announce: "Order easily on WhatsApp", tag: "🌙 Pajama World", shopNow: "Shop now", hello: "Welcome! 💕",
       cart: "Cart", products: "Our products", search: "Search for a product...", empty: "No matching products",
       all: "All", offers: "Offers 🔥", add: "Add to cart", pickSize: "Please pick a size first 💕", pickColor: "Please pick a color first 💕", added: "Added to cart 🎀",
-      off: "OFF", sold: "Sold out", yourCart: "Your cart", total: "Total", subtotal: "Items subtotal", delivery: "Delivery", cartEmpty: "Your cart is empty", unavMsg: "⚠️ Sold out — remove it or continue without it", rmL: "Remove", unavBlock: "Your cart has a sold-out item. Remove it first, then continue", goneMsg: "An item in your cart is no longer available and was removed",
+      off: "OFF", sold: "Sold out", yourCart: "Your cart", total: "Total", subtotal: "Items subtotal", delivery: "Delivery", cartEmpty: "Your cart is empty", soonL: "Coming soon ✨", unavMsg: "⚠️ Sold out — remove it or continue without it", rmL: "Remove", unavBlock: "Your cart has a sold-out item. Remove it first, then continue", goneMsg: "An item in your cart is no longer available and was removed",
       send: "Send order via WhatsApp", name: "Name (optional)", phone: "Phone number", city: "Other city: type your city", areaPh: "In {c}? Choose your area", placeLbl: "📍 Delivery location (choose one of the two)", orWord: "or",
       needPlace: "Choose your area in {c} or type your city", needAreaHint: "For {c}, please choose your area in the second field 👇",
       payLbl: "💳 Payment method", needPay: "Please choose a payment method", pickArea: "Choose area 👇",
@@ -116,7 +116,7 @@
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const prod = (id) => S.products.find((p) => p.id === id);
   const sizeOut = (p, s) => (p.soldSizes || []).includes(s);
-  const isOut = (p) => !!p.soldOut || (p.sizes.length > 0 && p.sizes.every((x) => sizeOut(p, x)));
+  const isOut = (p) => !!p.soon || !!p.soldOut || (p.sizes.length > 0 && p.sizes.every((x) => sizeOut(p, x)));
   const disc = (p) => (p.oldPrice > p.price ? 1 - p.price / p.oldPrice : 0);
   const imgsOf = (p) => (p.images && p.images.length ? p.images : p.image ? [p.image] : []);
   const saveCart = () => { try { localStorage.setItem("cart", JSON.stringify(cart)); } catch (e) {} };
@@ -178,6 +178,7 @@
     if (hasOther()) return { kind: "other", price: +S.delivery.other || 0 };
     return { kind: "ask" };
   }
+  const outL = (p) => (p.soon ? t("soonL") : t("sold"));
   const unav = (i) => { const p = prod(i.id); return !p || isOut(p) || (!!i.size && sizeOut(p, i.size)); };
   const subtotal = () => cart.reduce((a, i) => a + (unav(i) ? 0 : prod(i.id).price * i.qty), 0);
   let couponCode = "";
@@ -408,15 +409,15 @@
       const pic = im.length ? `<img src="${esc(im[0])}" alt="${esc(p.name[lang])}" loading="lazy" decoding="async">`
         : `<svg class="sp a"><use href="#spark"/></svg><svg class="sp b"><use href="#spark"/></svg>${esc(p.emoji || "🎀")}`;
       const cols = p.colors || [];
-      return `<article class="card" data-card="${p.id}">
+      return `<article class="card${p.soon ? " soon" : ""}" data-card="${p.id}">
         ${off ? `<span class="badge"><svg class="ic"><use href="#bow"/></svg>${off}% ${t("off")}</span>` : ""}${tagHtml(p)}
-        <div class="pic" data-open="${p.id}">${pic}${im.length > 1 ? `<span class="multi">📷 ${im.length}</span>` : ""}${favBtn(p.id)}${isOut(p) ? `<div class="soldtag">${t("sold")}</div>` : ""}</div>
+        <div class="pic" data-open="${p.id}">${pic}${im.length > 1 ? `<span class="multi">📷 ${im.length}</span>` : ""}${favBtn(p.id)}${isOut(p) ? `<div class="soldtag${p.soon ? " soon" : ""}">${outL(p)}</div>` : ""}</div>
         <div class="info">
           <h4 data-open="${p.id}">${esc(p.name[lang])}</h4>
           <div class="price"><b>${money(p.price)}</b>${off ? `<s>${money(p.oldPrice)}</s>` : ""}</div>
           ${p.sizes.length ? "" : ""}<div class="sizes" ${p.sizes.length ? "" : "hidden"}>${p.sizes.map((s) => `<button type="button" class="size ${picked[p.id] === s ? "on" : ""}${sizeOut(p, s) ? " out" : ""}" data-p="${p.id}" data-s="${esc(s)}" ${sizeOut(p, s) ? `disabled title="${t("sizeOut")}"` : ""}>${esc(s)}</button>`).join("")}</div>
           ${cols.length ? `<div class="colors">${cols.map((c) => clrChip("data-pc", p.id, c, pickedColor[p.id] === c)).join("")}</div>` : ""}
-          <button type="button" class="add" data-add="${p.id}" ${isOut(p) ? "disabled" : ""}>${isOut(p) ? t("sold") : t("add")}</button>
+          <button type="button" class="add" data-add="${p.id}" ${isOut(p) ? "disabled" : ""}>${isOut(p) ? outL(p) : t("add")}</button>
         </div></article>`;
     }).join("");
     document.querySelectorAll(".size[data-p]").forEach((b) => (b.onclick = () => {
@@ -504,7 +505,7 @@
         ${p.sizes.length ? `<div class="pm-lbl">${t("size")}</div>` : ""}
         <div class="sizes" ${p.sizes.length ? "" : "hidden"}>${p.sizes.map((s) => `<button type="button" class="size ${picked[p.id] === s ? "on" : ""}${sizeOut(p, s) ? " out" : ""}" data-ms="${esc(s)}" ${sizeOut(p, s) ? `disabled title="${t("sizeOut")}"` : ""}>${esc(s)}</button>`).join("")}</div>
         ${cols.length ? `<div class="pm-lbl">${t("colorL")}</div><div class="colors">${cols.map((c) => clrChip("data-mc", p.id, c, pickedColor[p.id] === c)).join("")}</div>` : ""}
-        <button type="button" class="add" id="pmAdd" ${isOut(p) ? "disabled" : ""}>${isOut(p) ? t("sold") : t("add")}</button>
+        <button type="button" class="add" id="pmAdd" ${isOut(p) ? "disabled" : ""}>${isOut(p) ? outL(p) : t("add")}</button>
         <div class="share"><small>${t("shareL")}</small>
           <a class="sh" id="shWa" target="_blank" rel="noopener">${t("shareWa")}</a>
           <a class="sh" id="shFb" target="_blank" rel="noopener">${t("shareFb")}</a>
@@ -759,8 +760,8 @@
       let ch = false;
       S.products.forEach((p) => {
         const n = nw.find((x) => x.id === p.id);
-        const o = n ? { soldOut: !!n.soldOut, soldSizes: n.soldSizes || [], price: n.price, sizes: n.sizes || [] } : { soldOut: true, soldSizes: p.soldSizes || [], price: p.price, sizes: p.sizes };
-        if (!!p.soldOut !== o.soldOut || JSON.stringify(p.soldSizes || []) !== JSON.stringify(o.soldSizes) || p.price !== o.price) { Object.assign(p, o); ch = true; }
+        const o = n ? { soon: !!n.soon, soldOut: !!n.soldOut, soldSizes: n.soldSizes || [], price: n.price, sizes: n.sizes || [] } : { soldOut: true, soldSizes: p.soldSizes || [], price: p.price, sizes: p.sizes };
+        if (!!p.soon !== !!o.soon || !!p.soldOut !== o.soldOut || JSON.stringify(p.soldSizes || []) !== JSON.stringify(o.soldSizes) || p.price !== o.price) { Object.assign(p, o); ch = true; }
       });
       if (ch) { renderGrid(); renderStrip(); renderCart(); }
     } catch (e) {}
