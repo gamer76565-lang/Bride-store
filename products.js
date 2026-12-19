@@ -164,7 +164,7 @@ window.STORE = {
         "images/203bad8d4naw.jpg"
       ],
       "image": "images/d48bd1263x4s.jpg",
-      "soldOut": false,
+      "soldOut": true,
       "badge": "new",
       "code": "ارنب قوتشي",
       "desc": {
@@ -253,7 +253,7 @@ window.STORE = {
         "images/332ee69f4l70.jpg"
       ],
       "image": "images/332ee69f4l70.jpg",
-      "soldOut": false,
+      "soldOut": true,
       "badge": "new",
       "code": "",
       "desc": {
@@ -474,7 +474,7 @@ window.STORE = {
         "images/bac82f2c3cms.jpg"
       ],
       "image": "images/186308e43r4w.jpg",
-      "soldOut": false,
+      "soldOut": true,
       "badge": "",
       "code": "",
       "desc": {
@@ -1472,7 +1472,7 @@ window.STORE = {
         "images/84b4101e1dao.jpg"
       ],
       "image": "images/a92447221ebo.jpg",
-      "soldOut": false,
+      "soldOut": true,
       "desc": {
         "ar": "خامه قطن ناعمه و مبطنه بقطن من الداخل",
         "en": "خامه قطن ناعمه و مبطنه بقطن من الداخل"
@@ -1654,7 +1654,7 @@ window.STORE = {
         "images/b1add2741mys.jpg"
       ],
       "image": "images/abcea5f51nd0.jpg",
-      "soldOut": false,
+      "soldOut": true,
       "badge": "new",
       "desc": {
         "ar": "",
