@@ -345,7 +345,7 @@ window.STORE = {
         "images/bcb77d1669kc.jpg"
       ],
       "image": "images/638f195f5lds.jpg",
-      "soldOut": false,
+      "soldOut": true,
       "badge": "new",
       "code": "طويله ورديه",
       "desc": {
