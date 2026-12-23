@@ -60,6 +60,42 @@ window.STORE = {
   "products": [
     {
       "name": {
+        "ar": "بجامه الغزال",
+        "en": "بجامه الغزال"
+      },
+      "category": "winter",
+      "price": 65,
+      "oldPrice": 75,
+      "sizes": [
+        "استندر تلبس M L"
+      ],
+      "emoji": "🎀",
+      "images": [
+        "images/c5a8637954yg.jpg",
+        "images/894edfeb5pew.jpg",
+        "images/4bfb68625trg.jpg",
+        "images/898dc08560yg.jpg"
+      ],
+      "image": "images/c5a8637954yg.jpg",
+      "soldOut": false,
+      "soon": false,
+      "badge": "new",
+      "code": "007",
+      "desc": {
+        "ar": "",
+        "en": ""
+      },
+      "colors": [
+        "اخضر",
+        "احمر",
+        "نبيتي"
+      ],
+      "strip": true,
+      "soldSizes": [],
+      "id": 87
+    },
+    {
+      "name": {
         "ar": "بجامه شتويه متوفره ب 3 الوان",
         "en": "بجامه شتويه متوفره ب 3 الوان"
       },
