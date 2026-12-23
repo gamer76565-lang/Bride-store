@@ -366,7 +366,7 @@ window.STORE = {
         "en": "بجامه شتويه"
       },
       "category": "winter",
-      "price": 78,
+      "price": 85,
       "oldPrice": 0,
       "sizes": [
         "S",
@@ -374,22 +374,27 @@ window.STORE = {
       ],
       "emoji": "🎀",
       "images": [
-        "images/f1db42db41ik.jpg",
-        "images/4ed193793i4w.jpg",
-        "images/3f79b3fb3tlw.jpg"
+        "images/5f11493e4n4g.jpg",
+        "images/8bd4a6c03js0.jpg",
+        "images/8c9c445a3pao.jpg"
       ],
-      "image": "images/f1db42db41ik.jpg",
+      "image": "images/5f11493e4n4g.jpg",
       "soldOut": false,
-      "badge": "",
-      "code": "",
+      "badge": "new",
+      "code": "006",
       "desc": {
         "ar": "",
         "en": ""
       },
-      "colors": [],
-      "strip": false,
+      "colors": [
+        "وردي",
+        "ابيض",
+        "بنفسجي"
+      ],
+      "strip": true,
       "soldSizes": [],
-      "id": 74
+      "id": 74,
+      "soon": false
     },
     {
       "name": {
