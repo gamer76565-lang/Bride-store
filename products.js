@@ -64,7 +64,7 @@ window.STORE = {
         "en": "بجامه الدببه بلون البيج"
       },
       "category": "winter",
-      "price": 78,
+      "price": 85,
       "oldPrice": 0,
       "sizes": [
         "s",
@@ -89,69 +89,6 @@ window.STORE = {
       "soldSizes": [],
       "id": 70,
       "soon": false
-    },
-    {
-      "name": {
-        "ar": "بجامه الفراوله",
-        "en": "بجامه الفراوله"
-      },
-      "category": "winter",
-      "price": 85,
-      "oldPrice": 0,
-      "sizes": [
-        "M",
-        "L"
-      ],
-      "emoji": "🎀",
-      "images": [
-        "images/60c20eba3x00.jpg",
-        "images/eeffa9503w28.jpg",
-        "images/4ceb5139495c.jpg"
-      ],
-      "image": "images/60c20eba3x00.jpg",
-      "soldOut": false,
-      "soon": false,
-      "badge": "new",
-      "code": "006",
-      "desc": {
-        "ar": "",
-        "en": ""
-      },
-      "colors": [],
-      "strip": true,
-      "soldSizes": [],
-      "id": 85
-    },
-    {
-      "name": {
-        "ar": "بجامه استتش",
-        "en": "بجامه استتش"
-      },
-      "category": "winter",
-      "price": 95,
-      "oldPrice": 0,
-      "sizes": [
-        "L",
-        "XL"
-      ],
-      "emoji": "🎀",
-      "images": [
-        "images/e94afd754rdo.jpg",
-        "images/d1433a515ha8.jpg"
-      ],
-      "image": "images/e94afd754rdo.jpg",
-      "soldOut": false,
-      "soon": false,
-      "badge": "new",
-      "code": "004",
-      "desc": {
-        "ar": "",
-        "en": ""
-      },
-      "colors": [],
-      "strip": false,
-      "soldSizes": [],
-      "id": 84
     },
     {
       "name": {
@@ -425,11 +362,11 @@ window.STORE = {
     },
     {
       "name": {
-        "ar": "بجامه شتويه متوفره ب 3 الوان",
+        "ar": "بجامه شتويه",
         "en": "بجامه شتويه"
       },
       "category": "winter",
-      "price": 85,
+      "price": 78,
       "oldPrice": 0,
       "sizes": [
         "S",
@@ -437,14 +374,14 @@ window.STORE = {
       ],
       "emoji": "🎀",
       "images": [
-        "images/8c9c445a3pao.jpg",
-        "images/8bd4a6c03js0.jpg",
-        "images/5f11493e4n4g.jpg"
+        "images/f1db42db41ik.jpg",
+        "images/4ed193793i4w.jpg",
+        "images/3f79b3fb3tlw.jpg"
       ],
-      "image": "images/8c9c445a3pao.jpg",
+      "image": "images/f1db42db41ik.jpg",
       "soldOut": false,
       "badge": "",
-      "code": "005",
+      "code": "",
       "desc": {
         "ar": "",
         "en": ""
@@ -452,8 +389,7 @@ window.STORE = {
       "colors": [],
       "strip": false,
       "soldSizes": [],
-      "id": 74,
-      "soon": false
+      "id": 74
     },
     {
       "name": {
@@ -900,11 +836,11 @@ window.STORE = {
       ],
       "emoji": "🎀",
       "images": [
-        "images/6aba15e43yak.jpg",
-        "images/429868614jus.jpg",
-        "images/4078e5d3ygo.jpg"
+        "images/c3bdad1219g.jpg",
+        "images/bbc016971ozk.jpg",
+        "images/e52c55a31tq4.jpg"
       ],
-      "image": "images/6aba15e43yak.jpg",
+      "image": "images/c3bdad1219g.jpg",
       "soldOut": false,
       "desc": {
         "ar": "خامه قطن مبطنه",
@@ -915,8 +851,7 @@ window.STORE = {
       "badge": "",
       "code": "",
       "strip": false,
-      "soldSizes": [],
-      "soon": false
+      "soldSizes": []
     },
     {
       "name": {
