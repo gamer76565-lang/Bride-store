@@ -60,6 +60,38 @@ window.STORE = {
   "products": [
     {
       "name": {
+        "ar": "بجامه الدببه بلون البيج",
+        "en": "بجامه الدببه بلون البيج"
+      },
+      "category": "winter",
+      "price": 78,
+      "oldPrice": 0,
+      "sizes": [
+        "s",
+        "m"
+      ],
+      "emoji": "🎀",
+      "images": [
+        "images/26290564nbs.jpg",
+        "images/f0b223a855p8.jpg",
+        "images/93520c793e4g.jpg"
+      ],
+      "image": "images/26290564nbs.jpg",
+      "soldOut": false,
+      "badge": "new",
+      "code": "",
+      "desc": {
+        "ar": "",
+        "en": ""
+      },
+      "colors": [],
+      "strip": true,
+      "soldSizes": [],
+      "id": 70,
+      "soon": false
+    },
+    {
+      "name": {
         "ar": "بجامه الفراوله",
         "en": "بجامه الفراوله"
       },
@@ -151,35 +183,6 @@ window.STORE = {
       "strip": true,
       "soldSizes": [],
       "id": 83
-    },
-    {
-      "name": {
-        "ar": "بجامه الدبدوب",
-        "en": "بجامه الدبدوب"
-      },
-      "category": "winter",
-      "price": 85,
-      "oldPrice": 0,
-      "sizes": [
-        "M",
-        "L"
-      ],
-      "emoji": "🎀",
-      "images": [
-        "images/d9e5cff03yk4.jpg"
-      ],
-      "image": "images/d9e5cff03yk4.jpg",
-      "soldOut": false,
-      "badge": "new",
-      "code": "002",
-      "desc": {
-        "ar": "",
-        "en": ""
-      },
-      "colors": [],
-      "strip": true,
-      "soldSizes": [],
-      "id": 81
     },
     {
       "name": {
@@ -552,26 +555,24 @@ window.STORE = {
     },
     {
       "name": {
-        "ar": "بجامه الدببه بلون البيج",
-        "en": "بجامه الدببه بلون البيج"
+        "ar": "بجامه الدبدوب",
+        "en": "بجامه الدبدوب"
       },
       "category": "winter",
-      "price": 78,
+      "price": 85,
       "oldPrice": 0,
       "sizes": [
-        "s",
-        "m"
+        "M",
+        "L"
       ],
       "emoji": "🎀",
       "images": [
-        "images/26290564nbs.jpg",
-        "images/f0b223a855p8.jpg",
-        "images/93520c793e4g.jpg"
+        "images/d9e5cff03yk4.jpg"
       ],
-      "image": "images/26290564nbs.jpg",
-      "soldOut": false,
+      "image": "images/d9e5cff03yk4.jpg",
+      "soldOut": true,
       "badge": "new",
-      "code": "",
+      "code": "002",
       "desc": {
         "ar": "",
         "en": ""
@@ -579,8 +580,7 @@ window.STORE = {
       "colors": [],
       "strip": true,
       "soldSizes": [],
-      "id": 70,
-      "soon": false
+      "id": 81
     },
     {
       "name": {
