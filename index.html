@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=26">
+<link rel="stylesheet" href="style.css?v=30">
 </head>
 <body>
 
@@ -69,6 +69,34 @@
     </symbol>
   </defs>
 </svg>
+
+<div class="ramadan" id="ramadan" hidden aria-live="off">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <linearGradient id="lnG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".55" stop-color="#ffb347"/><stop offset="1" stop-color="#e8743b"/></linearGradient>
+    <linearGradient id="lnF" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c9953c"/><stop offset=".5" stop-color="#f6d99a"/><stop offset="1" stop-color="#c9953c"/></linearGradient>
+    <symbol id="lantern" viewBox="0 0 60 110">
+      <line x1="30" y1="0" x2="30" y2="20" stroke="#e8c27a" stroke-width="1.6" stroke-dasharray="3 2"/>
+      <circle cx="30" cy="22" r="3.2" fill="none" stroke="#e8c27a" stroke-width="1.6"/>
+      <path d="M30 25 C22 25 17 31 15 38 L45 38 C43 31 38 25 30 25z" fill="url(#lnF)"/>
+      <rect x="13" y="38" width="34" height="4" rx="2" fill="url(#lnF)"/>
+      <path d="M16 42 L44 42 Q50 60 44 78 L16 78 Q10 60 16 42z" fill="url(#lnG)" opacity=".95"/>
+      <path d="M16 42 Q10 60 16 78 M44 42 Q50 60 44 78 M30 42 V78" fill="none" stroke="url(#lnF)" stroke-width="2"/>
+      <path d="M34 52a9 9 0 1 1-9 13 7 7 0 1 0 9-13z" fill="#fff6d6" opacity=".92"/>
+      <rect x="13" y="78" width="34" height="4" rx="2" fill="url(#lnF)"/>
+      <path d="M17 82 L43 82 L38 92 L22 92z" fill="url(#lnF)"/>
+      <line x1="30" y1="92" x2="30" y2="102" stroke="#e8c27a" stroke-width="1.6"/>
+      <path d="M30 100 l3 8 h-6z" fill="#e8c27a"/>
+    </symbol></defs></svg>
+  <svg class="rm-ln rm-lr" aria-hidden="true"><use href="#lantern"/></svg><svg class="rm-ln rm-ll" aria-hidden="true"><use href="#lantern"/></svg>
+  <i class="rm-st s1">✦</i><i class="rm-st s2">✧</i><i class="rm-st s3">✦</i><i class="rm-st s4">✧</i><i class="rm-st s5">✦</i>
+  <div class="rm-in">
+    <div class="rm-l">
+      <svg class="rm-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" fill="currentColor"/><path d="M18.5 3l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z" fill="currentColor"/></svg>
+      <div class="rm-t"><b id="rmTitle"></b><small id="rmHijri"></small></div>
+    </div>
+    <div class="rm-c" id="rmBoxes" dir="ltr"></div>
+  </div>
+</div>
 
 <div class="announce"><svg class="ic"><use href="#heart"/></svg><span id="announce"></span><svg class="ic"><use href="#heart"/></svg></div>
 
@@ -142,6 +170,7 @@
     <div id="phones" class="phones" hidden></div>
     <div id="social" class="social" hidden></div>
     <button id="installBtn" type="button" class="pill ghost" hidden data-t="installL">📲 ثبّتي موقعنا كتطبيق</button>
+    <button id="trackBtn" type="button" class="pill ghost" hidden data-t="trkBtn">📦 تتبّعي طلبك</button>
     <a id="waLink" class="pill big wa" target="_blank" rel="noopener" data-t="chat">تواصلي معنا على واتساب</a>
     <small id="copy"></small>
   </div>
@@ -150,6 +179,18 @@
 <a id="waFloat" class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
 <div id="pm" class="modal" hidden>
   <div class="pm-card"><button id="pmClose" class="pm-x" type="button" aria-label="close">✕</button><div id="pmBody" class="pm-body"></div></div>
+</div>
+<div id="trk" class="modal" hidden>
+  <div class="pm-card trk-card"><button id="trkClose" class="pm-x" type="button" aria-label="close">✕</button>
+    <div class="pm-body trk-body">
+      <h3 data-t="trkT">📦 تتبّعي طلبك</h3>
+      <p class="trk-help" data-t="trkH">اكتبي رقم الطلب ورقم الهاتف الذي طلبتِ به</p>
+      <input id="trkId" class="trk-in" dir="ltr" autocapitalize="characters" autocomplete="off" placeholder="BR-261207-1234">
+      <input id="trkPh" class="trk-in" dir="ltr" inputmode="tel" placeholder="09xxxxxxxx">
+      <button id="trkGo" class="pill big" type="button" data-t="trkGo">عرض حالة الطلب</button>
+      <div id="trkOut" class="trk-out" aria-live="polite"></div>
+    </div>
+  </div>
 </div>
 <div id="lb" class="lb" dir="ltr" hidden>
   <button id="lbX" class="lb-x" type="button" aria-label="close">✕</button>
@@ -226,7 +267,7 @@
   </div>
 </aside>
 
-<script src="products.js?v=26"></script>
-<script src="app.js?v=26"></script>
+<script src="products.js?v=30"></script>
+<script src="app.js?v=30"></script>
 </body>
 </html>

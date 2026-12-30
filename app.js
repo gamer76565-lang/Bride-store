@@ -25,7 +25,7 @@
       announce: "اطلبي بسهولة عبر واتساب", tag: "🌙 عالم البجامات", shopNow: "تسوقي الآن", hello: "أهلًا بك! 💕",
       cart: "السلة", products: "منتجاتنا", search: "ابحثي عن منتج...", empty: "لا توجد منتجات مطابقة",
       all: "الكل", offers: "العروض 🔥", add: "أضيفي للسلة", pickSize: "اختاري المقاس أولًا 💕", pickColor: "اختاري اللون أولًا 💕", added: "تمت الإضافة للسلة 🎀",
-      off: "خصم", sold: "نفذت الكمية", yourCart: "سلتك", total: "الإجمالي", subtotal: "مجموع المنتجات", delivery: "التوصيل", cartEmpty: "السلة فارغة", soonL: "قريبًا ✨", unavMsg: "⚠️ نفذت — احذفيها من السلة أو أكملي الطلب بدونها", rmL: "حذف", unavBlock: "في سلتك منتج نفذ، احذفيه أولًا ثم أكملي الطلب", goneMsg: "منتج في سلتك لم يعد متوفرًا وتم حذفه",
+      off: "خصم", sold: "نفذت الكمية", yourCart: "سلتك", total: "الإجمالي", subtotal: "مجموع المنتجات", delivery: "التوصيل", cartEmpty: "السلة فارغة", trkBtn: "📦 تتبّعي طلبك", trkT: "📦 تتبّعي طلبك", trkH: "اكتبي رقم الطلب ورقم الهاتف الذي طلبتِ به", trkGo: "عرض حالة الطلب", trkNf: "لم نجد طلبًا بهذه البيانات. تأكدي من رقم الطلب والهاتف", trkErr: "تعذّر الاتصال. حاولي بعد قليل", trkSt: ["بانتظار الموافقة", "بانتظار الشحن", "تم الشحن", "تم التسليم"], trkWarn: "⚠️ بعض القطع غير متوفرة حاليًا، سنتواصل معك قريبًا", trkEta: "يصل خلال", trkCancel: "تم إلغاء هذا الطلب", trkWait: "جاري البحث...", soonL: "قريبًا ✨", unavMsg: "⚠️ نفذت — احذفيها من السلة أو أكملي الطلب بدونها", rmL: "حذف", unavBlock: "في سلتك منتج نفذ، احذفيه أولًا ثم أكملي الطلب", goneMsg: "منتج في سلتك لم يعد متوفرًا وتم حذفه",
       send: "إرسال الطلب عبر واتساب", name: "الاسم (اختياري)", phone: "رقم الهاتف", city: "مدينة أخرى: اكتبي اسم مدينتك", areaPh: "من {c}؟ اختاري منطقتك", placeLbl: "📍 مكان التوصيل (اختاري إحدى الخانتين)", orWord: "أو",
       needPlace: "اختاري منطقتك في {c} أو اكتبي اسم مدينتك", needAreaHint: "لمدينة {c} اختاري منطقتك من الخانة الثانية 👇",
       payLbl: "💳 طريقة الدفع", needPay: "اختاري طريقة الدفع", pickArea: "اختاري المنطقة 👇",
@@ -63,7 +63,7 @@
       announce: "Order easily on WhatsApp", tag: "🌙 Pajama World", shopNow: "Shop now", hello: "Welcome! 💕",
       cart: "Cart", products: "Our products", search: "Search for a product...", empty: "No matching products",
       all: "All", offers: "Offers 🔥", add: "Add to cart", pickSize: "Please pick a size first 💕", pickColor: "Please pick a color first 💕", added: "Added to cart 🎀",
-      off: "OFF", sold: "Sold out", yourCart: "Your cart", total: "Total", subtotal: "Items subtotal", delivery: "Delivery", cartEmpty: "Your cart is empty", soonL: "Coming soon ✨", unavMsg: "⚠️ Sold out — remove it or continue without it", rmL: "Remove", unavBlock: "Your cart has a sold-out item. Remove it first, then continue", goneMsg: "An item in your cart is no longer available and was removed",
+      off: "OFF", sold: "Sold out", yourCart: "Your cart", total: "Total", subtotal: "Items subtotal", delivery: "Delivery", cartEmpty: "Your cart is empty", trkBtn: "📦 Track your order", trkT: "📦 Track your order", trkH: "Enter your order number and the phone you used", trkGo: "Show order status", trkNf: "No order found with these details. Check the number and phone", trkErr: "Connection problem. Try again shortly", trkSt: ["Awaiting approval", "Awaiting shipping", "Shipped", "Delivered"], trkWarn: "⚠️ Some items are currently unavailable. We will contact you soon", trkEta: "Arrives within", trkCancel: "This order was cancelled", trkWait: "Searching...", soonL: "Coming soon ✨", unavMsg: "⚠️ Sold out — remove it or continue without it", rmL: "Remove", unavBlock: "Your cart has a sold-out item. Remove it first, then continue", goneMsg: "An item in your cart is no longer available and was removed",
       send: "Send order via WhatsApp", name: "Name (optional)", phone: "Phone number", city: "Other city: type your city", areaPh: "In {c}? Choose your area", placeLbl: "📍 Delivery location (choose one of the two)", orWord: "or",
       needPlace: "Choose your area in {c} or type your city", needAreaHint: "For {c}, please choose your area in the second field 👇",
       payLbl: "💳 Payment method", needPay: "Please choose a payment method", pickArea: "Choose area 👇",
@@ -229,6 +229,46 @@
   $("#cpBtn").onclick = applyCoupon;
   $("#cpIn").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); applyCoupon(); } });
 
+
+  /* ===== v29: عدّاد رمضان ===== */
+  function ramCfg() {
+    const r = S.ramadan || {};
+    return { show: r.show !== false, start: r.start || "2027-02-08", adj: +r.hijriAdjust || 0, year: r.year || 1448 };
+  }
+  function ramHijri(adj) {
+    try {
+      const d = new Date(Date.now() + adj * 864e5);
+      return new Intl.DateTimeFormat(lang === "ar" ? "ar-u-ca-islamic-umalqura-nu-latn" : "en-u-ca-islamic-umalqura-nu-latn", { day: "numeric", month: "long", year: "numeric", timeZone: "Africa/Tripoli" }).format(d).replace(/\s?هـ?$/, "") + (lang === "ar" ? " هـ" : "");
+    } catch (e) { return ""; }
+  }
+  function ramRender() {
+    const el = document.getElementById("ramadan");
+    if (!el) return;
+    const c = ramCfg(), m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(c.start);
+    if (!c.show || !m) { el.hidden = true; return; }
+    const target = Date.UTC(+m[1], +m[2] - 1, +m[3], -2, 0, 0); /* منتصف ليل ليبيا (UTC+2) */
+    const diff = target - Date.now(), ar = lang === "ar";
+    const hj = ramHijri(c.adj);
+    if (diff <= 0) {
+      const day = Math.floor(-diff / 864e5) + 1;
+      if (day > 30) { el.hidden = true; return; }
+      el.hidden = false;
+      document.getElementById("rmTitle").textContent = ar ? "رمضان مبارك 🌙" : "Ramadan Mubarak 🌙";
+      document.getElementById("rmHijri").textContent = (ar ? "اليوم " + day + " من رمضان " + c.year + " هـ" : "Day " + day + " of Ramadan " + c.year) ;
+      document.getElementById("rmBoxes").innerHTML = "";
+      return;
+    }
+    el.hidden = false;
+    const s = Math.floor(diff / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), mi = Math.floor(s % 3600 / 60), se = s % 60;
+    const p = (n) => String(n).padStart(2, "0");
+    document.getElementById("rmTitle").textContent = ar ? "العدّ التنازلي لرمضان " + c.year + " هـ" : "Countdown to Ramadan " + c.year + " AH";
+    document.getElementById("rmHijri").textContent = (ar ? "اليوم: " : "Today: ") + hj;
+    const U = ar ? ["يوم", "ساعة", "دقيقة", "ثانية"] : ["Days", "Hours", "Min", "Sec"], V = [d, p(h), p(mi), p(se)];
+    const box = document.getElementById("rmBoxes");
+    if (box.children.length !== 4) box.innerHTML = V.map((v, i) => `<div class="rm-b"><b></b><span></span></div>`).join("");
+    [...box.children].forEach((b, i) => { b.firstChild.textContent = V[i]; b.lastChild.textContent = U[i]; });
+  }
+
   function applyLang() {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
@@ -239,6 +279,7 @@
     $("#announce").textContent = (S.announce && (S.announce[lang] || S.announce.ar || "").trim()) || t(ordersOn() ? "announceOrder" : "announce");
     $("#aboutTxt").textContent = pageTxt("about"); $("#policyTxt").textContent = pageTxt("policy");
     renderSocial();
+    ramRender();
     if (lastOrder) renderInvoice();
     const ph = (S.phones || []).map((x) => String(x).trim()).filter(Boolean);
     $("#phones").hidden = !ph.length;
@@ -692,6 +733,7 @@
     dm.hidden = !mid; dm.href = "https://m.me/" + encodeURIComponent(mid);
     const df = $("#doneFb"); df.hidden = !mid; df.href = "https://www.facebook.com/" + encodeURIComponent(mid);
     track("purchase", { transaction_id: id, value: v.sub - disc + (v.priced ? v.d.price : 0), currency: "LYD" });
+    try { localStorage.setItem("brideLast", JSON.stringify({ id, phone: v.phone })); } catch (e) {}
     lastId = id; lastOrder = snap; renderInvoice(); applyDoneTexts();
     $("#cartBody").hidden = true; $("#done").hidden = false;
   }
@@ -858,6 +900,33 @@
     const g = document.createElement("script"); g.async = true; g.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA); document.head.appendChild(g);
   }
   prefill();
+  /* تتبّع الطلب */
+  (function trkInit() {
+    const btn = $("#trackBtn"), box = $("#trk"); if (!btn || !box) return;
+    if (ordersOn()) btn.hidden = false;
+    const open = () => {
+      box.hidden = false; document.body.style.overflow = "hidden";
+      try { const l = JSON.parse(localStorage.getItem("brideLast") || "null"); if (l && !$("#trkId").value) { $("#trkId").value = l.id || ""; $("#trkPh").value = l.phone || ""; } } catch (e) {}
+    };
+    const close = () => { box.hidden = true; document.body.style.overflow = ""; };
+    btn.onclick = open; $("#trkClose").onclick = close; box.onclick = (e) => { if (e.target === box) close(); };
+    const stepOf = (s) => { s = String(s || ""); if (/تسليم|تم التوصيل|deliver/i.test(s)) return 3; if (/تم الشحن|خرج للتوصيل|shipped/i.test(s)) return 2; if (/بانتظار الشحن|تجهيز|prepar/i.test(s)) return 1; return 0; };
+    $("#trkGo").onclick = async () => {
+      const out = $("#trkOut"), id = $("#trkId").value.trim().toUpperCase(), ph = $("#trkPh").value.trim();
+      if (!id || ph.replace(/\D/g, "").length < 7) { out.innerHTML = `<p class="trk-msg">${esc(t("trkH"))}</p>`; return; }
+      out.innerHTML = `<p class="trk-msg">${esc(t("trkWait"))}</p>`;
+      try {
+        const u = S.orders.endpoint; const r = await fetch(u + (u.includes("?") ? "&" : "?") + "track=" + encodeURIComponent(id) + "&phone=" + encodeURIComponent(ph));
+        const j = await r.json();
+        if (!j || !j.ok) { out.innerHTML = `<p class="trk-msg bad">${esc(t("trkNf"))}</p>`; return; }
+        if (/ملغ|cancel/i.test(j.status || "")) { out.innerHTML = `<p class="trk-msg bad">${esc(t("trkCancel"))}</p>`; return; }
+        const k = stepOf(j.status), L = t("trkSt");
+        const st = String(j.status || ""), warn = /غير متوفر/.test(st), eta = k === 2 && /خلال\s*(.+)$/.exec(st);
+        const extra = (warn ? `<p class="trk-msg bad">${esc(t("trkWarn"))}</p>` : "") + (eta ? `<p class="trk-note">🚚 ${esc(t("trkEta"))} ${esc(eta[1])}</p>` : "");
+        out.innerHTML = `<div class="trk-id">${esc(id)}${j.date ? ` · <span>${esc(j.date)}</span>` : ""}</div><ol class="trk-steps">${L.map((x, i) => `<li class="${i < k ? "st-done" : i === k ? "st-now" : ""}"><b>${i < k ? "✓" : i + 1}</b><span>${esc(x)}</span></li>`).join("")}</ol>${extra}`;
+      } catch (e) { out.innerHTML = `<p class="trk-msg bad">${esc(t("trkErr"))}</p>`; }
+    };
+  })();
   /* كولاج صور المنتجات في الهيرو */
   (function heroCollage() {
     const box = $("#heroArt"); if (!box) return;
@@ -881,5 +950,6 @@
     }
   })();
   applyLang();
+  setInterval(ramRender, 1000);
   try { const pid = +new URLSearchParams(location.search).get("p"); if (pid && prod(pid)) openProduct(pid); } catch (e) {}
 })();
